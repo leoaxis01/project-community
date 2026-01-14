@@ -1,0 +1,1 @@
+﻿export const blockchainResources = [{id:"bc-1",title:"Blockchain Guide",content:"Blockchain content",type:"notes",topic:"Blockchain",status:"approved",upvotes:100,downvotes:5,created_at:"2024-01-20",difficulty:"beginner",readTime:"15 min",tags:["blockchain"]}];

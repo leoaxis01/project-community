@@ -1,0 +1,1 @@
+﻿export const aimlResources = [{id:"aiml-1",title:"AI ML Guide",content:"AI and ML content",type:"notes",topic:"AI & ML",status:"approved",upvotes:100,downvotes:5,created_at:"2024-01-20",difficulty:"beginner",readTime:"15 min",tags:["ai"]}];

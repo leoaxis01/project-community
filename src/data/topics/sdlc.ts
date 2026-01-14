@@ -1,0 +1,1 @@
+﻿export const sdlcResources = [{id:"sdlc-1",title:"SDLC Guide",content:"SDLC content",type:"notes",topic:"SDLC",status:"approved",upvotes:100,downvotes:5,created_at:"2024-01-20",difficulty:"beginner",readTime:"15 min",tags:["sdlc"]}];
