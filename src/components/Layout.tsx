@@ -1,7 +1,7 @@
 import { Outlet, Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { Button } from './ui/button'
-import { BookOpen, Code, Briefcase, MessageSquare, FolderGit2, LayoutDashboard, LogOut, Menu } from 'lucide-react'
+import { BookOpen, Code, Briefcase, MessageSquare, FolderGit2, LayoutDashboard, LogOut, Menu, FileText } from 'lucide-react'
 import { useState } from 'react'
 
 export default function Layout() {
@@ -16,11 +16,10 @@ export default function Layout() {
 
   const navItems = [
     { to: '/topics', label: 'Topics', icon: BookOpen },
-    { to: '/resources', label: 'Resources', icon: BookOpen },
-    { to: '/practice', label: 'Practice', icon: Code },
     { to: '/projects', label: 'Projects', icon: FolderGit2 },
     { to: '/interview', label: 'Interview', icon: MessageSquare },
     { to: '/jobs', label: 'Jobs', icon: Briefcase },
+    { to: '/resume', label: 'Resume', icon: FileText },
   ]
 
   return (
@@ -31,7 +30,7 @@ export default function Layout() {
             <Link to="/" className="flex items-center space-x-2">
               <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-lg" />
               <span className="font-heading font-bold text-xl bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-                Leoaxis Technologies
+                LeoSpot
               </span>
             </Link>
 

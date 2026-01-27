@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Development Lab - LEOAXIS TECHNOLOGIES PVT LTD</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .content-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        .lab-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .exercise {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid #f59e0b;
+        }
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-container">
+        <div class="lab-header">
+            <h1>🧪 AI Development Lab</h1>
+            <p>Hands-on AI model training, deployment, and practical applications</p>
+            <p><strong>LEOAXIS TECHNOLOGIES PVT LTD</strong></p>
+        </div>
+
+        <div class="exercise">
+            <h2>Exercise 1: Simple Neural Network</h2>
+            <p>Build a basic neural network using Python and TensorFlow.</p>
+            <div class="code-block">
+import tensorflow as tf
+from tensorflow import keras
+
+# Create a simple model
+model = keras.Sequential([
+    keras.layers.Dense(128, activation='relu'),
+    keras.layers.Dense(10, activation='softmax')
+])
+
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h2>Exercise 2: Image Classification</h2>
+            <p>Train a model to classify images using convolutional neural networks.</p>
+            <ul>
+                <li>Load and preprocess image data</li>
+                <li>Build CNN architecture</li>
+                <li>Train and evaluate model</li>
+                <li>Make predictions on new images</li>
+            </ul>
+        </div>
+
+        <div class="exercise">
+            <h2>Exercise 3: Natural Language Processing</h2>
+            <p>Create a text classification system using transformers.</p>
+            <ul>
+                <li>Text preprocessing and tokenization</li>
+                <li>Fine-tune pre-trained models</li>
+                <li>Sentiment analysis implementation</li>
+                <li>Model deployment strategies</li>
+            </ul>
+        </div>
+
+        <div class="exercise">
+            <h2>Exercise 4: AI API Integration</h2>
+            <p>Integrate external AI services into your applications.</p>
+            <ul>
+                <li>OpenAI GPT API usage</li>
+                <li>Google Vision API integration</li>
+                <li>Real-time AI processing</li>
+                <li>Error handling and optimization</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

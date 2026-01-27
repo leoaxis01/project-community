@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Fundamentals - LEOAXIS TECHNOLOGIES PVT LTD</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .content-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        .notes-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid #f59e0b;
+        }
+        .practice {
+            background: var(--bg-tertiary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 3px solid #10b981;
+        }
+        .tool-category {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+        .pipeline-stage {
+            background: #f0fdf4;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            border-left: 3px solid #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-container">
+        <div class="notes-header">
+            <h1>⚙️ DevOps Fundamentals</h1>
+            <p>Culture, Practices, and Tools for Development and Operations Collaboration</p>
+            <p><strong>LEOAXIS TECHNOLOGIES PVT LTD</strong></p>
+        </div>
+
+        <div class="section">
+            <h2>What is DevOps?</h2>
+            <p>DevOps is a cultural and technical movement that emphasizes collaboration between development and operations teams to deliver software faster, more reliably, and with higher quality. It combines development (Dev) and operations (Ops) to shorten the development lifecycle while delivering features, fixes, and updates frequently.</p>
+        </div>
+
+        <div class="section">
+            <h2>DevOps Culture & Principles</h2>
+            <div class="practice">
+                <h3>🤝 Collaboration</h3>
+                <p>Breaking down silos between development, operations, and other stakeholders</p>
+            </div>
+            <div class="practice">
+                <h3>🔄 Automation</h3>
+                <p>Automating repetitive tasks to reduce errors and increase efficiency</p>
+            </div>
+            <div class="practice">
+                <h3>📊 Monitoring</h3>
+                <p>Continuous monitoring and feedback to improve performance and reliability</p>
+            </div>
+            <div class="practice">
+                <h3>🚀 Continuous Improvement</h3>
+                <p>Iterative improvements based on feedback and metrics</p>
+            </div>
+            <div class="practice">
+                <h3>🔒 Security</h3>
+                <p>Integrating security practices throughout the development lifecycle (DevSecOps)</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>DevOps Lifecycle</h2>
+            <div class="pipeline-stage">
+                <h3>1. Plan</h3>
+                <p>Requirements gathering, project planning, and sprint planning</p>
+                <strong>Tools:</strong> Jira, Azure Boards, Trello, Asana
+            </div>
+            <div class="pipeline-stage">
+                <h3>2. Code</h3>
+                <p>Writing, reviewing, and managing source code</p>
+                <strong>Tools:</strong> Git, GitHub, GitLab, Bitbucket, VS Code
+            </div>
+            <div class="pipeline-stage">
+                <h3>3. Build</h3>
+                <p>Compiling code, running tests, and creating artifacts</p>
+                <strong>Tools:</strong> Maven, Gradle, npm, Docker, Jenkins
+            </div>
+            <div class="pipeline-stage">
+                <h3>4. Test</h3>
+                <p>Automated testing including unit, integration, and security tests</p>
+                <strong>Tools:</strong> JUnit, Selenium, Jest, SonarQube, OWASP ZAP
+            </div>
+            <div class="pipeline-stage">
+                <h3>5. Release</h3>
+                <p>Managing releases and deployment approvals</p>
+                <strong>Tools:</strong> Jenkins, GitLab CI/CD, Azure Pipelines, Spinnaker
+            </div>
+            <div class="pipeline-stage">
+                <h3>6. Deploy</h3>
+                <p>Automated deployment to various environments</p>
+                <strong>Tools:</strong> Kubernetes, Docker, Ansible, Terraform, Helm
+            </div>
+            <div class="pipeline-stage">
+                <h3>7. Operate</h3>
+                <p>Managing infrastructure and applications in production</p>
+                <strong>Tools:</strong> Kubernetes, Docker Swarm, AWS ECS, Azure Container Instances
+            </div>
+            <div class="pipeline-stage">
+                <h3>8. Monitor</h3>
+                <p>Monitoring performance, logs, and user feedback</p>
+                <strong>Tools:</strong> Prometheus, Grafana, ELK Stack, Splunk, New Relic
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Key DevOps Practices</h2>
+            
+            <h3>Continuous Integration (CI)</h3>
+            <ul>
+                <li>Frequent code integration into shared repository</li>
+                <li>Automated builds and tests on every commit</li>
+                <li>Early detection of integration issues</li>
+                <li>Faster feedback to developers</li>
+            </ul>
+
+            <h3>Continuous Delivery (CD)</h3>
+            <ul>
+                <li>Automated deployment pipeline</li>
+                <li>Code always ready for production deployment</li>
+                <li>Manual approval for production releases</li>
+                <li>Reduced deployment risks</li>
+            </ul>
+
+            <h3>Continuous Deployment</h3>
+            <ul>
+                <li>Fully automated deployment to production</li>
+                <li>No manual intervention required</li>
+                <li>Requires high confidence in automated testing</li>
+                <li>Fastest time to market</li>
+            </ul>
+
+            <h3>Infrastructure as Code (IaC)</h3>
+            <ul>
+                <li>Managing infrastructure through code</li>
+                <li>Version control for infrastructure</li>
+                <li>Consistent and repeatable deployments</li>
+                <li>Tools: Terraform, CloudFormation, Ansible</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>DevOps Tools Ecosystem</h2>
+            
+            <div class="tool-category">
+                <h3>🔧 Version Control</h3>
+                <ul>
+                    <li><strong>Git:</strong> Distributed version control system</li>
+                    <li><strong>GitHub:</strong> Git hosting with collaboration features</li>
+                    <li><strong>GitLab:</strong> Complete DevOps platform</li>
+                    <li><strong>Bitbucket:</strong> Atlassian's Git solution</li>
+                </ul>
+            </div>
+
+            <div class="tool-category">
+                <h3>🏗️ CI/CD Platforms</h3>
+                <ul>
+                    <li><strong>Jenkins:</strong> Open-source automation server</li>
+                    <li><strong>GitLab CI/CD:</strong> Built-in CI/CD in GitLab</li>
+                    <li><strong>Azure Pipelines:</strong> Microsoft's CI/CD service</li>
+                    <li><strong>GitHub Actions:</strong> GitHub's workflow automation</li>
+                    <li><strong>CircleCI:</strong> Cloud-based CI/CD platform</li>
+                </ul>
+            </div>
+
+            <div class="tool-category">
+                <h3>📦 Containerization</h3>
+                <ul>
+                    <li><strong>Docker:</strong> Container platform</li>
+                    <li><strong>Kubernetes:</strong> Container orchestration</li>
+                    <li><strong>Docker Compose:</strong> Multi-container applications</li>
+                    <li><strong>Helm:</strong> Kubernetes package manager</li>
+                </ul>
+            </div>
+
+            <div class="tool-category">
+                <h3>☁️ Cloud Platforms</h3>
+                <ul>
+                    <li><strong>AWS:</strong> Amazon Web Services</li>
+                    <li><strong>Azure:</strong> Microsoft Azure</li>
+                    <li><strong>GCP:</strong> Google Cloud Platform</li>
+                    <li><strong>DigitalOcean:</strong> Simple cloud infrastructure</li>
+                </ul>
+            </div>
+
+            <div class="tool-category">
+                <h3>📊 Monitoring & Logging</h3>
+                <ul>
+                    <li><strong>Prometheus:</strong> Monitoring and alerting</li>
+                    <li><strong>Grafana:</strong> Visualization and dashboards</li>
+                    <li><strong>ELK Stack:</strong> Elasticsearch, Logstash, Kibana</li>
+                    <li><strong>Splunk:</strong> Data analytics platform</li>
+                    <li><strong>New Relic:</strong> Application performance monitoring</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>DevOps Metrics & KPIs</h2>
+            
+            <h3>Deployment Metrics</h3>
+            <ul>
+                <li><strong>Deployment Frequency:</strong> How often deployments occur</li>
+                <li><strong>Lead Time:</strong> Time from commit to production</li>
+                <li><strong>Change Failure Rate:</strong> Percentage of deployments causing failures</li>
+                <li><strong>Mean Time to Recovery (MTTR):</strong> Time to recover from failures</li>
+            </ul>
+
+            <h3>Quality Metrics</h3>
+            <ul>
+                <li><strong>Code Coverage:</strong> Percentage of code covered by tests</li>
+                <li><strong>Defect Density:</strong> Number of defects per unit of code</li>
+                <li><strong>Technical Debt:</strong> Code quality and maintainability</li>
+                <li><strong>Security Vulnerabilities:</strong> Number and severity of security issues</li>
+            </ul>
+
+            <h3>Performance Metrics</h3>
+            <ul>
+                <li><strong>Application Performance:</strong> Response times and throughput</li>
+                <li><strong>Infrastructure Utilization:</strong> CPU, memory, disk usage</li>
+                <li><strong>Availability:</strong> System uptime and reliability</li>
+                <li><strong>Error Rates:</strong> Application and system error rates</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>DevOps Benefits</h2>
+            <ul>
+                <li><strong>Faster Time to Market:</strong> Accelerated software delivery</li>
+                <li><strong>Improved Quality:</strong> Automated testing and continuous feedback</li>
+                <li><strong>Better Collaboration:</strong> Enhanced team communication</li>
+                <li><strong>Increased Reliability:</strong> More stable and predictable releases</li>
+                <li><strong>Cost Reduction:</strong> Automation reduces manual effort</li>
+                <li><strong>Enhanced Security:</strong> Security integrated throughout pipeline</li>
+                <li><strong>Better Customer Experience:</strong> Faster feature delivery and bug fixes</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>DevOps Implementation Roadmap</h2>
+            <ol>
+                <li><strong>Assessment:</strong> Evaluate current state and identify gaps</li>
+                <li><strong>Culture Change:</strong> Foster collaboration and shared responsibility</li>
+                <li><strong>Tool Selection:</strong> Choose appropriate tools for your stack</li>
+                <li><strong>Automation:</strong> Start with build and deployment automation</li>
+                <li><strong>Monitoring:</strong> Implement comprehensive monitoring</li>
+                <li><strong>Security Integration:</strong> Embed security in the pipeline</li>
+                <li><strong>Continuous Improvement:</strong> Regular retrospectives and optimization</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>Common DevOps Challenges</h2>
+            <ul>
+                <li><strong>Cultural Resistance:</strong> Overcoming traditional silos</li>
+                <li><strong>Tool Complexity:</strong> Managing diverse toolchains</li>
+                <li><strong>Security Concerns:</strong> Balancing speed with security</li>
+                <li><strong>Legacy Systems:</strong> Integrating with existing infrastructure</li>
+                <li><strong>Skill Gaps:</strong> Training teams on new tools and practices</li>
+                <li><strong>Measurement:</strong> Defining and tracking meaningful metrics</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

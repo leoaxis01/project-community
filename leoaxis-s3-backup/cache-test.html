@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cache Test - Leoaxis Dashboard</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            padding: 50px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .test-box {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 { color: white; margin-bottom: 1rem; }
+        .timestamp { font-size: 1.2rem; margin: 1rem 0; }
+        a { 
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-box">
+        <h1>✅ Server Working Correctly!</h1>
+        <p>This confirms the server is running from the correct directory.</p>
+        <div class="timestamp">Current Time: <span id="time"></span></div>
+        <a href="index.html">Go to Main Dashboard</a>
+        <br>
+        <small>If you see "Loading quiz questions..." on the main page, it's a browser cache issue.</small>
+    </div>
+    <script>
+        document.getElementById('time').textContent = new Date().toLocaleString();
+    </script>
+</body>
+</html>

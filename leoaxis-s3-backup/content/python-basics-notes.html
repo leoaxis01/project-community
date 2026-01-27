@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Programming Basics - Leoaxis Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        
+        .header {
+            background: #3776ab;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2, h3 {
+            color: #3776ab;
+        }
+        
+        h2 {
+            border-bottom: 2px solid #ffd43b;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 1rem;
+            border-left: 4px solid #ffd43b;
+            margin: 1rem 0;
+        }
+        
+        .code-block {
+            background: #f4f4f4;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #3776ab;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .back-btn:hover {
+            background: #2d5aa0;
+        }
+        
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        
+        li {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="header">
+        <h1>🐍 Python Programming Basics</h1>
+        <p>Learn the fundamentals of Python programming</p>
+    </div>
+    
+    <div class="content">
+        <h2>What is Python?</h2>
+        <p>Python is a high-level, interpreted programming language known for its simplicity and readability. It's widely used for web development, data analysis, artificial intelligence, and automation.</p>
+        
+        <div class="highlight">
+            <strong>Key Features:</strong> Easy to learn, Readable syntax, Cross-platform, Large standard library, Active community
+        </div>
+        
+        <h2>Variables and Data Types</h2>
+        
+        <h3>Basic Data Types</h3>
+        <div class="code-block">
+# Numbers
+age = 25
+price = 19.99
+complex_num = 3 + 4j
+
+# Strings
+name = "John Doe"
+message = 'Hello, World!'
+
+# Boolean
+is_student = True
+is_working = False
+
+# None
+result = None
+        </div>
+        
+        <h3>Collections</h3>
+        <div class="code-block">
+# Lists (mutable)
+fruits = ["apple", "banana", "orange"]
+numbers = [1, 2, 3, 4, 5]
+
+# Tuples (immutable)
+coordinates = (10, 20)
+colors = ("red", "green", "blue")
+
+# Dictionaries
+person = {
+    "name": "Alice",
+    "age": 30,
+    "city": "New York"
+}
+
+# Sets
+unique_numbers = {1, 2, 3, 4, 5}
+        </div>
+        
+        <h2>Control Structures</h2>
+        
+        <h3>Conditional Statements</h3>
+        <div class="code-block">
+age = 18
+
+if age >= 18:
+    print("You are an adult")
+elif age >= 13:
+    print("You are a teenager")
+else:
+    print("You are a child")
+        </div>
+        
+        <h3>Loops</h3>
+        <div class="code-block">
+# For loop
+for i in range(5):
+    print(f"Number: {i}")
+
+# While loop
+count = 0
+while count < 3:
+    print(f"Count: {count}")
+    count += 1
+
+# Loop through a list
+fruits = ["apple", "banana", "orange"]
+for fruit in fruits:
+    print(fruit)
+        </div>
+        
+        <h2>Functions</h2>
+        <div class="code-block">
+# Basic function
+def greet(name):
+    return f"Hello, {name}!"
+
+# Function with default parameter
+def calculate_area(length, width=1):
+    return length * width
+
+# Function with multiple return values
+def get_name_age():
+    return "John", 25
+
+# Using functions
+message = greet("Alice")
+area = calculate_area(5, 3)
+name, age = get_name_age()
+        </div>
+        
+        <h2>Working with Lists</h2>
+        <div class="code-block">
+# Creating and modifying lists
+numbers = [1, 2, 3]
+numbers.append(4)        # Add to end
+numbers.insert(0, 0)     # Insert at position
+numbers.remove(2)        # Remove specific value
+last = numbers.pop()     # Remove and return last item
+
+# List comprehensions
+squares = [x**2 for x in range(10)]
+even_numbers = [x for x in range(20) if x % 2 == 0]
+        </div>
+        
+        <h2>Working with Dictionaries</h2>
+        <div class="code-block">
+# Creating and accessing dictionaries
+student = {"name": "John", "grade": "A", "age": 20}
+
+# Accessing values
+name = student["name"]
+grade = student.get("grade", "N/A")
+
+# Adding/updating values
+student["email"] = "john@example.com"
+student["age"] = 21
+
+# Iterating through dictionaries
+for key, value in student.items():
+    print(f"{key}: {value}")
+        </div>
+        
+        <h2>File Operations</h2>
+        <div class="code-block">
+# Reading a file
+with open("data.txt", "r") as file:
+    content = file.read()
+    lines = file.readlines()
+
+# Writing to a file
+with open("output.txt", "w") as file:
+    file.write("Hello, World!")
+    file.writelines(["Line 1\n", "Line 2\n"])
+
+# Appending to a file
+with open("log.txt", "a") as file:
+    file.write("New log entry\n")
+        </div>
+        
+        <h2>Error Handling</h2>
+        <div class="code-block">
+try:
+    number = int(input("Enter a number: "))
+    result = 10 / number
+    print(f"Result: {result}")
+except ValueError:
+    print("Invalid input! Please enter a number.")
+except ZeroDivisionError:
+    print("Cannot divide by zero!")
+except Exception as e:
+    print(f"An error occurred: {e}")
+finally:
+    print("This always executes")
+        </div>
+        
+        <h2>Classes and Objects</h2>
+        <div class="code-block">
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+    
+    def introduce(self):
+        return f"Hi, I'm {self.name} and I'm {self.age} years old"
+    
+    def have_birthday(self):
+        self.age += 1
+
+# Creating and using objects
+person1 = Person("Alice", 25)
+print(person1.introduce())
+person1.have_birthday()
+print(f"After birthday: {person1.age}")
+        </div>
+        
+        <h2>Common Built-in Functions</h2>
+        <div class="code-block">
+# String functions
+text = "Hello, World!"
+print(len(text))           # Length
+print(text.upper())        # Uppercase
+print(text.lower())        # Lowercase
+print(text.split(","))     # Split into list
+
+# Math functions
+import math
+print(abs(-5))             # Absolute value
+print(max(1, 5, 3))        # Maximum
+print(min(1, 5, 3))        # Minimum
+print(math.sqrt(16))       # Square root
+
+# Type conversion
+num_str = "123"
+num_int = int(num_str)
+num_float = float(num_str)
+back_to_str = str(num_int)
+        </div>
+        
+        <h2>Best Practices</h2>
+        <ul>
+            <li>Use meaningful variable names</li>
+            <li>Follow PEP 8 style guidelines</li>
+            <li>Write docstrings for functions and classes</li>
+            <li>Use list comprehensions when appropriate</li>
+            <li>Handle exceptions properly</li>
+            <li>Use virtual environments for projects</li>
+            <li>Comment your code when necessary</li>
+        </ul>
+        
+        <h2>Next Steps</h2>
+        <p>After mastering Python basics, consider learning:</p>
+        <ul>
+            <li>Object-Oriented Programming (OOP)</li>
+            <li>Working with APIs and JSON</li>
+            <li>Database connectivity</li>
+            <li>Web frameworks (Django, Flask)</li>
+            <li>Data analysis (Pandas, NumPy)</li>
+            <li>Testing with unittest or pytest</li>
+        </ul>
+    </div>
+</body>
+</html>

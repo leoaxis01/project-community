@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDLC Waterfall Model - LEOAXIS TECHNOLOGIES PVT LTD</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .content-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        .notes-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+        .phase {
+            background: var(--bg-tertiary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 3px solid #10b981;
+        }
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .pros {
+            background: #ecfdf5;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #10b981;
+        }
+        .cons {
+            background: #fef2f2;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-container">
+        <div class="notes-header">
+            <h1>🔄 SDLC - Waterfall Model</h1>
+            <p>Traditional Software Development Lifecycle with Sequential Phases</p>
+            <p><strong>LEOAXIS TECHNOLOGIES PVT LTD</strong></p>
+        </div>
+
+        <div class="section">
+            <h2>What is Waterfall Model?</h2>
+            <p>The Waterfall model is a linear sequential approach to software development where each phase must be completed before the next phase begins. It follows a top-down approach with distinct phases that flow steadily downward like a waterfall.</p>
+        </div>
+
+        <div class="section">
+            <h2>Waterfall Phases</h2>
+            
+            <div class="phase">
+                <h3>1. Requirements Analysis & Specification</h3>
+                <ul>
+                    <li>Gather and document all requirements</li>
+                    <li>Create Software Requirements Specification (SRS)</li>
+                    <li>Stakeholder interviews and analysis</li>
+                    <li>Feasibility study</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>2. System Design</h3>
+                <ul>
+                    <li>High-level system architecture</li>
+                    <li>Database design and data flow diagrams</li>
+                    <li>User interface design</li>
+                    <li>Technical specifications</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>3. Implementation (Coding)</h3>
+                <ul>
+                    <li>Convert design into source code</li>
+                    <li>Follow coding standards and guidelines</li>
+                    <li>Unit testing of individual modules</li>
+                    <li>Code reviews and documentation</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>4. Integration & Testing</h3>
+                <ul>
+                    <li>System integration testing</li>
+                    <li>User acceptance testing (UAT)</li>
+                    <li>Performance and security testing</li>
+                    <li>Bug fixing and retesting</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>5. Deployment</h3>
+                <ul>
+                    <li>Production environment setup</li>
+                    <li>System deployment and configuration</li>
+                    <li>User training and documentation</li>
+                    <li>Go-live activities</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <h3>6. Maintenance</h3>
+                <ul>
+                    <li>Bug fixes and patches</li>
+                    <li>Performance optimization</li>
+                    <li>Feature enhancements</li>
+                    <li>System updates and upgrades</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Advantages & Disadvantages</h2>
+            <div class="pros-cons">
+                <div class="pros">
+                    <h3>✅ Advantages</h3>
+                    <ul>
+                        <li>Simple and easy to understand</li>
+                        <li>Well-defined phases and deliverables</li>
+                        <li>Easy to manage and track progress</li>
+                        <li>Works well for small projects</li>
+                        <li>Clear documentation at each phase</li>
+                        <li>Suitable for stable requirements</li>
+                    </ul>
+                </div>
+                <div class="cons">
+                    <h3>❌ Disadvantages</h3>
+                    <ul>
+                        <li>No flexibility for changing requirements</li>
+                        <li>Late discovery of issues</li>
+                        <li>No working software until late in cycle</li>
+                        <li>High risk and uncertainty</li>
+                        <li>Not suitable for complex projects</li>
+                        <li>Customer feedback comes very late</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>When to Use Waterfall</h2>
+            <ul>
+                <li><strong>Stable Requirements:</strong> When requirements are well-understood and unlikely to change</li>
+                <li><strong>Simple Projects:</strong> Small to medium-sized projects with clear objectives</li>
+                <li><strong>Regulatory Compliance:</strong> Projects requiring extensive documentation</li>
+                <li><strong>Fixed Budget/Timeline:</strong> When scope, time, and cost are fixed</li>
+                <li><strong>Experienced Team:</strong> When team has experience with similar projects</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Waterfall vs Other Models</h2>
+            <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                <tr style="background: var(--bg-tertiary);">
+                    <th style="padding: 1rem; border: 1px solid var(--border-color);">Aspect</th>
+                    <th style="padding: 1rem; border: 1px solid var(--border-color);">Waterfall</th>
+                    <th style="padding: 1rem; border: 1px solid var(--border-color);">Agile</th>
+                </tr>
+                <tr>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Approach</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Sequential</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Iterative</td>
+                </tr>
+                <tr>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Flexibility</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Low</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">High</td>
+                </tr>
+                <tr>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Customer Involvement</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Beginning & End</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Throughout</td>
+                </tr>
+                <tr>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Risk</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">High</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Low</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Best Practices</h2>
+            <ul>
+                <li><strong>Thorough Requirements:</strong> Spend adequate time in requirements gathering</li>
+                <li><strong>Detailed Documentation:</strong> Maintain comprehensive documentation</li>
+                <li><strong>Regular Reviews:</strong> Conduct phase-end reviews and approvals</li>
+                <li><strong>Risk Management:</strong> Identify and mitigate risks early</li>
+                <li><strong>Quality Assurance:</strong> Implement quality checks at each phase</li>
+                <li><strong>Change Control:</strong> Establish formal change management process</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

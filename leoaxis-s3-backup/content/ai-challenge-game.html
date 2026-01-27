@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Challenge Game - LEOAXIS TECHNOLOGIES PVT LTD</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .game-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        .game-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .challenge {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid #ef4444;
+        }
+        .btn {
+            background: #3b82f6;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+        .btn:hover {
+            background: #2563eb;
+        }
+        .score {
+            background: #10b981;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🎯 AI Challenge Game</h1>
+            <p>Interactive challenges to test AI and machine learning knowledge</p>
+            <p><strong>LEOAXIS TECHNOLOGIES PVT LTD</strong></p>
+        </div>
+
+        <div class="score">
+            <h3>Your Score: <span id="score">0</span> / 100</h3>
+        </div>
+
+        <div class="challenge">
+            <h2>Challenge 1: AI Terminology</h2>
+            <p>What does "supervised learning" mean in machine learning?</p>
+            <button class="btn" onclick="answer(1, true)">Learning with labeled training data</button>
+            <button class="btn" onclick="answer(1, false)">Learning without any guidance</button>
+            <button class="btn" onclick="answer(1, false)">Learning by trial and error</button>
+        </div>
+
+        <div class="challenge">
+            <h2>Challenge 2: Neural Networks</h2>
+            <p>Which activation function is commonly used in hidden layers?</p>
+            <button class="btn" onclick="answer(2, false)">Linear</button>
+            <button class="btn" onclick="answer(2, true)">ReLU</button>
+            <button class="btn" onclick="answer(2, false)">Step function</button>
+        </div>
+
+        <div class="challenge">
+            <h2>Challenge 3: AI Applications</h2>
+            <p>Which AI technique is best for image recognition?</p>
+            <button class="btn" onclick="answer(3, false)">Decision Trees</button>
+            <button class="btn" onclick="answer(3, true)">Convolutional Neural Networks</button>
+            <button class="btn" onclick="answer(3, false)">Linear Regression</button>
+        </div>
+
+        <div class="challenge">
+            <h2>Challenge 4: AI Ethics</h2>
+            <p>What is algorithmic bias?</p>
+            <button class="btn" onclick="answer(4, true)">Unfair discrimination in AI decisions</button>
+            <button class="btn" onclick="answer(4, false)">Preference for certain algorithms</button>
+            <button class="btn" onclick="answer(4, false)">Speed optimization in AI</button>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let answered = new Set();
+
+        function answer(questionId, isCorrect) {
+            if (answered.has(questionId)) return;
+            
+            answered.add(questionId);
+            if (isCorrect) {
+                score += 25;
+                document.getElementById('score').textContent = score;
+                alert('Correct! Well done!');
+            } else {
+                alert('Incorrect. Try to learn more about this topic!');
+            }
+        }
+    </script>
+</body>
+</html>

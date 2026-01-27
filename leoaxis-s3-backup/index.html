@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leoaxis Learning Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <span id="themeIcon">🌙</span>
+        </button>
+        <div class="header-content">
+            <h1>LEOAXIS TECHNOLOGIES PVT LTD</h1>
+            <p>Learning Dashboard - Comprehensive Technical Education Resources</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Search -->
+        <section class="search-section">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search resources..." onkeyup="searchResources()">
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterResources('all')">All Resources</button>
+            <button class="filter-btn" onclick="filterResources('notes')">Notes</button>
+            <button class="filter-btn" onclick="filterResources('labs')">Labs</button>
+            <button class="filter-btn" onclick="filterResources('presentations')">Presentations</button>
+            <button class="filter-btn" onclick="filterResources('quizzes')">Quizzes</button>
+            <button class="filter-btn" onclick="filterResources('games')">Games</button>
+        </div>
+
+        <!-- Topic Filters -->
+        <div class="topic-filters">
+            <h3>Filter by Topic:</h3>
+            <div class="topic-buttons">
+                <button class="topic-btn active" onclick="filterByTopic('all')">All Topics</button>
+                <button class="topic-btn" onclick="filterByTopic('AWS')">☁️ Cloud/AWS</button>
+                <button class="topic-btn" onclick="filterByTopic('AI')">🤖 AI & ML</button>
+                <button class="topic-btn" onclick="filterByTopic('DevOps')">🚀 DevOps</button>
+                <button class="topic-btn" onclick="filterByTopic('Programming')">💻 Programming</button>
+                <button class="topic-btn" onclick="filterByTopic('Database')">🗄️ Database</button>
+                <button class="topic-btn" onclick="filterByTopic('Security')">🔒 Security</button>
+                <button class="topic-btn" onclick="filterByTopic('Networking')">🌐 Networking</button>
+                <button class="topic-btn" onclick="filterByTopic('SDLC')">📋 SDLC</button>
+            </div>
+        </div>
+
+        <!-- Resources -->
+        <div class="resources" id="resourcesContainer">
+            <!-- AWS CLOUD COMPUTING -->
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">☁️</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>AWS EC2 Fundamentals</h3>
+                <p>Learn the basics of Amazon Elastic Compute Cloud (EC2) instances and virtual servers.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AWS</span>
+                    <a href="content/aws-ec2-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🪣</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>AWS S3 Storage</h3>
+                <p>Complete guide to Amazon Simple Storage Service (S3) and object storage.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AWS</span>
+                    <a href="content/aws-s3-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">⚡</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>AWS Lambda Serverless</h3>
+                <p>Comprehensive guide to AWS Lambda and serverless computing.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AWS</span>
+                    <a href="content/aws-lambda-comprehensive.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🏗️</span>
+                    <span class="resource-type presentations">presentations</span>
+                </div>
+                <h3>AWS Architecture Presentation</h3>
+                <p>Visual guide to AWS cloud architecture patterns and best practices.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AWS</span>
+                    <a href="content/aws-architecture-presentation.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🪣</span>
+                    <span class="resource-type labs">labs</span>
+                </div>
+                <h3>AWS S3 Storage Lab</h3>
+                <p>Hands-on lab for Amazon Simple Storage Service (S3).</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AWS</span>
+                    <a href="content/aws-s3-lab.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">☁️</span>
+                    <span class="resource-type labs">labs</span>
+                </div>
+                <h3>AWS EC2 Lab</h3>
+                <p>Practical exercises with EC2 instances and virtual machines.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AWS</span>
+                    <a href="content/aws-ec2-lab.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">❓</span>
+                    <span class="resource-type quizzes">quizzes</span>
+                </div>
+                <h3>AWS Comprehensive Quiz</h3>
+                <p>Complete assessment of AWS cloud computing knowledge.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AWS</span>
+                    <a href="content/aws-comprehensive-quiz.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🎯</span>
+                    <span class="resource-type games">games</span>
+                </div>
+                <h3>AWS Architect Game</h3>
+                <p>Design cloud architectures in this interactive game.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AWS</span>
+                    <a href="content/aws-architect-game.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <!-- PROGRAMMING -->
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">📝</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Programming Fundamentals</h3>
+                <p>Core programming concepts and problem-solving techniques.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Programming</span>
+                    <a href="content/programming-fundamentals-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🐍</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Python Programming Basics</h3>
+                <p>Introduction to Python programming language and core concepts.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Programming</span>
+                    <a href="content/python-basics-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">⚡</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>JavaScript Essentials</h3>
+                <p>Core JavaScript concepts for web development.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Programming</span>
+                    <a href="content/javascript-essentials-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🌐</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Web Development Basics</h3>
+                <p>Learn HTML, CSS, and JavaScript fundamentals.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Programming</span>
+                    <a href="content/web-development-basics.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🔧</span>
+                    <span class="resource-type labs">labs</span>
+                </div>
+                <h3>Python Data Structures Lab</h3>
+                <p>Practical exercises with Python lists, dictionaries, and sets.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Programming</span>
+                    <a href="content/python-data-structures-lab.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">❓</span>
+                    <span class="resource-type quizzes">quizzes</span>
+                </div>
+                <h3>Programming Quiz</h3>
+                <p>Test your programming knowledge with interactive questions.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Programming</span>
+                    <a href="content/programming-quiz.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🎮</span>
+                    <span class="resource-type games">games</span>
+                </div>
+                <h3>Coding Game</h3>
+                <p>Practice programming skills with interactive challenges.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Programming</span>
+                    <a href="content/coding-game.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <!-- DATABASE -->
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🗄️</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Database Design Principles</h3>
+                <p>Fundamental concepts of database design and normalization.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Database</span>
+                    <a href="content/database-design-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🔍</span>
+                    <span class="resource-type labs">labs</span>
+                </div>
+                <h3>SQL Query Lab</h3>
+                <p>Hands-on practice with SQL queries and database operations.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Database</span>
+                    <a href="content/sql-query-lab.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <!-- NETWORKING & SECURITY -->
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🌐</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Networking Fundamentals</h3>
+                <p>Core networking concepts, protocols, and infrastructure basics.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Networking</span>
+                    <a href="content/networking-fundamentals-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🔒</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Cloud Security Notes</h3>
+                <p>Essential cloud security concepts and best practices.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Security</span>
+                    <a href="content/cloud-security-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🛡️</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Cybersecurity Notes</h3>
+                <p>Fundamental cybersecurity concepts and practices.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Security</span>
+                    <a href="content/cybersecurity-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🎯</span>
+                    <span class="resource-type games">games</span>
+                </div>
+                <h3>Network Troubleshooting Game</h3>
+                <p>Interactive game to practice network troubleshooting skills.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Networking</span>
+                    <a href="content/network-troubleshooting-game.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <!-- DEVOPS & SYSTEMS -->
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🔄</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>SDLC - Waterfall Model</h3>
+                <p>Traditional software development lifecycle with sequential phases.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">SDLC</span>
+                    <a href="content/sdlc-waterfall-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🏃</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Agile Methodology</h3>
+                <p>Iterative and incremental approach to software development.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">SDLC</span>
+                    <a href="content/agile-methodology-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">⚙️</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>DevOps Fundamentals</h3>
+                <p>Culture, practices, and tools for development and operations collaboration.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">DevOps</span>
+                    <a href="content/devops-fundamentals-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🐳</span>
+                    <span class="resource-type labs">labs</span>
+                </div>
+                <h3>Docker Lab</h3>
+                <p>Container technology and Docker fundamentals.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">DevOps</span>
+                    <a href="content/docker-lab.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🚀</span>
+                    <span class="resource-type labs">labs</span>
+                </div>
+                <h3>CI/CD Pipeline Lab</h3>
+                <p>Comprehensive guide to Continuous Integration and Continuous Deployment.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">DevOps</span>
+                    <a href="content/devops-pipeline-lab.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🐧</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Linux Command Line</h3>
+                <p>Essential Linux commands and system administration.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Systems</span>
+                    <a href="content/linux-command-line.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">📚</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Git Version Control</h3>
+                <p>Master Git for version control and collaboration.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Development</span>
+                    <a href="content/git-version-control.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <!-- MACHINE LEARNING & AI -->
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🤖</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Machine Learning Basics</h3>
+                <p>Introduction to machine learning concepts and algorithms.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">Machine Learning</span>
+                    <a href="content/ml-basics-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🧠</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Artificial Intelligence Fundamentals</h3>
+                <p>Core AI concepts, neural networks, and intelligent systems.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AI</span>
+                    <a href="content/ai-fundamentals-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🤝</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>Agentic AI Systems</h3>
+                <p>Advanced AI agents, autonomous systems, and intelligent automation.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AI</span>
+                    <a href="content/agentic-ai-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🔗</span>
+                    <span class="resource-type notes">notes</span>
+                </div>
+                <h3>AI Integration & APIs</h3>
+                <p>Integrating AI services, APIs, and building AI-powered applications.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AI</span>
+                    <a href="content/ai-integration-notes.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🧪</span>
+                    <span class="resource-type labs">labs</span>
+                </div>
+                <h3>AI Development Lab</h3>
+                <p>Hands-on AI model training, deployment, and practical applications.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AI</span>
+                    <a href="content/ai-development-lab.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+            
+            <div class="resource">
+                <div class="resource-header">
+                    <span class="resource-icon">🎯</span>
+                    <span class="resource-type games">games</span>
+                </div>
+                <h3>AI Challenge Game</h3>
+                <p>Interactive challenges to test AI and machine learning knowledge.</p>
+                <div class="resource-footer">
+                    <span class="resource-topic">AI</span>
+                    <a href="content/ai-challenge-game.html" class="resource-link" target="_blank">Open</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 LEOAXIS TECHNOLOGIES PVT LTD. All rights reserved.</p>
+        <p>Empowering education through innovative technology solutions</p>
+    </footer>
+
+    <script src="assets/js/dashboard.js"></script>
+    <script>
+        // Ensure we're on the dashboard, not quiz
+        if (window.location.pathname.includes('quiz') || document.title.includes('Quiz')) {
+            window.location.href = '/';
+        }
+    </script>
+</body>
+</html>

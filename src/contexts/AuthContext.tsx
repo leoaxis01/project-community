@@ -50,7 +50,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .eq('user_id', userId)
       .single()
     
-    setRole(data?.role ?? 'student')
+    setRole((data as any)?.role ?? 'student')
     setLoading(false)
   }
 

@@ -6,35 +6,42 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { CheckCircle, XCircle, Clock, Users, FileText, TrendingUp } from 'lucide-react'
+import type { Database } from '@/lib/database.types'
+
+type Resource = Database['public']['Tables']['resources']['Row'] & {
+  users?: { full_name: string | null }
+}
 
 export default function AdminDashboard() {
   const [selectedTab, setSelectedTab] = useState('pending')
 
   const { data: pendingResources } = useQuery({
     queryKey: ['pending-resources'],
-    queryFn: async () => {
+    queryFn: async (): Promise<Resource[]> => {
       const { data, error } = await supabase
         .from('resources')
         .select('*, users(full_name)')
         .eq('status', 'pending')
         .order('created_at', { ascending: false })
       if (error) throw error
-      return data
+      return data as Resource[]
     }
   })
 
   const handleApprove = async (id: string) => {
-    await supabase
+    const { error } = await supabase
       .from('resources')
       .update({ status: 'approved' })
       .eq('id', id)
+    if (error) console.error('Error approving resource:', error)
   }
 
   const handleReject = async (id: string) => {
-    await supabase
+    const { error } = await supabase
       .from('resources')
       .update({ status: 'rejected' })
       .eq('id', id)
+    if (error) console.error('Error rejecting resource:', error)
   }
 
   return (

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leoaxis Learning Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 2rem 0;
+            position: relative;
+        }
+        
+        .theme-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: #f3f4f6;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            color: #6b7280;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .search-section {
+            margin-bottom: 3rem;
+        }
+        
+        .search-box {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #f9fafb;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: #ffffff;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #e5e7eb;
+            background: #ffffff;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #374151;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #3b82f6;
+            color: #ffffff;
+            border-color: #3b82f6;
+        }
+        
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .resource {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .resource:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+        
+        .resource-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .resource-icon {
+            font-size: 2.5rem;
+        }
+        
+        .resource-type {
+            padding: 0.4rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .resource-type.notes {
+            background: #ecfdf5;
+            color: #059669;
+        }
+        
+        .resource-type.labs {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+        
+        .resource-type.presentations {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .resource-type.quizzes {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        
+        .resource-type.games {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+        
+        .resource h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+        
+        .resource p {
+            color: #6b7280;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+        
+        .resource-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .resource-topic {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+        
+        .resource-link {
+            background: #3b82f6;
+            color: #ffffff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-link:hover {
+            background: #2563eb;
+        }
+        
+        .footer {
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            text-align: center;
+        }
+        
+        .footer p {
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #6b7280;
+        }
+        
+        /* Dark Theme */
+        [data-theme="dark"] body {
+            background: #111827;
+            color: #f9fafb;
+        }
+        
+        [data-theme="dark"] .header {
+            background: #1f2937;
+            border-color: #374151;
+        }
+        
+        [data-theme="dark"] .header h1 {
+            color: #f9fafb;
+        }
+        
+        [data-theme="dark"] .header p {
+            color: #d1d5db;
+        }
+        
+        [data-theme="dark"] .theme-toggle {
+            background: #374151;
+            color: #f9fafb;
+        }
+        
+        [data-theme="dark"] .search-box input {
+            background: #374151;
+            border-color: #4b5563;
+            color: #f9fafb;
+        }
+        
+        [data-theme="dark"] .filter-btn {
+            background: #374151;
+            border-color: #4b5563;
+            color: #d1d5db;
+        }
+        
+        [data-theme="dark"] .filter-btn:hover,
+        [data-theme="dark"] .filter-btn.active {
+            background: #3b82f6;
+            color: #ffffff;
+            border-color: #3b82f6;
+        }
+        
+        [data-theme="dark"] .resource {
+            background: #1f2937;
+            border-color: #374151;
+        }
+        
+        [data-theme="dark"] .resource h3 {
+            color: #f9fafb;
+        }
+        
+        [data-theme="dark"] .resource p {
+            color: #d1d5db;
+        }
+        
+        [data-theme="dark"] .footer {
+            background: #1f2937;
+            border-color: #374151;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 2rem 1rem;
+            }
+            
+            .resources {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                gap: 0.5rem;
+            }
+            
+            .filter-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <header class="header">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+            <span id="themeIcon">🌙</span>
+        </button>
+        <div class="header-content">
+            <h1>🎓 Leoaxis Learning Platform</h1>
+            <p>Comprehensive Educational Resources by Leoaxis Technologies</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="search-section">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search courses, topics, or technologies..." onkeyup="searchResources()">
+            </div>
+        </section>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterResources('all')">All</button>
+            <button class="filter-btn" onclick="filterResources('notes')">📝 Notes</button>
+            <button class="filter-btn" onclick="filterResources('labs')">🔬 Labs</button>
+            <button class="filter-btn" onclick="filterResources('presentations')">📊 Presentations</button>
+            <button class="filter-btn" onclick="filterResources('quizzes')">🎯 Quizzes</button>
+            <button class="filter-btn" onclick="filterResources('games')">🎮 Games</button>
+        </div>
+
+        <div class="resources" id="resourcesContainer">
+            <!-- Resources will be loaded here -->
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Leoaxis Technologies Pvt Ltd. All rights reserved.</p>
+        <p>Empowering education through innovative technology solutions</p>
+    </footer>
+
+    <script>
+        const resources = [
+            {
+                id: 1,
+                title: "AWS EC2 Fundamentals",
+                description: "Learn the basics of Amazon EC2 instances, security groups, and key pairs with hands-on examples.",
+                type: "notes",
+                icon: "☁️",
+                url: "content/aws-ec2-notes.html",
+                topic: "AWS"
+            },
+            {
+                id: 2,
+                title: "Python Programming Basics",
+                description: "Introduction to Python programming language with practical examples and exercises.",
+                type: "notes",
+                icon: "🐍",
+                url: "content/python-basics-notes.html",
+                topic: "Programming"
+            },
+            {
+                id: 3,
+                title: "Database Design Principles",
+                description: "Learn database normalization, ER diagrams, and design best practices for efficient databases.",
+                type: "notes",
+                icon: "🗄️",
+                url: "content/database-design-notes.html",
+                topic: "Database"
+            },
+            {
+                id: 4,
+                title: "Network Fundamentals",
+                description: "Understanding TCP/IP, OSI model, and networking concepts with practical examples.",
+                type: "notes",
+                icon: "🌐",
+                url: "content/networking-fundamentals-notes.html",
+                topic: "Networking"
+            },
+            {
+                id: 5,
+                title: "AWS S3 Storage Lab",
+                description: "Hands-on practice with Amazon S3 buckets, objects, and permissions in real scenarios.",
+                type: "labs",
+                icon: "🪣",
+                url: "content/aws-s3-lab.html",
+                topic: "AWS"
+            },
+            {
+                id: 6,
+                title: "Python Data Structures Lab",
+                description: "Practice with Python lists, dictionaries, sets, and tuples through coding exercises.",
+                type: "labs",
+                icon: "🔧",
+                url: "content/python-data-structures-lab.html",
+                topic: "Programming"
+            },
+            {
+                id: 7,
+                title: "AWS Architecture Presentation",
+                description: "Visual guide to designing scalable and resilient cloud architectures on AWS.",
+                type: "presentations",
+                icon: "🏗️",
+                url: "content/aws-architecture-presentation.html",
+                topic: "AWS"
+            },
+            {
+                id: 8,
+                title: "Programming Quiz",
+                description: "Test your programming knowledge with interactive questions covering multiple languages.",
+                type: "quizzes",
+                icon: "❓",
+                url: "content/programming-quiz.html",
+                topic: "Programming"
+            },
+            {
+                id: 9,
+                title: "AWS Comprehensive Quiz",
+                description: "Assess your AWS cloud computing knowledge across all major services and concepts.",
+                type: "quizzes",
+                icon: "☁️",
+                url: "content/aws-comprehensive-quiz.html",
+                topic: "AWS"
+            },
+            {
+                id: 10,
+                title: "Coding Challenge Game",
+                description: "Fun coding challenges and puzzles to improve your programming skills and logic.",
+                type: "games",
+                icon: "🎯",
+                url: "content/coding-game.html",
+                topic: "Programming"
+            },
+            {
+                id: 11,
+                title: "JavaScript Essentials",
+                description: "Master JavaScript fundamentals, ES6+ features, and modern development practices.",
+                type: "notes",
+                icon: "⚡",
+                url: "content/javascript-essentials-notes.html",
+                topic: "Programming"
+            },
+            {
+                id: 12,
+                title: "SQL Query Lab",
+                description: "Practice SQL queries with real-world database scenarios and complex joins.",
+                type: "labs",
+                icon: "🔍",
+                url: "content/sql-query-lab.html",
+                topic: "Database"
+            },
+            {
+                id: 13,
+                title: "Web Development Basics",
+                description: "Learn HTML, CSS, and JavaScript for modern web development from scratch.",
+                type: "notes",
+                icon: "🌐",
+                url: "content/web-development-basics.html",
+                topic: "Web Development"
+            },
+            {
+                id: 14,
+                title: "Docker Lab",
+                description: "Containerization with Docker - build, run, and deploy applications efficiently.",
+                type: "labs",
+                icon: "🐳",
+                url: "content/docker-lab.html",
+                topic: "DevOps"
+            },
+            {
+                id: 15,
+                title: "Cloud Security Notes",
+                description: "Essential cloud security principles, best practices, and compliance frameworks.",
+                type: "notes",
+                icon: "🔒",
+                url: "content/cloud-security-notes.html",
+                topic: "Security"
+            },
+            {
+                id: 16,
+                title: "Machine Learning Basics",
+                description: "Introduction to machine learning concepts, algorithms, and practical applications.",
+                type: "notes",
+                icon: "🤖",
+                url: "content/ml-basics-notes.html",
+                topic: "Machine Learning"
+            },
+            {
+                id: 17,
+                title: "DevOps Pipeline Lab",
+                description: "Build and deploy applications using CI/CD pipelines with modern tools.",
+                type: "labs",
+                icon: "🚀",
+                url: "content/devops-pipeline-lab.html",
+                topic: "DevOps"
+            },
+            {
+                id: 18,
+                title: "Git Version Control",
+                description: "Master Git for version control, branching strategies, and team collaboration.",
+                type: "notes",
+                icon: "📝",
+                url: "content/git-version-control.html",
+                topic: "Development Tools"
+            },
+            {
+                id: 19,
+                title: "Linux Command Line",
+                description: "Essential Linux commands for system administration and development workflows.",
+                type: "notes",
+                icon: "🐧",
+                url: "content/linux-command-line.html",
+                topic: "Operating Systems"
+            },
+            {
+                id: 20,
+                title: "Cybersecurity Notes",
+                description: "Fundamental cybersecurity concepts, threats, and defensive strategies.",
+                type: "notes",
+                icon: "🛡️",
+                url: "content/cybersecurity-notes.html",
+                topic: "Security"
+            },
+            {
+                id: 21,
+                title: "AWS Lambda Comprehensive",
+                description: "Complete guide to serverless computing with AWS Lambda and event-driven architecture.",
+                type: "notes",
+                icon: "⚡",
+                url: "content/aws-lambda-comprehensive.html",
+                topic: "AWS"
+            },
+            {
+                id: 22,
+                title: "AWS Lambda Notes",
+                description: "Introduction to AWS Lambda serverless functions and practical use cases.",
+                type: "notes",
+                icon: "🔧",
+                url: "content/aws-lambda-notes.html",
+                topic: "AWS"
+            },
+            {
+                id: 23,
+                title: "Network Troubleshooting Game",
+                description: "Interactive game to practice network troubleshooting skills and problem-solving.",
+                type: "games",
+                icon: "🔧",
+                url: "content/network-troubleshooting-game.html",
+                topic: "Networking"
+            },
+            {
+                id: 24,
+                title: "AWS Architect Game",
+                description: "Design and build cloud architectures in this interactive learning game.",
+                type: "games",
+                icon: "🏗️",
+                url: "content/aws-architect-game.html",
+                topic: "AWS"
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('leoaxis-theme', newTheme);
+            
+            const themeIcon = document.getElementById('themeIcon');
+            themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        function filterResources(type) {
+            currentFilter = type;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            displayResources();
+        }
+
+        function searchResources() {
+            displayResources();
+        }
+
+        function displayResources() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let filteredResources = resources;
+            
+            if (currentFilter !== 'all') {
+                filteredResources = filteredResources.filter(resource => resource.type === currentFilter);
+            }
+            
+            if (searchTerm) {
+                filteredResources = filteredResources.filter(resource => 
+                    resource.title.toLowerCase().includes(searchTerm) ||
+                    resource.description.toLowerCase().includes(searchTerm) ||
+                    resource.topic.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            const container = document.getElementById('resourcesContainer');
+            
+            if (filteredResources.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <h3>No resources found</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredResources.map(resource => `
+                <div class="resource">
+                    <div class="resource-header">
+                        <span class="resource-icon">${resource.icon}</span>
+                        <span class="resource-type ${resource.type}">${resource.type}</span>
+                    </div>
+                    <h3>${resource.title}</h3>
+                    <p>${resource.description}</p>
+                    <div class="resource-footer">
+                        <span class="resource-topic">${resource.topic}</span>
+                        <a href="${resource.url}" class="resource-link" target="_blank">Open</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            displayResources();
+            
+            const savedTheme = localStorage.getItem('leoaxis-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const themeIcon = document.getElementById('themeIcon');
+            themeIcon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        });
+    </script>
+</body>
+</html>

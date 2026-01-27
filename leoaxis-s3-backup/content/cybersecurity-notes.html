@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Essentials - LEOAXIS TECHNOLOGIES PVT LTD</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .content-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        .notes-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid #ef4444;
+        }
+        .threat {
+            background: #fef2f2;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 3px solid #ef4444;
+        }
+        .control {
+            background: #f0fdf4;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 3px solid #10b981;
+        }
+        .framework {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+        .attack-vector {
+            background: #fef3c7;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            border-left: 3px solid #f59e0b;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-container">
+        <div class="notes-header">
+            <h1>🛡️ Cybersecurity Essentials</h1>
+            <p>Fundamental Cybersecurity Concepts and Practices</p>
+            <p><strong>LEOAXIS TECHNOLOGIES PVT LTD</strong></p>
+        </div>
+
+        <div class="section">
+            <h2>What is Cybersecurity?</h2>
+            <p>Cybersecurity is the practice of protecting systems, networks, and programs from digital attacks. These cyberattacks are usually aimed at accessing, changing, or destroying sensitive information; extorting money from users; or interrupting normal business processes.</p>
+        </div>
+
+        <div class="section">
+            <h2>CIA Triad - Core Security Principles</h2>
+            <div class="control">
+                <h3>🔒 Confidentiality</h3>
+                <p>Ensuring that information is accessible only to those authorized to have access</p>
+                <ul>
+                    <li>Encryption of data at rest and in transit</li>
+                    <li>Access controls and authentication</li>
+                    <li>Data classification and handling</li>
+                </ul>
+            </div>
+            <div class="control">
+                <h3>🔧 Integrity</h3>
+                <p>Safeguarding the accuracy and completeness of information and processing methods</p>
+                <ul>
+                    <li>Digital signatures and checksums</li>
+                    <li>Version control and audit trails</li>
+                    <li>Input validation and sanitization</li>
+                </ul>
+            </div>
+            <div class="control">
+                <h3>⚡ Availability</h3>
+                <p>Ensuring that authorized users have access to information and associated assets when required</p>
+                <ul>
+                    <li>Redundancy and failover systems</li>
+                    <li>DDoS protection and load balancing</li>
+                    <li>Backup and disaster recovery</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Common Cyber Threats</h2>
+            
+            <div class="threat">
+                <h3>🦠 Malware</h3>
+                <p>Malicious software designed to damage or disrupt systems</p>
+                <ul>
+                    <li><strong>Viruses:</strong> Self-replicating programs that attach to other files</li>
+                    <li><strong>Worms:</strong> Standalone malware that spreads across networks</li>
+                    <li><strong>Trojans:</strong> Disguised malware that appears legitimate</li>
+                    <li><strong>Ransomware:</strong> Encrypts files and demands payment</li>
+                    <li><strong>Spyware:</strong> Secretly monitors user activities</li>
+                </ul>
+            </div>
+
+            <div class="threat">
+                <h3>🎣 Phishing</h3>
+                <p>Fraudulent attempts to obtain sensitive information by disguising as trustworthy entities</p>
+                <ul>
+                    <li><strong>Email Phishing:</strong> Fake emails requesting credentials</li>
+                    <li><strong>Spear Phishing:</strong> Targeted attacks on specific individuals</li>
+                    <li><strong>Whaling:</strong> Phishing attacks targeting executives</li>
+                    <li><strong>Smishing:</strong> Phishing via SMS messages</li>
+                </ul>
+            </div>
+
+            <div class="threat">
+                <h3>🔓 Password Attacks</h3>
+                <p>Attempts to gain unauthorized access by compromising passwords</p>
+                <ul>
+                    <li><strong>Brute Force:</strong> Systematic password guessing</li>
+                    <li><strong>Dictionary Attacks:</strong> Using common passwords</li>
+                    <li><strong>Credential Stuffing:</strong> Using leaked credentials</li>
+                    <li><strong>Rainbow Tables:</strong> Pre-computed hash lookups</li>
+                </ul>
+            </div>
+
+            <div class="threat">
+                <h3>🌐 Web Application Attacks</h3>
+                <p>Attacks targeting web applications and their vulnerabilities</p>
+                <ul>
+                    <li><strong>SQL Injection:</strong> Malicious SQL code execution</li>
+                    <li><strong>Cross-Site Scripting (XSS):</strong> Injecting malicious scripts</li>
+                    <li><strong>Cross-Site Request Forgery (CSRF):</strong> Unauthorized actions</li>
+                    <li><strong>Directory Traversal:</strong> Accessing unauthorized files</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Attack Vectors and Methods</h2>
+            
+            <div class="attack-vector">
+                <h3>🌊 Distributed Denial of Service (DDoS)</h3>
+                <p>Overwhelming systems with traffic to make them unavailable</p>
+                <ul>
+                    <li>Volume-based attacks (UDP floods, ICMP floods)</li>
+                    <li>Protocol attacks (SYN floods, Ping of Death)</li>
+                    <li>Application layer attacks (HTTP floods, Slowloris)</li>
+                </ul>
+            </div>
+
+            <div class="attack-vector">
+                <h3>👤 Social Engineering</h3>
+                <p>Manipulating people to divulge confidential information</p>
+                <ul>
+                    <li>Pretexting (creating false scenarios)</li>
+                    <li>Baiting (offering something enticing)</li>
+                    <li>Tailgating (following authorized personnel)</li>
+                    <li>Quid pro quo (offering services for information)</li>
+                </ul>
+            </div>
+
+            <div class="attack-vector">
+                <h3>🕳️ Advanced Persistent Threats (APT)</h3>
+                <p>Long-term targeted attacks to steal data or monitor systems</p>
+                <ul>
+                    <li>Initial compromise through spear phishing</li>
+                    <li>Lateral movement within networks</li>
+                    <li>Data exfiltration over extended periods</li>
+                    <li>Maintaining persistent access</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Security Controls and Countermeasures</h2>
+            
+            <h3>🔐 Access Controls</h3>
+            <div class="control">
+                <h4>Authentication</h4>
+                <ul>
+                    <li><strong>Multi-Factor Authentication (MFA):</strong> Something you know, have, and are</li>
+                    <li><strong>Single Sign-On (SSO):</strong> Centralized authentication</li>
+                    <li><strong>Biometric Authentication:</strong> Fingerprints, facial recognition</li>
+                    <li><strong>Certificate-based Authentication:</strong> Digital certificates</li>
+                </ul>
+            </div>
+
+            <div class="control">
+                <h4>Authorization</h4>
+                <ul>
+                    <li><strong>Role-Based Access Control (RBAC):</strong> Access based on roles</li>
+                    <li><strong>Attribute-Based Access Control (ABAC):</strong> Dynamic access decisions</li>
+                    <li><strong>Principle of Least Privilege:</strong> Minimum necessary access</li>
+                    <li><strong>Zero Trust Model:</strong> Never trust, always verify</li>
+                </ul>
+            </div>
+
+            <h3>🔒 Cryptography</h3>
+            <div class="control">
+                <h4>Encryption Types</h4>
+                <ul>
+                    <li><strong>Symmetric Encryption:</strong> Same key for encryption/decryption (AES)</li>
+                    <li><strong>Asymmetric Encryption:</strong> Public/private key pairs (RSA)</li>
+                    <li><strong>Hashing:</strong> One-way functions for integrity (SHA-256)</li>
+                    <li><strong>Digital Signatures:</strong> Authentication and non-repudiation</li>
+                </ul>
+            </div>
+
+            <h3>🛡️ Network Security</h3>
+            <div class="control">
+                <h4>Perimeter Security</h4>
+                <ul>
+                    <li><strong>Firewalls:</strong> Network traffic filtering</li>
+                    <li><strong>Intrusion Detection Systems (IDS):</strong> Monitoring for threats</li>
+                    <li><strong>Intrusion Prevention Systems (IPS):</strong> Active threat blocking</li>
+                    <li><strong>VPN:</strong> Secure remote access</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Security Frameworks and Standards</h2>
+            
+            <div class="framework">
+                <h3>🏛️ NIST Cybersecurity Framework</h3>
+                <p>Comprehensive framework for managing cybersecurity risk</p>
+                <ul>
+                    <li><strong>Identify:</strong> Asset management and risk assessment</li>
+                    <li><strong>Protect:</strong> Safeguards and protective measures</li>
+                    <li><strong>Detect:</strong> Continuous monitoring and detection</li>
+                    <li><strong>Respond:</strong> Incident response and communication</li>
+                    <li><strong>Recover:</strong> Recovery planning and improvements</li>
+                </ul>
+            </div>
+
+            <div class="framework">
+                <h3>📋 ISO 27001</h3>
+                <p>International standard for information security management</p>
+                <ul>
+                    <li>Information Security Management System (ISMS)</li>
+                    <li>Risk assessment and treatment</li>
+                    <li>Continuous improvement process</li>
+                    <li>Certification and compliance</li>
+                </ul>
+            </div>
+
+            <div class="framework">
+                <h3>🎯 OWASP Top 10</h3>
+                <p>Most critical web application security risks</p>
+                <ol>
+                    <li>Injection flaws</li>
+                    <li>Broken authentication</li>
+                    <li>Sensitive data exposure</li>
+                    <li>XML external entities (XXE)</li>
+                    <li>Broken access control</li>
+                    <li>Security misconfiguration</li>
+                    <li>Cross-site scripting (XSS)</li>
+                    <li>Insecure deserialization</li>
+                    <li>Using components with known vulnerabilities</li>
+                    <li>Insufficient logging and monitoring</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Incident Response</h2>
+            
+            <h3>📋 Incident Response Process</h3>
+            <ol>
+                <li><strong>Preparation:</strong> Develop policies, procedures, and tools</li>
+                <li><strong>Identification:</strong> Detect and analyze potential incidents</li>
+                <li><strong>Containment:</strong> Limit the scope and impact</li>
+                <li><strong>Eradication:</strong> Remove the threat from systems</li>
+                <li><strong>Recovery:</strong> Restore systems to normal operation</li>
+                <li><strong>Lessons Learned:</strong> Document and improve processes</li>
+            </ol>
+
+            <h3>🚨 Incident Classification</h3>
+            <ul>
+                <li><strong>Low:</strong> Minimal impact, routine handling</li>
+                <li><strong>Medium:</strong> Moderate impact, escalated response</li>
+                <li><strong>High:</strong> Significant impact, immediate response</li>
+                <li><strong>Critical:</strong> Severe impact, emergency response</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Security Awareness and Training</h2>
+            
+            <h3>👥 Human Factor Security</h3>
+            <ul>
+                <li><strong>Security Awareness Training:</strong> Regular education programs</li>
+                <li><strong>Phishing Simulations:</strong> Testing user awareness</li>
+                <li><strong>Security Policies:</strong> Clear guidelines and procedures</li>
+                <li><strong>Incident Reporting:</strong> Encouraging threat reporting</li>
+            </ul>
+
+            <h3>🎯 Training Topics</h3>
+            <ul>
+                <li>Password security and management</li>
+                <li>Email and web browsing safety</li>
+                <li>Social engineering awareness</li>
+                <li>Mobile device security</li>
+                <li>Data handling and classification</li>
+                <li>Incident reporting procedures</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Emerging Security Trends</h2>
+            
+            <h3>☁️ Cloud Security</h3>
+            <ul>
+                <li>Shared responsibility model</li>
+                <li>Cloud Access Security Brokers (CASB)</li>
+                <li>Container and serverless security</li>
+                <li>Multi-cloud security strategies</li>
+            </ul>
+
+            <h3>🤖 AI and Machine Learning in Security</h3>
+            <ul>
+                <li>Behavioral analytics and anomaly detection</li>
+                <li>Automated threat hunting</li>
+                <li>Predictive security analytics</li>
+                <li>AI-powered security orchestration</li>
+            </ul>
+
+            <h3>🌐 IoT Security</h3>
+            <ul>
+                <li>Device authentication and encryption</li>
+                <li>Secure firmware updates</li>
+                <li>Network segmentation for IoT</li>
+                <li>Privacy and data protection</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Compliance and Regulations</h2>
+            
+            <h3>📜 Key Regulations</h3>
+            <ul>
+                <li><strong>GDPR:</strong> General Data Protection Regulation (EU)</li>
+                <li><strong>CCPA:</strong> California Consumer Privacy Act</li>
+                <li><strong>HIPAA:</strong> Health Insurance Portability and Accountability Act</li>
+                <li><strong>SOX:</strong> Sarbanes-Oxley Act</li>
+                <li><strong>PCI DSS:</strong> Payment Card Industry Data Security Standard</li>
+            </ul>
+
+            <h3>✅ Compliance Requirements</h3>
+            <ul>
+                <li>Data protection and privacy</li>
+                <li>Access controls and audit trails</li>
+                <li>Incident response and breach notification</li>
+                <li>Regular security assessments</li>
+                <li>Employee training and awareness</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Security Tools and Technologies</h2>
+            
+            <h3>🔍 Security Monitoring</h3>
+            <ul>
+                <li><strong>SIEM:</strong> Security Information and Event Management</li>
+                <li><strong>SOAR:</strong> Security Orchestration, Automation, and Response</li>
+                <li><strong>EDR:</strong> Endpoint Detection and Response</li>
+                <li><strong>NDR:</strong> Network Detection and Response</li>
+            </ul>
+
+            <h3>🛡️ Protection Tools</h3>
+            <ul>
+                <li><strong>Antivirus/Anti-malware:</strong> Signature and behavior-based detection</li>
+                <li><strong>WAF:</strong> Web Application Firewalls</li>
+                <li><strong>DLP:</strong> Data Loss Prevention</li>
+                <li><strong>PAM:</strong> Privileged Access Management</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Best Practices Summary</h2>
+            <ul>
+                <li><strong>Defense in Depth:</strong> Multiple layers of security controls</li>
+                <li><strong>Regular Updates:</strong> Keep systems and software current</li>
+                <li><strong>Backup Strategy:</strong> Regular, tested backups</li>
+                <li><strong>Network Segmentation:</strong> Limit lateral movement</li>
+                <li><strong>Monitoring and Logging:</strong> Comprehensive visibility</li>
+                <li><strong>Incident Response Plan:</strong> Prepared response procedures</li>
+                <li><strong>Security Awareness:</strong> Educated and vigilant users</li>
+                <li><strong>Risk Assessment:</strong> Regular security evaluations</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Security Best Practices - Leoaxis Learning Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .security-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s ease;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .security-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .security-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .threat-level {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .threat-critical {
+            background: #dc3545;
+            color: white;
+        }
+
+        .threat-high {
+            background: #fd7e14;
+            color: white;
+        }
+
+        .threat-medium {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .threat-low {
+            background: #28a745;
+            color: white;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .policy-example {
+            background: #34495e;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .checklist {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: #e9ecef;
+        }
+
+        .checklist-item.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e74c3c;
+            border-radius: 3px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .checkbox.checked {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .alert {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left-color: #dc3545;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left-color: #ffc107;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left-color: #17a2b8;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+
+        .framework-comparison {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .comparison-table th {
+            background: #e74c3c;
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .back-button {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px 0;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .security-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Cloud Security Best Practices</h1>
+            <p>Comprehensive guide to securing cloud infrastructure and applications</p>
+        </div>
+
+        <!-- Security Fundamentals -->
+        <div class="content-section">
+            <h2 class="section-title">🔐 Cloud Security Fundamentals</h2>
+            
+            <div class="alert alert-danger">
+                <strong>⚠️ Critical Security Principle:</strong> Security is a shared responsibility between cloud providers and customers. Understanding this shared responsibility model is crucial for effective cloud security.
+            </div>
+
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-icon">🏛️</div>
+                    <h3>Shared Responsibility Model</h3>
+                    <p><strong>Cloud Provider:</strong> Physical security, infrastructure, hypervisor</p>
+                    <p><strong>Customer:</strong> Data, applications, OS, network configuration</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🔑</div>
+                    <h3>Identity & Access Management</h3>
+                    <p>Control who can access what resources and under what conditions</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🔒</div>
+                    <h3>Data Protection</h3>
+                    <p>Encryption at rest, in transit, and in processing</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🌐</div>
+                    <h3>Network Security</h3>
+                    <p>Firewalls, VPCs, security groups, and network segmentation</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Threat Landscape -->
+        <div class="content-section">
+            <h2 class="section-title">⚠️ Cloud Security Threats</h2>
+            
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-icon">💀</div>
+                    <h3>Data Breaches</h3>
+                    <span class="threat-level threat-critical">CRITICAL</span>
+                    <p>Unauthorized access to sensitive data due to misconfigurations or weak access controls</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🎭</div>
+                    <h3>Account Hijacking</h3>
+                    <span class="threat-level threat-high">HIGH</span>
+                    <p>Compromised credentials leading to unauthorized account access</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🕳️</div>
+                    <h3>Insecure APIs</h3>
+                    <span class="threat-level threat-high">HIGH</span>
+                    <p>Vulnerable APIs exposing data and functionality to attackers</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">⚙️</div>
+                    <h3>Misconfigurations</h3>
+                    <span class="threat-level threat-medium">MEDIUM</span>
+                    <p>Improperly configured cloud services creating security vulnerabilities</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🏠</div>
+                    <h3>Insider Threats</h3>
+                    <span class="threat-level threat-medium">MEDIUM</span>
+                    <p>Malicious or negligent actions by authorized users</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🚫</div>
+                    <h3>DDoS Attacks</h3>
+                    <span class="threat-level threat-low">LOW</span>
+                    <p>Distributed denial of service attacks targeting availability</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Identity and Access Management -->
+        <div class="content-section">
+            <h2 class="section-title">🔑 Identity & Access Management (IAM)</h2>
+            
+            <div class="alert alert-info">
+                <strong>💡 IAM Best Practice:</strong> Follow the principle of least privilege - grant only the minimum permissions necessary for users to perform their job functions.
+            </div>
+
+            <h3>AWS IAM Policy Example</h3>
+            <div class="policy-example">
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::my-secure-bucket/*",
+      "Condition": {
+        "IpAddress": {
+          "aws:SourceIp": "203.0.113.0/24"
+        }
+      }
+    }
+  ]
+}
+            </div>
+
+            <h3>Multi-Factor Authentication (MFA)</h3>
+            <div class="code-block">
+# Enable MFA for AWS CLI
+aws iam create-virtual-mfa-device --virtual-mfa-device-name MyMFADevice
+
+# Assign MFA device to user
+aws iam enable-mfa-device --user-name john.doe \
+  --serial-number arn:aws:iam::123456789012:mfa/MyMFADevice \
+  --authentication-code1 123456 \
+  --authentication-code2 789012
+            </div>
+
+            <div class="checklist">
+                <h4>🔐 IAM Security Checklist</h4>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Enable MFA for all privileged accounts</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Use IAM roles instead of long-term access keys</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Implement password policies and rotation</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Regular access reviews and cleanup</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Use service-linked roles for AWS services</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Enable CloudTrail for audit logging</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Protection -->
+        <div class="content-section">
+            <h2 class="section-title">🔒 Data Protection & Encryption</h2>
+            
+            <div class="alert alert-warning">
+                <strong>🔐 Encryption Strategy:</strong> Implement defense in depth with encryption at rest, in transit, and in processing. Use strong encryption algorithms and proper key management.
+            </div>
+
+            <h3>Encryption at Rest</h3>
+            <div class="code-block">
+# AWS S3 Server-Side Encryption
+aws s3api put-bucket-encryption \
+  --bucket my-secure-bucket \
+  --server-side-encryption-configuration '{
+    "Rules": [{
+      "ApplyServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "aws:kms",
+        "KMSMasterKeyID": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012"
+      }
+    }]
+  }'
+
+# RDS Encryption
+aws rds create-db-instance \
+  --db-instance-identifier mydb \
+  --storage-encrypted \
+  --kms-key-id arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012
+            </div>
+
+            <h3>Encryption in Transit</h3>
+            <div class="code-block">
+# Force HTTPS for S3 Bucket
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyInsecureConnections",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::my-secure-bucket",
+        "arn:aws:s3:::my-secure-bucket/*"
+      ],
+      "Condition": {
+        "Bool": {
+          "aws:SecureTransport": "false"
+        }
+      }
+    }
+  ]
+}
+            </div>
+
+            <h3>Key Management Best Practices</h3>
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-icon">🗝️</div>
+                    <h4>Key Rotation</h4>
+                    <p>Regularly rotate encryption keys to limit exposure</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🏦</div>
+                    <h4>Hardware Security Modules</h4>
+                    <p>Use HSMs for high-security key storage</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🔐</div>
+                    <h4>Envelope Encryption</h4>
+                    <p>Use data keys encrypted by master keys</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">📋</div>
+                    <h4>Key Policies</h4>
+                    <p>Implement strict access controls for keys</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Security -->
+        <div class="content-section">
+            <h2 class="section-title">🌐 Network Security</h2>
+            
+            <h3>Virtual Private Cloud (VPC) Configuration</h3>
+            <div class="code-block">
+# Create VPC with private and public subnets
+aws ec2 create-vpc --cidr-block 10.0.0.0/16
+
+# Create public subnet
+aws ec2 create-subnet --vpc-id vpc-12345678 --cidr-block 10.0.1.0/24
+
+# Create private subnet
+aws ec2 create-subnet --vpc-id vpc-12345678 --cidr-block 10.0.2.0/24
+
+# Create security group with restrictive rules
+aws ec2 create-security-group \
+  --group-name web-servers \
+  --description "Security group for web servers" \
+  --vpc-id vpc-12345678
+            </div>
+
+            <h3>Security Groups vs NACLs</h3>
+            <div class="framework-comparison">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Security Groups</th>
+                            <th>Network ACLs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Level</td>
+                            <td>Instance level</td>
+                            <td>Subnet level</td>
+                        </tr>
+                        <tr>
+                            <td>Rules</td>
+                            <td>Allow rules only</td>
+                            <td>Allow and deny rules</td>
+                        </tr>
+                        <tr>
+                            <td>State</td>
+                            <td>Stateful</td>
+                            <td>Stateless</td>
+                        </tr>
+                        <tr>
+                            <td>Rule Evaluation</td>
+                            <td>All rules evaluated</td>
+                            <td>Rules processed in order</td>
+                        </tr>
+                        <tr>
+                            <td>Default</td>
+                            <td>Deny all inbound</td>
+                            <td>Allow all traffic</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Web Application Firewall (WAF)</h3>
+            <div class="policy-example">
+{
+  "Name": "SQLInjectionRule",
+  "MetricName": "SQLInjectionRule",
+  "Rule": {
+    "Name": "SQLInjectionRule",
+    "MetricName": "SQLInjectionRule",
+    "Predicates": [
+      {
+        "Negated": false,
+        "Type": "SqlInjectionMatch",
+        "DataId": "SqlInjectionMatchSet"
+      }
+    ]
+  },
+  "Action": {
+    "Type": "BLOCK"
+  },
+  "Priority": 1
+}
+            </div>
+        </div>
+
+        <!-- Monitoring and Compliance -->
+        <div class="content-section">
+            <h2 class="section-title">📊 Security Monitoring & Compliance</h2>
+            
+            <div class="alert alert-success">
+                <strong>✅ Monitoring Strategy:</strong> Implement continuous monitoring with automated alerting for security events. Use SIEM tools and threat intelligence for proactive threat detection.
+            </div>
+
+            <h3>AWS CloudTrail Configuration</h3>
+            <div class="code-block">
+# Create CloudTrail for audit logging
+aws cloudtrail create-trail \
+  --name my-security-trail \
+  --s3-bucket-name my-cloudtrail-bucket \
+  --include-global-service-events \
+  --is-multi-region-trail \
+  --enable-log-file-validation
+
+# Start logging
+aws cloudtrail start-logging --name my-security-trail
+            </div>
+
+            <h3>Security Monitoring Tools</h3>
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-icon">👁️</div>
+                    <h4>AWS GuardDuty</h4>
+                    <p>Threat detection using machine learning</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🔍</div>
+                    <h4>AWS Security Hub</h4>
+                    <p>Centralized security findings management</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">📋</div>
+                    <h4>AWS Config</h4>
+                    <p>Configuration compliance monitoring</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🚨</div>
+                    <h4>CloudWatch Alarms</h4>
+                    <p>Real-time monitoring and alerting</p>
+                </div>
+            </div>
+
+            <h3>Compliance Frameworks</h3>
+            <div class="checklist">
+                <h4>🏛️ Common Compliance Standards</h4>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>SOC 2 Type II - Security, availability, processing integrity</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>ISO 27001 - Information security management</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>PCI DSS - Payment card industry data security</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>GDPR - General Data Protection Regulation</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>HIPAA - Health Insurance Portability and Accountability</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>FedRAMP - Federal Risk and Authorization Management</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Incident Response -->
+        <div class="content-section">
+            <h2 class="section-title">🚨 Incident Response & Recovery</h2>
+            
+            <div class="alert alert-danger">
+                <strong>🚨 Incident Response Plan:</strong> Have a well-defined incident response plan with clear roles, responsibilities, and communication procedures. Practice with regular drills.
+            </div>
+
+            <h3>Incident Response Phases</h3>
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-icon">🎯</div>
+                    <h4>1. Preparation</h4>
+                    <p>Establish policies, procedures, and response team</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🔍</div>
+                    <h4>2. Detection & Analysis</h4>
+                    <p>Identify and analyze security incidents</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🛡️</div>
+                    <h4>3. Containment</h4>
+                    <p>Isolate and contain the security threat</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🔧</div>
+                    <h4>4. Eradication & Recovery</h4>
+                    <p>Remove threats and restore normal operations</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">📚</div>
+                    <h4>5. Lessons Learned</h4>
+                    <p>Document and improve response procedures</p>
+                </div>
+            </div>
+
+            <h3>Automated Response Actions</h3>
+            <div class="code-block">
+# AWS Lambda function for automated response
+import boto3
+import json
+
+def lambda_handler(event, context):
+    # Parse GuardDuty finding
+    finding = json.loads(event['Records'][0]['Sns']['Message'])
+    
+    if finding['severity'] >= 7.0:  # High severity
+        # Isolate compromised instance
+        ec2 = boto3.client('ec2')
+        instance_id = finding['service']['remoteIpDetails']['instanceId']
+        
+        # Create isolation security group
+        response = ec2.create_security_group(
+            GroupName='isolation-sg',
+            Description='Isolation security group for compromised instances'
+        )
+        
+        # Apply isolation security group
+        ec2.modify_instance_attribute(
+            InstanceId=instance_id,
+            Groups=[response['GroupId']]
+        )
+        
+        # Send notification
+        sns = boto3.client('sns')
+        sns.publish(
+            TopicArn='arn:aws:sns:us-east-1:123456789012:security-alerts',
+            Message=f'Instance {instance_id} has been isolated due to high-severity security finding'
+        )
+    
+    return {'statusCode': 200}
+            </div>
+        </div>
+
+        <!-- Security Best Practices Summary -->
+        <div class="content-section">
+            <h2 class="section-title">✨ Security Best Practices Summary</h2>
+            
+            <div class="checklist">
+                <h4>🛡️ Essential Security Controls</h4>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Implement multi-factor authentication (MFA) everywhere</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Use encryption for data at rest and in transit</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Apply principle of least privilege access</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Enable comprehensive logging and monitoring</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Regular security assessments and penetration testing</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Implement automated security scanning and compliance checks</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Maintain incident response and disaster recovery plans</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Regular security training for all personnel</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Keep all systems and software updated</span>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklist(this)">
+                    <div class="checkbox"></div>
+                    <span>Implement network segmentation and zero trust architecture</span>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>🎯 Remember:</strong> Cloud security is an ongoing process, not a one-time setup. Continuously monitor, assess, and improve your security posture to stay ahead of evolving threats.
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-button">← Back to Dashboard</a>
+    </div>
+
+    <script>
+        function toggleChecklist(item) {
+            const checkbox = item.querySelector('.checkbox');
+            const isCompleted = item.classList.contains('completed');
+            
+            if (isCompleted) {
+                item.classList.remove('completed');
+                checkbox.classList.remove('checked');
+                checkbox.innerHTML = '';
+            } else {
+                item.classList.add('completed');
+                checkbox.classList.add('checked');
+                checkbox.innerHTML = '✓';
+            }
+        }
+
+        // Add interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add copy functionality to code blocks
+            const codeBlocks = document.querySelectorAll('.code-block, .policy-example');
+            codeBlocks.forEach(block => {
+                block.style.cursor = 'pointer';
+                block.title = 'Click to copy';
+                block.addEventListener('click', function() {
+                    navigator.clipboard.writeText(this.textContent).then(() => {
+                        const originalBg = this.style.backgroundColor;
+                        this.style.backgroundColor = '#27ae60';
+                        setTimeout(() => {
+                            this.style.backgroundColor = originalBg;
+                        }, 200);
+                    });
+                });
+            });
+
+            // Add hover effects to security cards
+            const securityCards = document.querySelectorAll('.security-card');
+            securityCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.borderLeftWidth = '8px';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.borderLeftWidth = '5px';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

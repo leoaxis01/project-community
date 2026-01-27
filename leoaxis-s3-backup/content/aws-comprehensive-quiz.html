@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Comprehensive Quiz - Leoaxis Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #232f3e 0%, #ff9900 100%);
+            min-height: 100vh;
+        }
+        
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 2rem 0;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #232f3e, #ff9900);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .quiz-stats {
+            display: flex;
+            justify-content: space-around;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #232f3e;
+        }
+        
+        .question-container {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-left: 5px solid #ff9900;
+        }
+        
+        .question {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #232f3e;
+        }
+        
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .option {
+            background: white;
+            margin: 0.5rem 0;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #e9ecef;
+        }
+        
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        
+        .option.selected {
+            background: #e8f5e8;
+            border-color: #4caf50;
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #232f3e;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1a252f;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #ff9900;
+            color: white;
+        }
+        
+        .result {
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        .result.excellent {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        
+        .result.good {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+        
+        .result.needs-improvement {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+        
+        .explanation {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid #2196f3;
+            display: none;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #232f3e;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #232f3e, #ff9900);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        @media (max-width: 768px) {
+            .quiz-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="quiz-container">
+        <div class="header">
+            <h1>☁️ AWS Comprehensive Knowledge Quiz</h1>
+            <p>Test your AWS cloud computing expertise across multiple services</p>
+        </div>
+        
+        <div class="quiz-stats">
+            <div class="stat-item">
+                <div class="stat-number" id="currentQuestion">1</div>
+                <div>Question</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalQuestions">20</div>
+                <div>Total</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="score">0</div>
+                <div>Score</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="percentage">0%</div>
+                <div>Accuracy</div>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+        
+        <div class="question-container" id="questionContainer">
+            <div class="question" id="questionText">Loading question...</div>
+            <ul class="options" id="optionsList"></ul>
+            <div class="explanation" id="explanation"></div>
+        </div>
+        
+        <div class="buttons">
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
+            <button class="btn btn-warning" id="hintBtn" onclick="showHint()">💡 Hint</button>
+            <button class="btn btn-success" id="finishBtn" onclick="finishQuiz()" style="display: none;">Finish Quiz</button>
+        </div>
+        
+        <div class="result" id="finalResult"></div>
+    </div>
+
+    <script>
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let quizCompleted = false;
+        
+        const questions = [
+            {
+                question: "What does EC2 stand for in AWS?",
+                options: [
+                    "Elastic Compute Cloud",
+                    "Enhanced Computing Cluster",
+                    "Elastic Container Cloud",
+                    "Enterprise Compute Center"
+                ],
+                correct: 0,
+                explanation: "EC2 stands for Elastic Compute Cloud, which provides scalable computing capacity in the AWS cloud.",
+                hint: "Think about the key features: elasticity and computing in the cloud."
+            },
+            {
+                question: "Which AWS service is primarily used for object storage?",
+                options: [
+                    "EBS (Elastic Block Store)",
+                    "EFS (Elastic File System)",
+                    "S3 (Simple Storage Service)",
+                    "Glacier"
+                ],
+                correct: 2,
+                explanation: "S3 (Simple Storage Service) is AWS's object storage service, designed to store and retrieve any amount of data from anywhere.",
+                hint: "This service is often used for websites, mobile apps, and data archiving."
+            },
+            {
+                question: "What is the maximum size of an S3 object?",
+                options: [
+                    "5 GB",
+                    "5 TB",
+                    "100 GB",
+                    "1 TB"
+                ],
+                correct: 1,
+                explanation: "The maximum size of a single S3 object is 5 TB (terabytes).",
+                hint: "Think in terabytes, not gigabytes for this limit."
+            },
+            {
+                question: "Which AWS service provides a managed relational database?",
+                options: [
+                    "DynamoDB",
+                    "RDS (Relational Database Service)",
+                    "Redshift",
+                    "ElastiCache"
+                ],
+                correct: 1,
+                explanation: "RDS (Relational Database Service) provides managed relational databases including MySQL, PostgreSQL, Oracle, and SQL Server.",
+                hint: "The name contains 'Relational Database' in it."
+            },
+            {
+                question: "What is AWS Lambda primarily used for?",
+                options: [
+                    "Virtual machine hosting",
+                    "Serverless computing",
+                    "Database management",
+                    "Content delivery"
+                ],
+                correct: 1,
+                explanation: "AWS Lambda is a serverless computing service that runs code without provisioning or managing servers.",
+                hint: "No servers to manage - it's 'serverless'."
+            },
+            {
+                question: "Which service is AWS's content delivery network (CDN)?",
+                options: [
+                    "Route 53",
+                    "CloudFront",
+                    "API Gateway",
+                    "Direct Connect"
+                ],
+                correct: 1,
+                explanation: "CloudFront is AWS's content delivery network (CDN) service that delivers content with low latency and high transfer speeds.",
+                hint: "Think about delivering content from the 'front' to users quickly."
+            },
+            {
+                question: "What is the AWS Free Tier EC2 instance type?",
+                options: [
+                    "t2.nano",
+                    "t2.micro",
+                    "t3.small",
+                    "t2.small"
+                ],
+                correct: 1,
+                explanation: "The AWS Free Tier includes 750 hours per month of t2.micro instances for the first 12 months.",
+                hint: "It's the smallest 't2' instance type available."
+            },
+            {
+                question: "Which AWS service is used for DNS management?",
+                options: [
+                    "CloudFront",
+                    "Route 53",
+                    "VPC",
+                    "Direct Connect"
+                ],
+                correct: 1,
+                explanation: "Route 53 is AWS's scalable Domain Name System (DNS) web service.",
+                hint: "The name refers to DNS port 53."
+            },
+            {
+                question: "What does VPC stand for in AWS?",
+                options: [
+                    "Virtual Private Cloud",
+                    "Virtual Public Cloud",
+                    "Virtual Processing Center",
+                    "Virtual Private Container"
+                ],
+                correct: 0,
+                explanation: "VPC stands for Virtual Private Cloud, which provides a logically isolated section of the AWS cloud.",
+                hint: "It's about creating a private network in the cloud."
+            },
+            {
+                question: "Which AWS service provides monitoring and observability?",
+                options: [
+                    "CloudTrail",
+                    "CloudWatch",
+                    "Config",
+                    "Inspector"
+                ],
+                correct: 1,
+                explanation: "CloudWatch provides monitoring and observability for AWS resources and applications.",
+                hint: "You 'watch' your cloud resources with this service."
+            },
+            {
+                question: "What is the default storage class for S3 objects?",
+                options: [
+                    "S3 Standard-IA",
+                    "S3 Standard",
+                    "S3 Glacier",
+                    "S3 One Zone-IA"
+                ],
+                correct: 1,
+                explanation: "S3 Standard is the default storage class, designed for frequently accessed data.",
+                hint: "It's the 'standard' option when you don't specify otherwise."
+            },
+            {
+                question: "Which AWS service is used for serverless API management?",
+                options: [
+                    "API Gateway",
+                    "Application Load Balancer",
+                    "CloudFront",
+                    "Route 53"
+                ],
+                correct: 0,
+                explanation: "API Gateway is a fully managed service for creating, publishing, and managing APIs at any scale.",
+                hint: "It's literally called 'API Gateway'."
+            },
+            {
+                question: "What is the minimum and maximum size for an EBS volume?",
+                options: [
+                    "1 GB to 16 TB",
+                    "1 GB to 64 TB",
+                    "500 MB to 32 TB",
+                    "1 GB to 32 TB"
+                ],
+                correct: 1,
+                explanation: "EBS volumes can range from 1 GB to 64 TB depending on the volume type.",
+                hint: "The maximum is quite large - think in tens of terabytes."
+            },
+            {
+                question: "Which AWS service provides managed NoSQL database?",
+                options: [
+                    "RDS",
+                    "DynamoDB",
+                    "Redshift",
+                    "Aurora"
+                ],
+                correct: 1,
+                explanation: "DynamoDB is AWS's managed NoSQL database service that provides fast and predictable performance.",
+                hint: "It's the 'Dynamo' database service."
+            },
+            {
+                question: "What is AWS IAM primarily used for?",
+                options: [
+                    "Instance management",
+                    "Identity and Access Management",
+                    "Image and Asset Management",
+                    "Infrastructure Automation Management"
+                ],
+                correct: 1,
+                explanation: "IAM (Identity and Access Management) controls access to AWS services and resources securely.",
+                hint: "IAM stands for Identity and Access Management."
+            },
+            {
+                question: "Which AWS service is used for message queuing?",
+                options: [
+                    "SNS",
+                    "SES",
+                    "SQS",
+                    "SWF"
+                ],
+                correct: 2,
+                explanation: "SQS (Simple Queue Service) is a message queuing service for decoupling and scaling microservices.",
+                hint: "Think 'Queue Service' for message queuing."
+            },
+            {
+                question: "What is the AWS service for data warehousing?",
+                options: [
+                    "RDS",
+                    "DynamoDB",
+                    "Redshift",
+                    "Aurora"
+                ],
+                correct: 2,
+                explanation: "Redshift is AWS's data warehouse service, optimized for analytics workloads.",
+                hint: "It's named after the astronomical term for light shifting to longer wavelengths."
+            },
+            {
+                question: "Which AWS service provides elastic load balancing?",
+                options: [
+                    "Auto Scaling",
+                    "Elastic Load Balancer (ELB)",
+                    "CloudFront",
+                    "Route 53"
+                ],
+                correct: 1,
+                explanation: "Elastic Load Balancer (ELB) distributes incoming application traffic across multiple targets.",
+                hint: "It's specifically called 'Elastic Load Balancer'."
+            },
+            {
+                question: "What is the AWS CLI primarily used for?",
+                options: [
+                    "Web-based management",
+                    "Command-line interface for AWS services",
+                    "Mobile app development",
+                    "Database administration"
+                ],
+                correct: 1,
+                explanation: "AWS CLI (Command Line Interface) allows you to manage AWS services from the command line.",
+                hint: "CLI stands for Command Line Interface."
+            },
+            {
+                question: "Which AWS service provides container orchestration?",
+                options: [
+                    "ECS (Elastic Container Service)",
+                    "EC2",
+                    "Lambda",
+                    "Batch"
+                ],
+                correct: 0,
+                explanation: "ECS (Elastic Container Service) is a container orchestration service that supports Docker containers.",
+                hint: "It's the 'Container Service' for managing containers."
+            }
+        ];
+        
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            document.getElementById('questionText').textContent = `${currentQuestionIndex + 1}. ${question.question}`;
+            
+            const optionsList = document.getElementById('optionsList');
+            optionsList.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const li = document.createElement('li');
+                li.className = 'option';
+                li.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+                li.onclick = () => selectOption(index, li);
+                optionsList.appendChild(li);
+            });
+            
+            document.getElementById('explanation').style.display = 'none';
+            document.getElementById('nextBtn').disabled = true;
+            selectedAnswer = null;
+            
+            updateProgress();
+            updateStats();
+        }
+        
+        function selectOption(index, element) {
+            // Remove previous selections
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Mark selected option
+            element.classList.add('selected');
+            selectedAnswer = index;
+            
+            // Show correct/incorrect
+            const question = questions[currentQuestionIndex];
+            document.querySelectorAll('.option').forEach((opt, i) => {
+                if (i === question.correct) {
+                    opt.classList.add('correct');
+                } else if (i === selectedAnswer && i !== question.correct) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            // Update score
+            if (selectedAnswer === question.correct) {
+                score++;
+            }
+            
+            // Show explanation
+            const explanation = document.getElementById('explanation');
+            explanation.textContent = question.explanation;
+            explanation.style.display = 'block';
+            
+            // Enable next button
+            document.getElementById('nextBtn').disabled = false;
+            
+            updateStats();
+        }
+        
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex >= questions.length) {
+                finishQuiz();
+            } else {
+                if (currentQuestionIndex === questions.length - 1) {
+                    document.getElementById('nextBtn').style.display = 'none';
+                    document.getElementById('finishBtn').style.display = 'inline-block';
+                }
+                loadQuestion();
+            }
+        }
+        
+        function showHint() {
+            const question = questions[currentQuestionIndex];
+            alert(`💡 Hint: ${question.hint}`);
+        }
+        
+        function finishQuiz() {
+            quizCompleted = true;
+            const percentage = Math.round((score / questions.length) * 100);
+            
+            let resultClass, resultMessage, resultIcon;
+            
+            if (percentage >= 80) {
+                resultClass = 'excellent';
+                resultMessage = 'Excellent! You have a strong understanding of AWS services.';
+                resultIcon = '🏆';
+            } else if (percentage >= 60) {
+                resultClass = 'good';
+                resultMessage = 'Good job! You have a solid foundation, but there\'s room for improvement.';
+                resultIcon = '👍';
+            } else {
+                resultClass = 'needs-improvement';
+                resultMessage = 'Keep studying! Review the AWS documentation and try again.';
+                resultIcon = '📚';
+            }
+            
+            const resultDiv = document.getElementById('finalResult');
+            resultDiv.className = `result show ${resultClass}`;
+            resultDiv.innerHTML = `
+                <h2>${resultIcon} Quiz Complete!</h2>
+                <p><strong>Final Score: ${score}/${questions.length} (${percentage}%)</strong></p>
+                <p>${resultMessage}</p>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-primary" onclick="restartQuiz()">🔄 Retake Quiz</button>
+                    <a href="../index.html" class="btn btn-warning" style="text-decoration: none; display: inline-block; margin-left: 1rem;">📚 More Resources</a>
+                </div>
+            `;
+            
+            document.getElementById('questionContainer').style.display = 'none';
+            document.querySelector('.buttons').style.display = 'none';
+        }
+        
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+            quizCompleted = false;
+            
+            document.getElementById('questionContainer').style.display = 'block';
+            document.querySelector('.buttons').style.display = 'flex';
+            document.getElementById('nextBtn').style.display = 'inline-block';
+            document.getElementById('finishBtn').style.display = 'none';
+            document.getElementById('finalResult').classList.remove('show');
+            
+            loadQuestion();
+        }
+        
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+        }
+        
+        function updateStats() {
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('score').textContent = score;
+            
+            const percentage = currentQuestionIndex > 0 ? Math.round((score / (currentQuestionIndex + 1)) * 100) : 0;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+        }
+        
+        // Initialize quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuestion();
+        });
+    </script>
+</body>
+</html>

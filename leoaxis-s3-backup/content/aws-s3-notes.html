@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon S3 Complete Guide - Leoaxis Learning</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .content-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        
+        .notes-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid var(--notes-color);
+        }
+        
+        .concept-box {
+            background: var(--info-light);
+            border: 2px solid var(--info);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .example-box {
+            background: var(--success-light);
+            border: 2px solid var(--success);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .warning-box {
+            background: var(--warning-light);
+            border: 2px solid var(--warning);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 0.75rem 1.5rem;
+            background: var(--notes-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 1000;
+        }
+        
+        .toc {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+        
+        .toc a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="content-container">
+        <div class="notes-header">
+            <h1>📝 Amazon S3 Complete Guide</h1>
+            <p><strong>Duration:</strong> 30 minutes | <strong>Difficulty:</strong> Intermediate | <strong>Topic:</strong> AWS Storage</p>
+            <p>Comprehensive notes covering S3 buckets, objects, permissions, versioning, and best practices</p>
+        </div>
+
+        <div class="toc">
+            <h2>📚 Table of Contents</h2>
+            <ul>
+                <li><a href="#introduction">1. Introduction to Amazon S3</a></li>
+                <li><a href="#core-concepts">2. Core Concepts</a></li>
+                <li><a href="#bucket-management">3. Bucket Management</a></li>
+                <li><a href="#object-operations">4. Object Operations</a></li>
+                <li><a href="#security">5. Security & Permissions</a></li>
+                <li><a href="#versioning">6. Versioning & Lifecycle</a></li>
+                <li><a href="#storage-classes">7. Storage Classes</a></li>
+                <li><a href="#best-practices">8. Best Practices</a></li>
+                <li><a href="#pricing">9. Pricing & Cost Optimization</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="introduction">
+            <h2>1. Introduction to Amazon S3</h2>
+            
+            <div class="concept-box">
+                <h3>🎯 What is Amazon S3?</h3>
+                <p><strong>Amazon Simple Storage Service (S3)</strong> is a highly scalable, durable, and secure object storage service provided by AWS. It's designed to store and retrieve any amount of data from anywhere on the web.</p>
+            </div>
+            
+            <h3>Key Features:</h3>
+            <ul>
+                <li><strong>Scalability:</strong> Virtually unlimited storage capacity</li>
+                <li><strong>Durability:</strong> 99.999999999% (11 9's) durability</li>
+                <li><strong>Availability:</strong> 99.99% availability SLA</li>
+                <li><strong>Security:</strong> Multiple layers of security controls</li>
+                <li><strong>Performance:</strong> High throughput and low latency</li>
+                <li><strong>Cost-effective:</strong> Pay only for what you use</li>
+            </ul>
+            
+            <h3>Common Use Cases:</h3>
+            <ul>
+                <li>🌐 Static website hosting</li>
+                <li>💾 Data backup and archiving</li>
+                <li>📊 Data lakes and analytics</li>
+                <li>🎥 Content distribution</li>
+                <li>📱 Mobile and web applications</li>
+                <li>🔄 Disaster recovery</li>
+            </ul>
+        </div>
+
+        <div class="section" id="core-concepts">
+            <h2>2. Core Concepts</h2>
+            
+            <h3>🪣 Buckets</h3>
+            <div class="concept-box">
+                <p>A <strong>bucket</strong> is a container for objects stored in S3. Think of it as a top-level folder that holds your files.</p>
+            </div>
+            
+            <h4>Bucket Characteristics:</h4>
+            <ul>
+                <li>Globally unique names across all AWS accounts</li>
+                <li>Region-specific (data doesn't leave the region unless you configure it)</li>
+                <li>Can hold unlimited number of objects</li>
+                <li>Names must be 3-63 characters long</li>
+                <li>Must follow DNS naming conventions</li>
+            </ul>
+            
+            <div class="example-box">
+                <h4>✅ Valid Bucket Names:</h4>
+                <ul>
+                    <li><code>my-company-data-2024</code></li>
+                    <li><code>leoaxis.learning.resources</code></li>
+                    <li><code>backup-files-us-east-1</code></li>
+                </ul>
+                
+                <h4>❌ Invalid Bucket Names:</h4>
+                <ul>
+                    <li><code>My_Company_Data</code> (uppercase letters)</li>
+                    <li><code>data..backup</code> (consecutive periods)</li>
+                    <li><code>192.168.1.1</code> (IP address format)</li>
+                </ul>
+            </div>
+            
+            <h3>📄 Objects</h3>
+            <div class="concept-box">
+                <p>An <strong>object</strong> is a file and any metadata that describes that file. Objects are stored in buckets.</p>
+            </div>
+            
+            <h4>Object Components:</h4>
+            <ul>
+                <li><strong>Key:</strong> Unique identifier (filename + path)</li>
+                <li><strong>Value:</strong> The actual data/content</li>
+                <li><strong>Version ID:</strong> Unique version identifier</li>
+                <li><strong>Metadata:</strong> Key-value pairs describing the object</li>
+                <li><strong>Access Control:</strong> Permissions for the object</li>
+            </ul>
+            
+            <div class="code-block">
+# Object Key Examples:
+documents/report.pdf
+images/2024/january/photo1.jpg
+logs/application/2024-01-15.log
+backup/database/mysql-dump-20240115.sql
+            </div>
+        </div>
+
+        <div class="section" id="bucket-management">
+            <h2>3. Bucket Management</h2>
+            
+            <h3>Creating a Bucket</h3>
+            
+            <h4>Via AWS Console:</h4>
+            <ol>
+                <li>Navigate to S3 service in AWS Console</li>
+                <li>Click "Create bucket"</li>
+                <li>Enter bucket name and select region</li>
+                <li>Configure options (versioning, encryption, etc.)</li>
+                <li>Set permissions</li>
+                <li>Review and create</li>
+            </ol>
+            
+            <h4>Via AWS CLI:</h4>
+            <div class="code-block">
+# Create a bucket
+aws s3 mb s3://my-unique-bucket-name --region us-east-1
+
+# List all buckets
+aws s3 ls
+
+# Create bucket with specific configuration
+aws s3api create-bucket \
+    --bucket my-configured-bucket \
+    --region us-west-2 \
+    --create-bucket-configuration LocationConstraint=us-west-2
+            </div>
+            
+            <h3>Bucket Configuration Options</h3>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Purpose</th>
+                            <th>Default</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Versioning</td>
+                            <td>Keep multiple versions of objects</td>
+                            <td>Disabled</td>
+                        </tr>
+                        <tr>
+                            <td>Server-side Encryption</td>
+                            <td>Encrypt objects at rest</td>
+                            <td>Disabled</td>
+                        </tr>
+                        <tr>
+                            <td>Public Access Block</td>
+                            <td>Prevent accidental public access</td>
+                            <td>Enabled</td>
+                        </tr>
+                        <tr>
+                            <td>Static Website Hosting</td>
+                            <td>Host static websites</td>
+                            <td>Disabled</td>
+                        </tr>
+                        <tr>
+                            <td>Logging</td>
+                            <td>Track access requests</td>
+                            <td>Disabled</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="object-operations">
+            <h2>4. Object Operations</h2>
+            
+            <h3>Uploading Objects</h3>
+            
+            <h4>Via AWS Console:</h4>
+            <ol>
+                <li>Navigate to your bucket</li>
+                <li>Click "Upload"</li>
+                <li>Drag and drop files or click "Add files"</li>
+                <li>Configure permissions and properties</li>
+                <li>Click "Upload"</li>
+            </ol>
+            
+            <h4>Via AWS CLI:</h4>
+            <div class="code-block">
+# Upload a single file
+aws s3 cp myfile.txt s3://my-bucket/
+
+# Upload with specific storage class
+aws s3 cp myfile.txt s3://my-bucket/ --storage-class STANDARD_IA
+
+# Upload entire directory
+aws s3 cp /local/directory/ s3://my-bucket/remote-directory/ --recursive
+
+# Sync directories (only uploads changed files)
+aws s3 sync /local/directory/ s3://my-bucket/remote-directory/
+            </div>
+            
+            <h3>Downloading Objects</h3>
+            
+            <div class="code-block">
+# Download a single file
+aws s3 cp s3://my-bucket/myfile.txt ./
+
+# Download entire directory
+aws s3 cp s3://my-bucket/directory/ ./local-directory/ --recursive
+
+# Sync from S3 to local
+aws s3 sync s3://my-bucket/directory/ ./local-directory/
+            </div>
+            
+            <h3>Object Metadata</h3>
+            
+            <div class="concept-box">
+                <p><strong>Metadata</strong> is additional information about objects stored as key-value pairs.</p>
+            </div>
+            
+            <h4>Types of Metadata:</h4>
+            <ul>
+                <li><strong>System Metadata:</strong> Managed by S3 (Content-Type, Last-Modified, etc.)</li>
+                <li><strong>User Metadata:</strong> Custom key-value pairs you define</li>
+            </ul>
+            
+            <div class="code-block">
+# Set metadata during upload
+aws s3 cp myfile.txt s3://my-bucket/ \
+    --metadata "author=John Doe,department=Engineering"
+
+# View object metadata
+aws s3api head-object --bucket my-bucket --key myfile.txt
+            </div>
+        </div>
+
+        <div class="section" id="security">
+            <h2>5. Security & Permissions</h2>
+            
+            <h3>🔒 S3 Security Model</h3>
+            
+            <div class="concept-box">
+                <p>S3 uses a <strong>defense-in-depth</strong> approach with multiple layers of security controls.</p>
+            </div>
+            
+            <h4>Security Layers:</h4>
+            <ol>
+                <li><strong>IAM Policies:</strong> User/role-based permissions</li>
+                <li><strong>Bucket Policies:</strong> Resource-based permissions</li>
+                <li><strong>Access Control Lists (ACLs):</strong> Object-level permissions</li>
+                <li><strong>Block Public Access:</strong> Account/bucket-level protection</li>
+            </ol>
+            
+            <h3>IAM Policies</h3>
+            
+            <div class="example-box">
+                <h4>Example IAM Policy for S3 Access:</h4>
+                <div class="code-block">
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject"
+            ],
+            "Resource": "arn:aws:s3:::my-bucket/*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListBucket"
+            ],
+            "Resource": "arn:aws:s3:::my-bucket"
+        }
+    ]
+}
+                </div>
+            </div>
+            
+            <h3>Bucket Policies</h3>
+            
+            <div class="example-box">
+                <h4>Example: Allow Public Read Access</h4>
+                <div class="code-block">
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "PublicReadGetObject",
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::my-public-bucket/*"
+        }
+    ]
+}
+                </div>
+            </div>
+            
+            <div class="warning-box">
+                <strong>⚠️ Security Best Practices:</strong>
+                <ul>
+                    <li>Enable Block Public Access by default</li>
+                    <li>Use IAM roles instead of access keys when possible</li>
+                    <li>Apply principle of least privilege</li>
+                    <li>Enable CloudTrail for audit logging</li>
+                    <li>Use bucket policies for cross-account access</li>
+                    <li>Regularly review and audit permissions</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="versioning">
+            <h2>6. Versioning & Lifecycle</h2>
+            
+            <h3>🔄 S3 Versioning</h3>
+            
+            <div class="concept-box">
+                <p><strong>Versioning</strong> allows you to keep multiple variants of an object in the same bucket, protecting against accidental deletion or modification.</p>
+            </div>
+            
+            <h4>Versioning States:</h4>
+            <ul>
+                <li><strong>Unversioned:</strong> Default state, no versioning</li>
+                <li><strong>Versioning-enabled:</strong> New versions created for each upload</li>
+                <li><strong>Versioning-suspended:</strong> No new versions, but existing versions remain</li>
+            </ul>
+            
+            <div class="code-block">
+# Enable versioning
+aws s3api put-bucket-versioning \
+    --bucket my-bucket \
+    --versioning-configuration Status=Enabled
+
+# List object versions
+aws s3api list-object-versions --bucket my-bucket
+
+# Get specific version
+aws s3api get-object \
+    --bucket my-bucket \
+    --key myfile.txt \
+    --version-id "version-id-here" \
+    myfile-v1.txt
+            </div>
+            
+            <h3>📅 Lifecycle Management</h3>
+            
+            <div class="concept-box">
+                <p><strong>Lifecycle policies</strong> automatically transition objects between storage classes or delete them based on rules you define.</p>
+            </div>
+            
+            <div class="example-box">
+                <h4>Example Lifecycle Policy:</h4>
+                <div class="code-block">
+{
+    "Rules": [
+        {
+            "ID": "OptimizeStorage",
+            "Status": "Enabled",
+            "Filter": {
+                "Prefix": "documents/"
+            },
+            "Transitions": [
+                {
+                    "Days": 30,
+                    "StorageClass": "STANDARD_IA"
+                },
+                {
+                    "Days": 90,
+                    "StorageClass": "GLACIER"
+                },
+                {
+                    "Days": 365,
+                    "StorageClass": "DEEP_ARCHIVE"
+                }
+            ],
+            "Expiration": {
+                "Days": 2555
+            }
+        }
+    ]
+}
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="storage-classes">
+            <h2>7. Storage Classes</h2>
+            
+            <div class="concept-box">
+                <p>S3 offers different <strong>storage classes</strong> optimized for different use cases, access patterns, and cost requirements.</p>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Storage Class</th>
+                            <th>Use Case</th>
+                            <th>Availability</th>
+                            <th>Min Storage Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Standard</strong></td>
+                            <td>Frequently accessed data</td>
+                            <td>99.99%</td>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Standard-IA</strong></td>
+                            <td>Infrequently accessed data</td>
+                            <td>99.9%</td>
+                            <td>30 days</td>
+                        </tr>
+                        <tr>
+                            <td><strong>One Zone-IA</strong></td>
+                            <td>Infrequent access, single AZ</td>
+                            <td>99.5%</td>
+                            <td>30 days</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Glacier Instant</strong></td>
+                            <td>Archive with instant access</td>
+                            <td>99.9%</td>
+                            <td>90 days</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Glacier Flexible</strong></td>
+                            <td>Archive, 1-12 hour retrieval</td>
+                            <td>99.99%</td>
+                            <td>90 days</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Glacier Deep Archive</strong></td>
+                            <td>Long-term archive, 12+ hours</td>
+                            <td>99.99%</td>
+                            <td>180 days</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>💡 Choosing the Right Storage Class</h3>
+            
+            <div class="example-box">
+                <h4>Decision Framework:</h4>
+                <ul>
+                    <li><strong>Access Frequency:</strong> How often do you need the data?</li>
+                    <li><strong>Retrieval Time:</strong> How quickly do you need access?</li>
+                    <li><strong>Cost Sensitivity:</strong> What's your budget for storage vs. retrieval?</li>
+                    <li><strong>Durability Requirements:</strong> Can you tolerate single AZ risk?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="best-practices">
+            <h2>8. Best Practices</h2>
+            
+            <h3>🎯 Performance Optimization</h3>
+            
+            <ul>
+                <li><strong>Request Rate:</strong> S3 can handle 3,500 PUT/COPY/POST/DELETE and 5,500 GET/HEAD requests per second per prefix</li>
+                <li><strong>Prefix Distribution:</strong> Distribute objects across multiple prefixes for higher throughput</li>
+                <li><strong>Multipart Upload:</strong> Use for files larger than 100 MB</li>
+                <li><strong>Transfer Acceleration:</strong> Use CloudFront edge locations for faster uploads</li>
+            </ul>
+            
+            <div class="code-block">
+# Good prefix distribution
+logs/2024/01/15/app1/log1.txt
+logs/2024/01/15/app2/log2.txt
+logs/2024/01/15/app3/log3.txt
+
+# Poor prefix distribution (hotspotting)
+logs/2024-01-15-app1-log1.txt
+logs/2024-01-15-app2-log2.txt
+logs/2024-01-15-app3-log3.txt
+            </div>
+            
+            <h3>🔐 Security Best Practices</h3>
+            
+            <ul>
+                <li><strong>Enable Block Public Access:</strong> Prevent accidental public exposure</li>
+                <li><strong>Use IAM Roles:</strong> Avoid hardcoded access keys</li>
+                <li><strong>Enable Encryption:</strong> Use SSE-S3, SSE-KMS, or SSE-C</li>
+                <li><strong>Monitor Access:</strong> Use CloudTrail and Access Logging</li>
+                <li><strong>Regular Audits:</strong> Review permissions and access patterns</li>
+            </ul>
+            
+            <h3>💰 Cost Optimization</h3>
+            
+            <ul>
+                <li><strong>Use Appropriate Storage Classes:</strong> Match access patterns to storage class</li>
+                <li><strong>Implement Lifecycle Policies:</strong> Automatically transition or delete objects</li>
+                <li><strong>Monitor Usage:</strong> Use S3 Storage Class Analysis</li>
+                <li><strong>Delete Incomplete Multipart Uploads:</strong> Clean up failed uploads</li>
+                <li><strong>Use S3 Intelligent-Tiering:</strong> For unknown or changing access patterns</li>
+            </ul>
+        </div>
+
+        <div class="section" id="pricing">
+            <h2>9. Pricing & Cost Optimization</h2>
+            
+            <h3>💵 S3 Pricing Components</h3>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Description</th>
+                            <th>Billing Unit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Storage</td>
+                            <td>Amount of data stored</td>
+                            <td>GB per month</td>
+                        </tr>
+                        <tr>
+                            <td>Requests</td>
+                            <td>API calls (GET, PUT, etc.)</td>
+                            <td>Per 1,000 requests</td>
+                        </tr>
+                        <tr>
+                            <td>Data Transfer</td>
+                            <td>Data transferred out of S3</td>
+                            <td>GB transferred</td>
+                        </tr>
+                        <tr>
+                            <td>Management</td>
+                            <td>Features like analytics, inventory</td>
+                            <td>Per object/GB</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>🎯 Cost Optimization Strategies</h3>
+            
+            <div class="example-box">
+                <h4>1. Storage Class Optimization</h4>
+                <div class="code-block">
+# Example cost comparison (US East 1, per GB/month):
+Standard:           $0.023
+Standard-IA:        $0.0125
+One Zone-IA:        $0.01
+Glacier Instant:    $0.004
+Glacier Flexible:   $0.0036
+Deep Archive:       $0.00099
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <h4>2. Lifecycle Policy Example</h4>
+                <p>Automatically transition objects to save costs:</p>
+                <ul>
+                    <li>Day 0-30: Standard ($0.023/GB)</li>
+                    <li>Day 30-90: Standard-IA ($0.0125/GB)</li>
+                    <li>Day 90+: Glacier Flexible ($0.0036/GB)</li>
+                </ul>
+                <p><strong>Potential Savings:</strong> Up to 84% for long-term storage</p>
+            </div>
+            
+            <div class="warning-box">
+                <strong>💡 Cost Monitoring Tips:</strong>
+                <ul>
+                    <li>Use AWS Cost Explorer to analyze S3 costs</li>
+                    <li>Set up billing alerts for unexpected charges</li>
+                    <li>Use S3 Storage Lens for usage analytics</li>
+                    <li>Regularly review and clean up unused data</li>
+                    <li>Consider S3 Intelligent-Tiering for automatic optimization</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎉 Summary</h2>
+            
+            <h3>Key Takeaways:</h3>
+            <ul>
+                <li>✅ S3 is a highly durable and scalable object storage service</li>
+                <li>✅ Buckets are containers; objects are the files you store</li>
+                <li>✅ Multiple security layers protect your data</li>
+                <li>✅ Versioning and lifecycle policies help manage data over time</li>
+                <li>✅ Different storage classes optimize for cost and access patterns</li>
+                <li>✅ Following best practices ensures optimal performance and cost</li>
+            </ul>
+            
+            <h3>Next Steps:</h3>
+            <ul>
+                <li>🔬 Practice with hands-on S3 labs</li>
+                <li>📊 Explore S3 analytics and monitoring</li>
+                <li>🌐 Learn about CloudFront integration</li>
+                <li>🔄 Study cross-region replication</li>
+                <li>🎯 Take S3-focused AWS certification practice tests</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

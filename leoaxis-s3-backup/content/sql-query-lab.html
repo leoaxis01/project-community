@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Query Lab - Leoaxis Learning Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+
+        .lab-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .exercise {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #3498db;
+        }
+
+        .exercise h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .exercise-description {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .sql-editor {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .sql-editor textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #ecf0f1;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 120px;
+            outline: none;
+        }
+
+        .run-button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+
+        .run-button:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+
+        .hint-button {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+
+        .solution-button {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+
+        .result-area {
+            background: #ecf0f1;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .table-schema {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .table-schema h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .schema-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .schema-table th,
+        .schema-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .schema-table th {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            background: #ecf0f1;
+            border-radius: 10px;
+            height: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .back-button {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px 0;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .lab-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 SQL Query Lab</h1>
+            <p>Practice SQL queries with real database scenarios and complex joins</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="progressText">Progress: 0/6 exercises completed</p>
+        </div>
+
+        <div class="lab-container">
+            <!-- Exercise 1: Basic SELECT -->
+            <div class="exercise" data-exercise="1">
+                <h3>Exercise 1: Basic SELECT Queries</h3>
+                <div class="exercise-description">
+                    <p><strong>Scenario:</strong> You're working with an employee database. Write a query to select all employees from the 'employees' table.</p>
+                </div>
+                
+                <div class="table-schema">
+                    <h4>Table: employees</h4>
+                    <table class="schema-table">
+                        <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+                        <tr><td>id</td><td>INT</td><td>Employee ID (Primary Key)</td></tr>
+                        <tr><td>name</td><td>VARCHAR(100)</td><td>Employee Name</td></tr>
+                        <tr><td>department</td><td>VARCHAR(50)</td><td>Department</td></tr>
+                        <tr><td>salary</td><td>DECIMAL(10,2)</td><td>Annual Salary</td></tr>
+                        <tr><td>hire_date</td><td>DATE</td><td>Date of Hiring</td></tr>
+                    </table>
+                </div>
+
+                <div class="sql-editor">
+                    <textarea placeholder="-- Write your SQL query here
+SELECT * FROM employees;" data-solution="SELECT * FROM employees;"></textarea>
+                </div>
+                
+                <button class="run-button" onclick="runQuery(1)">Run Query</button>
+                <button class="hint-button" onclick="showHint(1)">Show Hint</button>
+                <button class="solution-button" onclick="showSolution(1)">Show Solution</button>
+                
+                <div class="result-area" id="result1"></div>
+                <div class="hidden" id="hint1">
+                    <strong>Hint:</strong> Use SELECT * to select all columns from a table. The basic syntax is: SELECT * FROM table_name;
+                </div>
+            </div>
+
+            <!-- Exercise 2: WHERE Clause -->
+            <div class="exercise" data-exercise="2">
+                <h3>Exercise 2: Filtering with WHERE</h3>
+                <div class="exercise-description">
+                    <p><strong>Scenario:</strong> Find all employees in the 'Engineering' department with a salary greater than $70,000.</p>
+                </div>
+
+                <div class="sql-editor">
+                    <textarea placeholder="-- Write your SQL query here" data-solution="SELECT * FROM employees WHERE department = 'Engineering' AND salary > 70000;"></textarea>
+                </div>
+                
+                <button class="run-button" onclick="runQuery(2)">Run Query</button>
+                <button class="hint-button" onclick="showHint(2)">Show Hint</button>
+                <button class="solution-button" onclick="showSolution(2)">Show Solution</button>
+                
+                <div class="result-area" id="result2"></div>
+                <div class="hidden" id="hint2">
+                    <strong>Hint:</strong> Use WHERE clause with AND operator to combine multiple conditions. Remember to use quotes for string values.
+                </div>
+            </div>
+
+            <!-- Exercise 3: JOINs -->
+            <div class="exercise" data-exercise="3">
+                <h3>Exercise 3: INNER JOIN</h3>
+                <div class="exercise-description">
+                    <p><strong>Scenario:</strong> Join employees with their department details to show employee names and department locations.</p>
+                </div>
+                
+                <div class="table-schema">
+                    <h4>Table: departments</h4>
+                    <table class="schema-table">
+                        <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+                        <tr><td>dept_id</td><td>INT</td><td>Department ID (Primary Key)</td></tr>
+                        <tr><td>dept_name</td><td>VARCHAR(50)</td><td>Department Name</td></tr>
+                        <tr><td>location</td><td>VARCHAR(100)</td><td>Department Location</td></tr>
+                    </table>
+                </div>
+
+                <div class="sql-editor">
+                    <textarea placeholder="-- Write your SQL query here" data-solution="SELECT e.name, d.dept_name, d.location FROM employees e INNER JOIN departments d ON e.department = d.dept_name;"></textarea>
+                </div>
+                
+                <button class="run-button" onclick="runQuery(3)">Run Query</button>
+                <button class="hint-button" onclick="showHint(3)">Show Hint</button>
+                <button class="solution-button" onclick="showSolution(3)">Show Solution</button>
+                
+                <div class="result-area" id="result3"></div>
+                <div class="hidden" id="hint3">
+                    <strong>Hint:</strong> Use INNER JOIN to combine tables. Syntax: SELECT columns FROM table1 t1 INNER JOIN table2 t2 ON t1.column = t2.column;
+                </div>
+            </div>
+
+            <!-- Exercise 4: Aggregate Functions -->
+            <div class="exercise" data-exercise="4">
+                <h3>Exercise 4: Aggregate Functions</h3>
+                <div class="exercise-description">
+                    <p><strong>Scenario:</strong> Calculate the average salary, total employees, and highest salary by department.</p>
+                </div>
+
+                <div class="sql-editor">
+                    <textarea placeholder="-- Write your SQL query here" data-solution="SELECT department, AVG(salary) as avg_salary, COUNT(*) as total_employees, MAX(salary) as highest_salary FROM employees GROUP BY department;"></textarea>
+                </div>
+                
+                <button class="run-button" onclick="runQuery(4)">Run Query</button>
+                <button class="hint-button" onclick="showHint(4)">Show Hint</button>
+                <button class="solution-button" onclick="showSolution(4)">Show Solution</button>
+                
+                <div class="result-area" id="result4"></div>
+                <div class="hidden" id="hint4">
+                    <strong>Hint:</strong> Use GROUP BY with aggregate functions like AVG(), COUNT(), MAX(). Don't forget to group by the column you're analyzing.
+                </div>
+            </div>
+
+            <!-- Exercise 5: Subqueries -->
+            <div class="exercise" data-exercise="5">
+                <h3>Exercise 5: Subqueries</h3>
+                <div class="exercise-description">
+                    <p><strong>Scenario:</strong> Find all employees whose salary is above the company average salary.</p>
+                </div>
+
+                <div class="sql-editor">
+                    <textarea placeholder="-- Write your SQL query here" data-solution="SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);"></textarea>
+                </div>
+                
+                <button class="run-button" onclick="runQuery(5)">Run Query</button>
+                <button class="hint-button" onclick="showHint(5)">Show Hint</button>
+                <button class="solution-button" onclick="showSolution(5)">Show Solution</button>
+                
+                <div class="result-area" id="result5"></div>
+                <div class="hidden" id="hint5">
+                    <strong>Hint:</strong> Use a subquery in the WHERE clause. The subquery should calculate the average salary: (SELECT AVG(salary) FROM employees)
+                </div>
+            </div>
+
+            <!-- Exercise 6: Complex JOIN -->
+            <div class="exercise" data-exercise="6">
+                <h3>Exercise 6: Complex JOIN with Multiple Tables</h3>
+                <div class="exercise-description">
+                    <p><strong>Scenario:</strong> Create a report showing employee names, their projects, and project budgets. Include employees even if they don't have projects assigned.</p>
+                </div>
+                
+                <div class="table-schema">
+                    <h4>Table: projects</h4>
+                    <table class="schema-table">
+                        <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+                        <tr><td>project_id</td><td>INT</td><td>Project ID (Primary Key)</td></tr>
+                        <tr><td>project_name</td><td>VARCHAR(100)</td><td>Project Name</td></tr>
+                        <tr><td>budget</td><td>DECIMAL(12,2)</td><td>Project Budget</td></tr>
+                        <tr><td>employee_id</td><td>INT</td><td>Assigned Employee ID</td></tr>
+                    </table>
+                </div>
+
+                <div class="sql-editor">
+                    <textarea placeholder="-- Write your SQL query here" data-solution="SELECT e.name, p.project_name, p.budget FROM employees e LEFT JOIN projects p ON e.id = p.employee_id ORDER BY e.name;"></textarea>
+                </div>
+                
+                <button class="run-button" onclick="runQuery(6)">Run Query</button>
+                <button class="hint-button" onclick="showHint(6)">Show Hint</button>
+                <button class="solution-button" onclick="showSolution(6)">Show Solution</button>
+                
+                <div class="result-area" id="result6"></div>
+                <div class="hidden" id="hint6">
+                    <strong>Hint:</strong> Use LEFT JOIN to include all employees even if they don't have projects. Add ORDER BY to sort the results.
+                </div>
+            </div>
+        </div>
+
+        <a href="../index.html" class="back-button">← Back to Dashboard</a>
+    </div>
+
+    <script>
+        let completedExercises = 0;
+        const totalExercises = 6;
+
+        // Sample data for simulation
+        const sampleData = {
+            employees: [
+                {id: 1, name: 'John Doe', department: 'Engineering', salary: 75000, hire_date: '2020-01-15'},
+                {id: 2, name: 'Jane Smith', department: 'Marketing', salary: 65000, hire_date: '2019-03-20'},
+                {id: 3, name: 'Bob Johnson', department: 'Engineering', salary: 80000, hire_date: '2021-06-10'},
+                {id: 4, name: 'Alice Brown', department: 'HR', salary: 60000, hire_date: '2018-11-05'},
+                {id: 5, name: 'Charlie Wilson', department: 'Engineering', salary: 85000, hire_date: '2022-02-28'}
+            ],
+            departments: [
+                {dept_id: 1, dept_name: 'Engineering', location: 'San Francisco'},
+                {dept_id: 2, dept_name: 'Marketing', location: 'New York'},
+                {dept_id: 3, dept_name: 'HR', location: 'Chicago'}
+            ],
+            projects: [
+                {project_id: 1, project_name: 'Web App Development', budget: 150000, employee_id: 1},
+                {project_id: 2, project_name: 'Marketing Campaign', budget: 75000, employee_id: 2},
+                {project_id: 3, project_name: 'Database Optimization', budget: 100000, employee_id: 3}
+            ]
+        };
+
+        function runQuery(exerciseNum) {
+            const textarea = document.querySelector(`[data-exercise="${exerciseNum}"] textarea`);
+            const query = textarea.value.trim().toLowerCase();
+            const resultArea = document.getElementById(`result${exerciseNum}`);
+            const solution = textarea.getAttribute('data-solution').toLowerCase();
+
+            // Simple query validation
+            let isCorrect = false;
+            let result = '';
+
+            try {
+                // Simulate query execution based on exercise
+                switch(exerciseNum) {
+                    case 1:
+                        if (query.includes('select') && query.includes('from employees')) {
+                            isCorrect = true;
+                            result = formatTable(sampleData.employees);
+                        }
+                        break;
+                    case 2:
+                        if (query.includes('where') && query.includes('engineering') && query.includes('salary')) {
+                            isCorrect = true;
+                            const filtered = sampleData.employees.filter(emp => 
+                                emp.department === 'Engineering' && emp.salary > 70000
+                            );
+                            result = formatTable(filtered);
+                        }
+                        break;
+                    case 3:
+                        if (query.includes('join') && query.includes('departments')) {
+                            isCorrect = true;
+                            result = `
+                                <table class="schema-table">
+                                    <tr><th>Name</th><th>Department</th><th>Location</th></tr>
+                                    <tr><td>John Doe</td><td>Engineering</td><td>San Francisco</td></tr>
+                                    <tr><td>Jane Smith</td><td>Marketing</td><td>New York</td></tr>
+                                    <tr><td>Bob Johnson</td><td>Engineering</td><td>San Francisco</td></tr>
+                                    <tr><td>Alice Brown</td><td>HR</td><td>Chicago</td></tr>
+                                    <tr><td>Charlie Wilson</td><td>Engineering</td><td>San Francisco</td></tr>
+                                </table>
+                            `;
+                        }
+                        break;
+                    case 4:
+                        if (query.includes('group by') && query.includes('avg')) {
+                            isCorrect = true;
+                            result = `
+                                <table class="schema-table">
+                                    <tr><th>Department</th><th>Avg Salary</th><th>Total Employees</th><th>Highest Salary</th></tr>
+                                    <tr><td>Engineering</td><td>80000</td><td>3</td><td>85000</td></tr>
+                                    <tr><td>Marketing</td><td>65000</td><td>1</td><td>65000</td></tr>
+                                    <tr><td>HR</td><td>60000</td><td>1</td><td>60000</td></tr>
+                                </table>
+                            `;
+                        }
+                        break;
+                    case 5:
+                        if (query.includes('subquery') || (query.includes('select') && query.includes('avg'))) {
+                            isCorrect = true;
+                            const avgSalary = 73000; // Calculated average
+                            const filtered = sampleData.employees.filter(emp => emp.salary > avgSalary);
+                            result = formatTable(filtered);
+                        }
+                        break;
+                    case 6:
+                        if (query.includes('left join') || query.includes('join')) {
+                            isCorrect = true;
+                            result = `
+                                <table class="schema-table">
+                                    <tr><th>Name</th><th>Project</th><th>Budget</th></tr>
+                                    <tr><td>Alice Brown</td><td>NULL</td><td>NULL</td></tr>
+                                    <tr><td>Bob Johnson</td><td>Database Optimization</td><td>100000</td></tr>
+                                    <tr><td>Charlie Wilson</td><td>NULL</td><td>NULL</td></tr>
+                                    <tr><td>Jane Smith</td><td>Marketing Campaign</td><td>75000</td></tr>
+                                    <tr><td>John Doe</td><td>Web App Development</td><td>150000</td></tr>
+                                </table>
+                            `;
+                        }
+                        break;
+                }
+
+                if (isCorrect) {
+                    resultArea.innerHTML = `<div class="success">✅ Correct! Query executed successfully.</div>${result}`;
+                    markExerciseComplete(exerciseNum);
+                } else {
+                    resultArea.innerHTML = `<div class="error">❌ Query needs improvement. Check your syntax and logic.</div>`;
+                }
+            } catch (error) {
+                resultArea.innerHTML = `<div class="error">❌ SQL Error: ${error.message}</div>`;
+            }
+        }
+
+        function formatTable(data) {
+            if (!data || data.length === 0) return '<p>No results found.</p>';
+            
+            const headers = Object.keys(data[0]);
+            let table = '<table class="schema-table"><tr>';
+            headers.forEach(header => {
+                table += `<th>${header.charAt(0).toUpperCase() + header.slice(1)}</th>`;
+            });
+            table += '</tr>';
+            
+            data.forEach(row => {
+                table += '<tr>';
+                headers.forEach(header => {
+                    table += `<td>${row[header]}</td>`;
+                });
+                table += '</tr>';
+            });
+            table += '</table>';
+            
+            return table;
+        }
+
+        function showHint(exerciseNum) {
+            const hint = document.getElementById(`hint${exerciseNum}`);
+            hint.classList.toggle('hidden');
+        }
+
+        function showSolution(exerciseNum) {
+            const textarea = document.querySelector(`[data-exercise="${exerciseNum}"] textarea`);
+            const solution = textarea.getAttribute('data-solution');
+            textarea.value = solution;
+        }
+
+        function markExerciseComplete(exerciseNum) {
+            const exercise = document.querySelector(`[data-exercise="${exerciseNum}"]`);
+            if (!exercise.classList.contains('completed')) {
+                exercise.classList.add('completed');
+                completedExercises++;
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            const percentage = (completedExercises / totalExercises) * 100;
+            
+            progressFill.style.width = percentage + '%';
+            progressText.textContent = `Progress: ${completedExercises}/${totalExercises} exercises completed`;
+            
+            if (completedExercises === totalExercises) {
+                setTimeout(() => {
+                    alert('🎉 Congratulations! You have completed all SQL exercises!');
+                }, 500);
+            }
+        }
+
+        // Add some CSS for completed exercises
+        const style = document.createElement('style');
+        style.textContent = `
+            .exercise.completed {
+                border-left-color: #27ae60;
+                background: #f0fff4;
+            }
+            .exercise.completed h3::after {
+                content: ' ✅';
+                color: #27ae60;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

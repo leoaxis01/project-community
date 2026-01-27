@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS EC2 Instance Setup Lab - Leoaxis Learning</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .content-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        
+        .lab-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .lab-step {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .warning-box {
+            background: var(--warning-light);
+            border: 2px solid var(--warning);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .info-box {
+            background: var(--info-light);
+            border: 2px solid var(--info);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .screenshot {
+            width: 100%;
+            max-width: 600px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="content-container">
+        <div class="lab-header">
+            <h1>🔬 AWS EC2 Instance Setup Lab</h1>
+            <p><strong>Duration:</strong> 45 minutes | <strong>Difficulty:</strong> Beginner | <strong>Topic:</strong> AWS Cloud</p>
+            <p>Learn to launch, configure, and manage EC2 instances with hands-on practice</p>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">1</span>Prerequisites & Setup</h2>
+            <p>Before starting this lab, ensure you have:</p>
+            <ul>
+                <li>✅ AWS Account (Free Tier eligible)</li>
+                <li>✅ Basic understanding of cloud computing concepts</li>
+                <li>✅ Web browser with internet connection</li>
+                <li>✅ SSH client (PuTTY for Windows, Terminal for Mac/Linux)</li>
+            </ul>
+            
+            <div class="info-box">
+                <strong>💡 Tip:</strong> This lab uses AWS Free Tier resources. You won't be charged if you stay within Free Tier limits and terminate resources after the lab.
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">2</span>Access AWS Management Console</h2>
+            <p>1. Open your web browser and navigate to: <code>https://aws.amazon.com/console/</code></p>
+            <p>2. Click <strong>"Sign In to the Console"</strong></p>
+            <p>3. Enter your AWS account credentials</p>
+            <p>4. Once logged in, you'll see the AWS Management Console dashboard</p>
+            
+            <div class="info-box">
+                <strong>🔍 What you'll see:</strong> The AWS Console provides access to 200+ services. We'll focus on EC2 (Elastic Compute Cloud) for this lab.
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">3</span>Navigate to EC2 Service</h2>
+            <p>1. In the AWS Console, locate the search bar at the top</p>
+            <p>2. Type "EC2" and select <strong>"EC2"</strong> from the dropdown</p>
+            <p>3. Alternatively, find EC2 under <strong>"Compute"</strong> section in the services menu</p>
+            <p>4. You'll now be in the EC2 Dashboard</p>
+            
+            <div class="code-block">
+Services → Compute → EC2
+OR
+Search: "EC2" → Select EC2
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">4</span>Launch EC2 Instance</h2>
+            <p>1. In the EC2 Dashboard, click <strong>"Launch Instance"</strong> button</p>
+            <p>2. You'll be taken to the Launch Instance wizard</p>
+            
+            <h3>Step 4.1: Choose AMI (Amazon Machine Image)</h3>
+            <p>1. Select <strong>"Amazon Linux 2 AMI"</strong> (Free tier eligible)</p>
+            <p>2. Ensure it shows "Free tier eligible" label</p>
+            <p>3. Click <strong>"Select"</strong></p>
+            
+            <div class="info-box">
+                <strong>📚 What is AMI?</strong> An Amazon Machine Image (AMI) is a template that contains the software configuration (operating system, application server, applications) required to launch your instance.
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">5</span>Choose Instance Type</h2>
+            <p>1. Select <strong>"t2.micro"</strong> (should be pre-selected)</p>
+            <p>2. Verify it shows "Free tier eligible"</p>
+            <p>3. Note the specifications: 1 vCPU, 1 GB RAM</p>
+            <p>4. Click <strong>"Next: Configure Instance Details"</strong></p>
+            
+            <div class="code-block">
+Instance Type: t2.micro
+vCPUs: 1
+Memory: 1 GiB
+Network Performance: Low to Moderate
+EBS-Optimized: Not available
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">6</span>Configure Instance Details</h2>
+            <p>For this basic lab, we'll use default settings:</p>
+            <ul>
+                <li><strong>Number of instances:</strong> 1</li>
+                <li><strong>Network:</strong> Default VPC</li>
+                <li><strong>Subnet:</strong> Default subnet</li>
+                <li><strong>Auto-assign Public IP:</strong> Enable</li>
+            </ul>
+            <p>Click <strong>"Next: Add Storage"</strong></p>
+            
+            <div class="info-box">
+                <strong>🌐 Network Basics:</strong> VPC (Virtual Private Cloud) is your isolated network in AWS. Subnets are segments within your VPC.
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">7</span>Add Storage</h2>
+            <p>1. Default storage: 8 GB General Purpose SSD (gp2)</p>
+            <p>2. This is within Free Tier limits (up to 30 GB)</p>
+            <p>3. Keep default settings for this lab</p>
+            <p>4. Click <strong>"Next: Add Tags"</strong></p>
+            
+            <div class="code-block">
+Volume Type: General Purpose SSD (gp2)
+Size: 8 GiB
+IOPS: 100/3000
+Throughput: 125 MiB/s
+Encrypted: No (for this lab)
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">8</span>Add Tags (Optional)</h2>
+            <p>Tags help organize and manage your resources:</p>
+            <p>1. Click <strong>"Add Tag"</strong></p>
+            <p>2. Key: <code>Name</code>, Value: <code>My-First-EC2-Instance</code></p>
+            <p>3. Add another tag - Key: <code>Environment</code>, Value: <code>Learning</code></p>
+            <p>4. Click <strong>"Next: Configure Security Group"</strong></p>
+            
+            <div class="info-box">
+                <strong>🏷️ Best Practice:</strong> Always tag your resources for better organization, cost tracking, and management.
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">9</span>Configure Security Group</h2>
+            <p>Security Groups act as virtual firewalls:</p>
+            <p>1. Select <strong>"Create a new security group"</strong></p>
+            <p>2. Security group name: <code>my-first-sg</code></p>
+            <p>3. Description: <code>Security group for learning EC2</code></p>
+            
+            <h3>Add Rules:</h3>
+            <div class="code-block">
+Type: SSH
+Protocol: TCP
+Port Range: 22
+Source: My IP (recommended) or 0.0.0.0/0 (less secure)
+            </div>
+            
+            <div class="warning-box">
+                <strong>⚠️ Security Warning:</strong> Using 0.0.0.0/0 allows access from anywhere on the internet. For production, always restrict to specific IP addresses.
+            </div>
+            
+            <p>5. Click <strong>"Review and Launch"</strong></p>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">10</span>Create Key Pair</h2>
+            <p>1. Click <strong>"Launch"</strong></p>
+            <p>2. A dialog will appear asking about key pairs</p>
+            <p>3. Select <strong>"Create a new key pair"</strong></p>
+            <p>4. Key pair name: <code>my-ec2-keypair</code></p>
+            <p>5. Click <strong>"Download Key Pair"</strong></p>
+            <p>6. Save the .pem file securely (you'll need it to connect)</p>
+            <p>7. Click <strong>"Launch Instances"</strong></p>
+            
+            <div class="warning-box">
+                <strong>🔐 Important:</strong> Keep your key pair file safe! You cannot download it again, and you need it to access your instance.
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">11</span>Monitor Instance Launch</h2>
+            <p>1. Click <strong>"View Instances"</strong></p>
+            <p>2. You'll see your instance in the EC2 Instances dashboard</p>
+            <p>3. Initial state: <span style="color: orange;">Pending</span></p>
+            <p>4. After 1-2 minutes: <span style="color: green;">Running</span></p>
+            <p>5. Note the Public IP address and Instance ID</p>
+            
+            <div class="info-box">
+                <strong>📊 Instance States:</strong>
+                <ul>
+                    <li><strong>Pending:</strong> Instance is starting up</li>
+                    <li><strong>Running:</strong> Instance is active and ready</li>
+                    <li><strong>Stopping:</strong> Instance is shutting down</li>
+                    <li><strong>Stopped:</strong> Instance is shut down</li>
+                    <li><strong>Terminated:</strong> Instance is permanently deleted</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">12</span>Connect to Your Instance</h2>
+            
+            <h3>For Windows Users (using PuTTY):</h3>
+            <p>1. Convert .pem to .ppk using PuTTYgen</p>
+            <p>2. Open PuTTY</p>
+            <p>3. Host Name: <code>ec2-user@[your-public-ip]</code></p>
+            <p>4. Load your .ppk file in SSH → Auth</p>
+            <p>5. Click Open</p>
+            
+            <h3>For Mac/Linux Users:</h3>
+            <div class="code-block">
+# Set permissions for key file
+chmod 400 my-ec2-keypair.pem
+
+# Connect to instance
+ssh -i "my-ec2-keypair.pem" ec2-user@[your-public-ip]
+            </div>
+            
+            <div class="info-box">
+                <strong>🔑 Default Usernames:</strong>
+                <ul>
+                    <li><strong>Amazon Linux:</strong> ec2-user</li>
+                    <li><strong>Ubuntu:</strong> ubuntu</li>
+                    <li><strong>CentOS:</strong> centos</li>
+                    <li><strong>Red Hat:</strong> ec2-user</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">13</span>Explore Your Instance</h2>
+            <p>Once connected, try these commands:</p>
+            
+            <div class="code-block">
+# Check system information
+uname -a
+
+# Check available disk space
+df -h
+
+# Check memory usage
+free -h
+
+# Check running processes
+top
+
+# Update system packages
+sudo yum update -y
+
+# Install a web server (optional)
+sudo yum install -y httpd
+sudo systemctl start httpd
+sudo systemctl enable httpd
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">14</span>Test Web Server (Optional)</h2>
+            <p>If you installed Apache web server:</p>
+            <p>1. Add HTTP rule to security group:</p>
+            <ul>
+                <li>Go to EC2 → Security Groups</li>
+                <li>Select your security group</li>
+                <li>Add inbound rule: HTTP, Port 80, Source: 0.0.0.0/0</li>
+            </ul>
+            <p>2. Create a simple web page:</p>
+            
+            <div class="code-block">
+# Create a simple HTML page
+sudo echo "&lt;h1&gt;Hello from EC2!&lt;/h1&gt;" > /var/www/html/index.html
+
+# Check if web server is running
+sudo systemctl status httpd
+            </div>
+            
+            <p>3. Open browser and visit: <code>http://[your-public-ip]</code></p>
+        </div>
+
+        <div class="lab-step">
+            <h2><span class="step-number">15</span>Clean Up Resources</h2>
+            <p><strong>Important:</strong> Always clean up to avoid charges!</p>
+            
+            <p>1. Terminate the instance:</p>
+            <ul>
+                <li>Select your instance in EC2 console</li>
+                <li>Actions → Instance State → Terminate</li>
+                <li>Confirm termination</li>
+            </ul>
+            
+            <p>2. Delete Security Group (optional):</p>
+            <ul>
+                <li>Go to Security Groups</li>
+                <li>Select your security group</li>
+                <li>Actions → Delete Security Group</li>
+            </ul>
+            
+            <div class="warning-box">
+                <strong>💰 Cost Management:</strong> Terminated instances cannot be recovered. Ensure you've saved any important data before terminating.
+            </div>
+        </div>
+
+        <div class="lab-step">
+            <h2>🎉 Congratulations!</h2>
+            <p>You have successfully completed the AWS EC2 Instance Setup Lab!</p>
+            
+            <h3>What You Learned:</h3>
+            <ul>
+                <li>✅ How to navigate AWS Management Console</li>
+                <li>✅ How to launch an EC2 instance</li>
+                <li>✅ Understanding of AMIs and instance types</li>
+                <li>✅ Security group configuration</li>
+                <li>✅ Key pair management</li>
+                <li>✅ SSH connection to Linux instances</li>
+                <li>✅ Basic Linux commands</li>
+                <li>✅ Resource cleanup best practices</li>
+            </ul>
+            
+            <h3>Next Steps:</h3>
+            <ul>
+                <li>🔄 Try launching different instance types</li>
+                <li>🌐 Explore VPC and networking concepts</li>
+                <li>💾 Learn about EBS volumes and snapshots</li>
+                <li>🔒 Study IAM roles and policies</li>
+                <li>📊 Set up CloudWatch monitoring</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

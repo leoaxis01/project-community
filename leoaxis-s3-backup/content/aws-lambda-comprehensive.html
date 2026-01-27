@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Lambda Comprehensive Guide - Leoaxis Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff9900 0%, #232f3e 100%);
+            min-height: 100vh;
+        }
+        
+        .content-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 2rem 0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #232f3e, #ff9900);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        h1, h2, h3 {
+            color: #232f3e;
+        }
+        
+        h2 {
+            border-bottom: 3px solid #ff9900;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 1rem;
+            border-left: 4px solid #ff9900;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-block::before {
+            content: attr(data-lang);
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #ff9900;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+        
+        .architecture-diagram {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .lambda-service {
+            display: inline-block;
+            background: #ff9900;
+            color: white;
+            padding: 1rem 1.5rem;
+            margin: 0.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .lambda-service.trigger {
+            background: #232f3e;
+        }
+        
+        .lambda-service.destination {
+            background: #146eb4;
+        }
+        
+        .workflow-step {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .workflow-step h4 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+        }
+        
+        .best-practices {
+            background: #e8f5e8;
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .best-practices h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+        
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+        }
+        
+        .pricing-table th,
+        .pricing-table td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .pricing-table th {
+            background: #232f3e;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .pricing-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #232f3e;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .back-btn:hover {
+            background: #1a252f;
+        }
+        
+        .use-case {
+            background: #f0f8ff;
+            border: 2px solid #4169e1;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .use-case h4 {
+            color: #4169e1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .flow-arrow {
+            font-size: 2rem;
+            color: #ff9900;
+            margin: 0 1rem;
+        }
+        
+        .diagram-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .content-container {
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+            
+            .diagram-flow {
+                flex-direction: column;
+            }
+            
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="content-container">
+        <div class="header">
+            <h1>⚡ AWS Lambda Comprehensive Guide</h1>
+            <p>Master Serverless Computing with AWS Lambda</p>
+        </div>
+        
+        <h2>What is AWS Lambda?</h2>
+        <p>AWS Lambda is a serverless computing service that runs your code in response to events and automatically manages the underlying compute resources. You pay only for the compute time you consume - there's no charge when your code isn't running.</p>
+        
+        <div class="highlight">
+            <strong>Key Benefits:</strong> No server management, Automatic scaling, Pay-per-execution, Built-in fault tolerance, Integrated security
+        </div>
+        
+        <h2>Lambda Architecture Overview</h2>
+        <div class="architecture-diagram">
+            <h3>Event-Driven Architecture</h3>
+            <div class="diagram-flow">
+                <div class="lambda-service trigger">Event Source</div>
+                <div class="flow-arrow">→</div>
+                <div class="lambda-service">Lambda Function</div>
+                <div class="flow-arrow">→</div>
+                <div class="lambda-service destination">Destination</div>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <div class="lambda-service trigger">S3 Bucket</div>
+                <div class="lambda-service trigger">API Gateway</div>
+                <div class="lambda-service trigger">DynamoDB</div>
+                <div class="lambda-service trigger">CloudWatch</div>
+                <div class="lambda-service trigger">SQS/SNS</div>
+            </div>
+        </div>
+        
+        <h2>Creating Your First Lambda Function</h2>
+        
+        <div class="workflow-step">
+            <h4>Step 1: Create Function</h4>
+            <p>Navigate to AWS Lambda console and click "Create function"</p>
+        </div>
+        
+        <div class="workflow-step">
+            <h4>Step 2: Choose Runtime</h4>
+            <p>Select your preferred runtime (Python, Node.js, Java, C#, Go, Ruby, etc.)</p>
+        </div>
+        
+        <div class="workflow-step">
+            <h4>Step 3: Write Code</h4>
+            <p>Write your function code in the inline editor or upload a deployment package</p>
+        </div>
+        
+        <div class="workflow-step">
+            <h4>Step 4: Configure Triggers</h4>
+            <p>Add event sources that will trigger your function</p>
+        </div>
+        
+        <h3>Example: Simple Python Lambda Function</h3>
+        <div class="code-block" data-lang="Python">
+import json
+import boto3
+from datetime import datetime
+
+def lambda_handler(event, context):
+    """
+    Simple Lambda function that processes an event
+    and returns a response
+    """
+    
+    # Log the incoming event
+    print(f"Received event: {json.dumps(event)}")
+    
+    # Process the event
+    message = event.get('message', 'Hello from Lambda!')
+    timestamp = datetime.now().isoformat()
+    
+    # Create response
+    response = {
+        'statusCode': 200,
+        'headers': {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*'
+        },
+        'body': json.dumps({
+            'message': message,
+            'timestamp': timestamp,
+            'function_name': context.function_name,
+            'request_id': context.aws_request_id
+        })
+    }
+    
+    return response
+        </div>
+        
+        <h2>Lambda Event Sources</h2>
+        
+        <h3>Synchronous Event Sources</h3>
+        <ul>
+            <li><strong>API Gateway:</strong> HTTP/REST API requests</li>
+            <li><strong>Application Load Balancer:</strong> HTTP requests</li>
+            <li><strong>CloudFront:</strong> Lambda@Edge functions</li>
+            <li><strong>Kinesis Data Firehose:</strong> Data transformation</li>
+        </ul>
+        
+        <h3>Asynchronous Event Sources</h3>
+        <ul>
+            <li><strong>S3:</strong> Object creation, deletion events</li>
+            <li><strong>SNS:</strong> Message notifications</li>
+            <li><strong>CloudWatch Events:</strong> Scheduled events</li>
+            <li><strong>CodeCommit:</strong> Repository events</li>
+        </ul>
+        
+        <h3>Stream-based Event Sources</h3>
+        <ul>
+            <li><strong>DynamoDB Streams:</strong> Database changes</li>
+            <li><strong>Kinesis Data Streams:</strong> Real-time data</li>
+            <li><strong>SQS:</strong> Message queues</li>
+        </ul>
+        
+        <h2>Common Use Cases</h2>
+        
+        <div class="use-case">
+            <h4>🖼️ Image Processing</h4>
+            <p>Automatically resize, compress, or apply filters to images uploaded to S3</p>
+            <div class="code-block" data-lang="Python">
+import boto3
+from PIL import Image
+import io
+
+def lambda_handler(event, context):
+    s3 = boto3.client('s3')
+    
+    # Get the uploaded image
+    bucket = event['Records'][0]['s3']['bucket']['name']
+    key = event['Records'][0]['s3']['object']['key']
+    
+    # Download image
+    response = s3.get_object(Bucket=bucket, Key=key)
+    image = Image.open(response['Body'])
+    
+    # Resize image
+    resized = image.resize((800, 600))
+    
+    # Save to buffer
+    buffer = io.BytesIO()
+    resized.save(buffer, format='JPEG')
+    buffer.seek(0)
+    
+    # Upload resized image
+    s3.put_object(
+        Bucket=bucket,
+        Key=f"resized/{key}",
+        Body=buffer,
+        ContentType='image/jpeg'
+    )
+    
+    return {'statusCode': 200}
+            </div>
+        </div>
+        
+        <div class="use-case">
+            <h4>📊 Real-time Data Processing</h4>
+            <p>Process streaming data from Kinesis or DynamoDB Streams</p>
+            <div class="code-block" data-lang="Python">
+import json
+import boto3
+
+def lambda_handler(event, context):
+    dynamodb = boto3.resource('dynamodb')
+    table = dynamodb.Table('ProcessedData')
+    
+    for record in event['Records']:
+        # Process DynamoDB Stream record
+        if record['eventName'] in ['INSERT', 'MODIFY']:
+            # Extract data
+            data = record['dynamodb']['NewImage']
+            
+            # Process and transform data
+            processed_data = {
+                'id': data['id']['S'],
+                'processed_at': context.aws_request_id,
+                'status': 'processed'
+            }
+            
+            # Store processed data
+            table.put_item(Item=processed_data)
+    
+    return {'processed_records': len(event['Records'])}
+            </div>
+        </div>
+        
+        <div class="use-case">
+            <h4>🔔 Automated Notifications</h4>
+            <p>Send notifications based on CloudWatch alarms or other events</p>
+            <div class="code-block" data-lang="Python">
+import boto3
+import json
+
+def lambda_handler(event, context):
+    sns = boto3.client('sns')
+    
+    # Parse CloudWatch alarm
+    message = json.loads(event['Records'][0]['Sns']['Message'])
+    alarm_name = message['AlarmName']
+    new_state = message['NewStateValue']
+    reason = message['NewStateReason']
+    
+    # Create notification message
+    notification = f"""
+    🚨 ALERT: {alarm_name}
+    
+    Status: {new_state}
+    Reason: {reason}
+    Time: {message['StateChangeTime']}
+    
+    Please investigate immediately.
+    """
+    
+    # Send to Slack/Teams webhook
+    # Or send SMS via SNS
+    sns.publish(
+        TopicArn='arn:aws:sns:region:account:alerts',
+        Message=notification,
+        Subject=f'Alert: {alarm_name}'
+    )
+    
+    return {'statusCode': 200}
+            </div>
+        </div>
+        
+        <h2>Lambda Configuration</h2>
+        
+        <h3>Memory and CPU</h3>
+        <p>Lambda allocates CPU power proportional to memory. Memory can be configured from 128 MB to 10,240 MB (10 GB).</p>
+        
+        <table class="pricing-table">
+            <tr>
+                <th>Memory (MB)</th>
+                <th>vCPU</th>
+                <th>Network Performance</th>
+                <th>Use Case</th>
+            </tr>
+            <tr>
+                <td>128-1,769</td>
+                <td>1 vCPU</td>
+                <td>Low to Moderate</td>
+                <td>Simple processing</td>
+            </tr>
+            <tr>
+                <td>1,770-5,307</td>
+                <td>2 vCPU</td>
+                <td>High</td>
+                <td>CPU-intensive tasks</td>
+            </tr>
+            <tr>
+                <td>5,308-10,240</td>
+                <td>6 vCPU</td>
+                <td>Very High</td>
+                <td>Memory-intensive tasks</td>
+            </tr>
+        </table>
+        
+        <h3>Environment Variables</h3>
+        <div class="code-block" data-lang="Python">
+import os
+
+def lambda_handler(event, context):
+    # Access environment variables
+    db_host = os.environ['DB_HOST']
+    api_key = os.environ['API_KEY']
+    debug_mode = os.environ.get('DEBUG', 'false').lower() == 'true'
+    
+    if debug_mode:
+        print(f"Connecting to database: {db_host}")
+    
+    # Use variables in your code
+    return {'statusCode': 200}
+        </div>
+        
+        <h3>Layers</h3>
+        <p>Lambda layers allow you to share code and dependencies across multiple functions.</p>
+        
+        <div class="code-block" data-lang="Python">
+# Layer structure
+my-layer/
+├── python/
+│   ├── requests/
+│   ├── boto3/
+│   └── custom_utils.py
+└── layer.zip
+
+# Using layer in function
+import custom_utils  # From layer
+import requests      # From layer
+
+def lambda_handler(event, context):
+    # Use shared utilities
+    result = custom_utils.process_data(event)
+    return result
+        </div>
+        
+        <h2>Error Handling and Monitoring</h2>
+        
+        <h3>Error Handling Strategies</h3>
+        <div class="code-block" data-lang="Python">
+import json
+import logging
+
+# Configure logging
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+
+def lambda_handler(event, context):
+    try:
+        # Your main logic here
+        result = process_event(event)
+        
+        logger.info(f"Successfully processed event: {context.aws_request_id}")
+        
+        return {
+            'statusCode': 200,
+            'body': json.dumps(result)
+        }
+        
+    except ValueError as e:
+        logger.error(f"Validation error: {str(e)}")
+        return {
+            'statusCode': 400,
+            'body': json.dumps({'error': 'Invalid input'})
+        }
+        
+    except Exception as e:
+        logger.error(f"Unexpected error: {str(e)}")
+        return {
+            'statusCode': 500,
+            'body': json.dumps({'error': 'Internal server error'})
+        }
+
+def process_event(event):
+    # Validate input
+    if 'data' not in event:
+        raise ValueError("Missing required 'data' field")
+    
+    # Process data
+    return {'processed': True}
+        </div>
+        
+        <h3>Dead Letter Queues</h3>
+        <div class="code-block" data-lang="JSON">
+{
+  "DeadLetterConfig": {
+    "TargetArn": "arn:aws:sqs:region:account:dlq-queue"
+  },
+  "MaximumRetryAttempts": 3
+}
+        </div>
+        
+        <h2>Performance Optimization</h2>
+        
+        <div class="best-practices">
+            <h3>Cold Start Optimization</h3>
+            <ul>
+                <li><strong>Minimize package size:</strong> Only include necessary dependencies</li>
+                <li><strong>Use provisioned concurrency:</strong> Keep functions warm</li>
+                <li><strong>Optimize initialization:</strong> Move setup code outside handler</li>
+                <li><strong>Choose appropriate runtime:</strong> Some runtimes have faster cold starts</li>
+            </ul>
+        </div>
+        
+        <div class="code-block" data-lang="Python">
+import boto3
+import json
+
+# Initialize outside handler (runs once per container)
+dynamodb = boto3.resource('dynamodb')
+table = dynamodb.Table('MyTable')
+
+def lambda_handler(event, context):
+    # Handler code (runs on every invocation)
+    # Reuses the initialized resources
+    
+    response = table.get_item(Key={'id': event['id']})
+    return response['Item']
+        </div>
+        
+        <h2>Security Best Practices</h2>
+        
+        <div class="workflow-step">
+            <h4>IAM Roles and Policies</h4>
+            <p>Use least privilege principle - grant only necessary permissions</p>
+        </div>
+        
+        <div class="code-block" data-lang="JSON">
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:*:*:*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::my-bucket/*"
+    }
+  ]
+}
+        </div>
+        
+        <div class="workflow-step">
+            <h4>Environment Variables Encryption</h4>
+            <p>Use AWS KMS to encrypt sensitive environment variables</p>
+        </div>
+        
+        <div class="workflow-step">
+            <h4>VPC Configuration</h4>
+            <p>Deploy Lambda in VPC for access to private resources</p>
+        </div>
+        
+        <h2>Pricing and Cost Optimization</h2>
+        
+        <table class="pricing-table">
+            <tr>
+                <th>Component</th>
+                <th>Free Tier</th>
+                <th>Pricing</th>
+            </tr>
+            <tr>
+                <td>Requests</td>
+                <td>1M requests/month</td>
+                <td>$0.20 per 1M requests</td>
+            </tr>
+            <tr>
+                <td>Duration</td>
+                <td>400,000 GB-seconds/month</td>
+                <td>$0.0000166667 per GB-second</td>
+            </tr>
+            <tr>
+                <td>Provisioned Concurrency</td>
+                <td>Not included</td>
+                <td>$0.0000097222 per GB-second</td>
+            </tr>
+        </table>
+        
+        <div class="highlight">
+            <h3>Cost Optimization Tips</h3>
+            <ul>
+                <li>Right-size memory allocation</li>
+                <li>Optimize function duration</li>
+                <li>Use appropriate timeout values</li>
+                <li>Monitor and analyze CloudWatch metrics</li>
+                <li>Consider provisioned concurrency only when needed</li>
+            </ul>
+        </div>
+        
+        <h2>Monitoring and Debugging</h2>
+        
+        <h3>CloudWatch Metrics</h3>
+        <ul>
+            <li><strong>Invocations:</strong> Number of function executions</li>
+            <li><strong>Duration:</strong> Execution time</li>
+            <li><strong>Errors:</strong> Number of failed executions</li>
+            <li><strong>Throttles:</strong> Number of throttled invocations</li>
+            <li><strong>ConcurrentExecutions:</strong> Number of concurrent executions</li>
+        </ul>
+        
+        <h3>X-Ray Tracing</h3>
+        <div class="code-block" data-lang="Python">
+from aws_xray_sdk.core import xray_recorder
+from aws_xray_sdk.core import patch_all
+
+# Patch AWS SDK calls
+patch_all()
+
+@xray_recorder.capture('lambda_handler')
+def lambda_handler(event, context):
+    
+    @xray_recorder.capture('process_data')
+    def process_data(data):
+        # Your processing logic
+        return processed_data
+    
+    result = process_data(event['data'])
+    return result
+        </div>
+        
+        <h2>Advanced Patterns</h2>
+        
+        <h3>Fan-out Pattern</h3>
+        <div class="architecture-diagram">
+            <div class="diagram-flow">
+                <div class="lambda-service trigger">S3 Event</div>
+                <div class="flow-arrow">→</div>
+                <div class="lambda-service">Lambda Function</div>
+                <div class="flow-arrow">→</div>
+                <div class="lambda-service destination">SNS Topic</div>
+            </div>
+            <div class="diagram-flow">
+                <div class="lambda-service destination">Lambda A</div>
+                <div class="lambda-service destination">Lambda B</div>
+                <div class="lambda-service destination">Lambda C</div>
+            </div>
+        </div>
+        
+        <h3>Saga Pattern for Distributed Transactions</h3>
+        <div class="code-block" data-lang="Python">
+import boto3
+import json
+
+def lambda_handler(event, context):
+    step_functions = boto3.client('stepfunctions')
+    
+    # Start Step Functions workflow
+    response = step_functions.start_execution(
+        stateMachineArn='arn:aws:states:region:account:stateMachine:OrderProcessing',
+        input=json.dumps(event)
+    )
+    
+    return {
+        'statusCode': 200,
+        'executionArn': response['executionArn']
+    }
+        </div>
+        
+        <h2>Testing Lambda Functions</h2>
+        
+        <h3>Unit Testing</h3>
+        <div class="code-block" data-lang="Python">
+import unittest
+from unittest.mock import patch, MagicMock
+import lambda_function
+
+class TestLambdaFunction(unittest.TestCase):
+    
+    @patch('lambda_function.boto3.client')
+    def test_lambda_handler(self, mock_boto3):
+        # Mock AWS services
+        mock_s3 = MagicMock()
+        mock_boto3.return_value = mock_s3
+        
+        # Test event
+        event = {
+            'Records': [{
+                's3': {
+                    'bucket': {'name': 'test-bucket'},
+                    'object': {'key': 'test-key'}
+                }
+            }]
+        }
+        
+        # Call function
+        result = lambda_function.lambda_handler(event, {})
+        
+        # Assert results
+        self.assertEqual(result['statusCode'], 200)
+        mock_s3.get_object.assert_called_once()
+
+if __name__ == '__main__':
+    unittest.main()
+        </div>
+        
+        <h3>Integration Testing</h3>
+        <div class="code-block" data-lang="Python">
+import boto3
+import json
+
+def test_lambda_integration():
+    lambda_client = boto3.client('lambda')
+    
+    # Invoke function
+    response = lambda_client.invoke(
+        FunctionName='my-test-function',
+        Payload=json.dumps({
+            'test': 'data'
+        })
+    )
+    
+    # Check response
+    result = json.loads(response['Payload'].read())
+    assert result['statusCode'] == 200
+        </div>
+        
+        <h2>Deployment Strategies</h2>
+        
+        <h3>Blue/Green Deployment</h3>
+        <div class="code-block" data-lang="YAML">
+# SAM template for blue/green deployment
+AliasName: live
+DeploymentPreference:
+  Type: Linear10PercentEvery1Minute
+  Alarms:
+    - AliasErrorMetricGreaterThanZeroAlarm
+  Hooks:
+    PreTraffic: !Ref PreTrafficHook
+    PostTraffic: !Ref PostTrafficHook
+        </div>
+        
+        <h3>Canary Deployment</h3>
+        <div class="code-block" data-lang="YAML">
+DeploymentPreference:
+  Type: Canary10Percent5Minutes
+  Alarms:
+    - AliasErrorMetricGreaterThanZeroAlarm
+        </div>
+        
+        <div class="best-practices">
+            <h3>🚀 Lambda Best Practices Summary</h3>
+            <ul>
+                <li><strong>Keep functions small and focused</strong> - Single responsibility principle</li>
+                <li><strong>Optimize cold starts</strong> - Minimize package size and initialization time</li>
+                <li><strong>Use appropriate memory settings</strong> - Balance performance and cost</li>
+                <li><strong>Implement proper error handling</strong> - Use try-catch and dead letter queues</li>
+                <li><strong>Monitor and log effectively</strong> - Use CloudWatch and X-Ray</li>
+                <li><strong>Secure your functions</strong> - Least privilege IAM, encrypt sensitive data</li>
+                <li><strong>Test thoroughly</strong> - Unit tests, integration tests, load tests</li>
+                <li><strong>Use Infrastructure as Code</strong> - SAM, CloudFormation, or CDK</li>
+            </ul>
+        </div>
+        
+        <h2>Next Steps</h2>
+        <p>After mastering Lambda basics, explore these advanced topics:</p>
+        <ul>
+            <li><strong>Step Functions:</strong> Orchestrate Lambda functions in workflows</li>
+            <li><strong>EventBridge:</strong> Advanced event routing and filtering</li>
+            <li><strong>Lambda@Edge:</strong> Run functions at CloudFront edge locations</li>
+            <li><strong>Container Images:</strong> Deploy Lambda functions as container images</li>
+            <li><strong>Lambda Extensions:</strong> Integrate with monitoring and security tools</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS S3 Storage Lab - Leoaxis Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        
+        .header {
+            background: #232f3e;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2, h3 {
+            color: #232f3e;
+        }
+        
+        h2 {
+            border-bottom: 2px solid #ff9900;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .lab-step {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 4px solid #ff9900;
+            margin: 1.5rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            padding: 1rem;
+            border-left: 4px solid #ffc107;
+            margin: 1rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .success {
+            background: #d4edda;
+            padding: 1rem;
+            border-left: 4px solid #28a745;
+            margin: 1rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .code-block {
+            background: #f4f4f4;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #232f3e;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .back-btn:hover {
+            background: #1a252f;
+        }
+        
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        
+        li {
+            margin: 0.5rem 0;
+        }
+        
+        .step-number {
+            background: #ff9900;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="header">
+        <h1>🪣 AWS S3 Storage Lab</h1>
+        <p>Hands-on practice with Amazon Simple Storage Service</p>
+    </div>
+    
+    <div class="content">
+        <h2>Lab Overview</h2>
+        <p>In this lab, you will learn how to create and manage Amazon S3 buckets, upload and download objects, configure permissions, and implement basic security measures.</p>
+        
+        <div class="warning">
+            <strong>Prerequisites:</strong> AWS account with appropriate permissions, basic understanding of cloud storage concepts
+        </div>
+        
+        <h2>Learning Objectives</h2>
+        <ul>
+            <li>Create and configure S3 buckets</li>
+            <li>Upload and manage objects</li>
+            <li>Configure bucket permissions and policies</li>
+            <li>Enable versioning and lifecycle management</li>
+            <li>Implement basic security measures</li>
+        </ul>
+        
+        <h2>Lab Steps</h2>
+        
+        <div class="lab-step">
+            <h3><span class="step-number">1</span>Create Your First S3 Bucket</h3>
+            <ol>
+                <li>Sign in to the AWS Management Console</li>
+                <li>Navigate to the S3 service</li>
+                <li>Click "Create bucket"</li>
+                <li>Enter a unique bucket name (e.g., "my-first-bucket-[your-name]-2024")</li>
+                <li>Select your preferred AWS Region</li>
+                <li>Leave other settings as default for now</li>
+                <li>Click "Create bucket"</li>
+            </ol>
+            
+            <div class="warning">
+                <strong>Note:</strong> Bucket names must be globally unique across all AWS accounts and regions.
+            </div>
+        </div>
+        
+        <div class="lab-step">
+            <h3><span class="step-number">2</span>Upload Objects to Your Bucket</h3>
+            <ol>
+                <li>Click on your newly created bucket name</li>
+                <li>Click "Upload"</li>
+                <li>Click "Add files" and select a few test files from your computer</li>
+                <li>Review the upload settings</li>
+                <li>Click "Upload"</li>
+                <li>Verify that your files appear in the bucket</li>
+            </ol>
+            
+            <p><strong>Try uploading different file types:</strong> images, documents, text files</p>
+        </div>
+        
+        <div class="lab-step">
+            <h3><span class="step-number">3</span>Organize Objects with Folders</h3>
+            <ol>
+                <li>In your bucket, click "Create folder"</li>
+                <li>Name it "documents"</li>
+                <li>Create another folder called "images"</li>
+                <li>Move your uploaded files to appropriate folders by selecting them and using "Actions" → "Move"</li>
+                <li>Navigate into folders to see your organized files</li>
+            </ol>
+        </div>
+        
+        <div class="lab-step">
+            <h3><span class="step-number">4</span>Configure Object Permissions</h3>
+            <ol>
+                <li>Select one of your uploaded objects</li>
+                <li>Click on the "Permissions" tab</li>
+                <li>Review the current access control settings</li>
+                <li>Try to access the object URL (it should be blocked by default)</li>
+                <li>Under "Object actions" → "Make public using ACL"</li>
+                <li>Confirm the action</li>
+                <li>Now try accessing the object URL again</li>
+            </ol>
+            
+            <div class="warning">
+                <strong>Security Note:</strong> Only make objects public if they need to be accessible to everyone on the internet.
+            </div>
+        </div>
+        
+        <div class="lab-step">
+            <h3><span class="step-number">5</span>Enable Bucket Versioning</h3>
+            <ol>
+                <li>Go to your bucket's main page</li>
+                <li>Click on the "Properties" tab</li>
+                <li>Find "Bucket Versioning" and click "Edit"</li>
+                <li>Select "Enable"</li>
+                <li>Click "Save changes"</li>
+                <li>Upload a file with the same name as an existing file</li>
+                <li>Check that both versions are preserved</li>
+            </ol>
+        </div>
+        
+        <div class="lab-step">
+            <h3><span class="step-number">6</span>Create a Bucket Policy</h3>
+            <ol>
+                <li>Go to the "Permissions" tab of your bucket</li>
+                <li>Scroll down to "Bucket policy"</li>
+                <li>Click "Edit"</li>
+                <li>Use the policy generator or enter this sample policy:</li>
+            </ol>
+            
+            <div class="code-block">
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "PublicReadGetObject",
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::YOUR-BUCKET-NAME/*"
+        }
+    ]
+}
+            </div>
+            
+            <p><strong>Replace "YOUR-BUCKET-NAME" with your actual bucket name</strong></p>
+        </div>
+        
+        <div class="lab-step">
+            <h3><span class="step-number">7</span>Configure Lifecycle Management</h3>
+            <ol>
+                <li>In the "Management" tab of your bucket</li>
+                <li>Click "Create lifecycle rule"</li>
+                <li>Give it a name like "DeleteOldVersions"</li>
+                <li>Choose rule scope (apply to all objects)</li>
+                <li>Configure lifecycle rule actions:
+                    <ul>
+                        <li>Delete previous versions after 30 days</li>
+                        <li>Delete incomplete multipart uploads after 7 days</li>
+                    </ul>
+                </li>
+                <li>Review and create the rule</li>
+            </ol>
+        </div>
+        
+        <div class="lab-step">
+            <h3><span class="step-number">8</span>Enable Server Access Logging</h3>
+            <ol>
+                <li>Create a second bucket for storing access logs</li>
+                <li>In your main bucket, go to "Properties"</li>
+                <li>Find "Server access logging" and click "Edit"</li>
+                <li>Enable logging</li>
+                <li>Select your log bucket as the destination</li>
+                <li>Optionally add a log prefix like "access-logs/"</li>
+                <li>Save the configuration</li>
+            </ol>
+        </div>
+        
+        <h2>Using AWS CLI (Optional Advanced Exercise)</h2>
+        
+        <p>If you have AWS CLI installed and configured:</p>
+        
+        <div class="code-block">
+# List all buckets
+aws s3 ls
+
+# List objects in a bucket
+aws s3 ls s3://your-bucket-name
+
+# Upload a file
+aws s3 cp localfile.txt s3://your-bucket-name/
+
+# Download a file
+aws s3 cp s3://your-bucket-name/file.txt ./
+
+# Sync a directory
+aws s3 sync ./local-folder s3://your-bucket-name/remote-folder/
+
+# Delete an object
+aws s3 rm s3://your-bucket-name/file.txt
+        </div>
+        
+        <h2>Monitoring and Cost Management</h2>
+        
+        <div class="lab-step">
+            <h3><span class="step-number">9</span>Monitor Storage Usage</h3>
+            <ol>
+                <li>Go to CloudWatch in the AWS Console</li>
+                <li>Navigate to "Metrics" → "S3"</li>
+                <li>Explore different S3 metrics:
+                    <ul>
+                        <li>BucketSizeBytes</li>
+                        <li>NumberOfObjects</li>
+                        <li>AllRequests</li>
+                    </ul>
+                </li>
+                <li>Create a custom dashboard for your S3 metrics</li>
+            </ol>
+        </div>
+        
+        <h2>Security Best Practices</h2>
+        
+        <ul>
+            <li><strong>Block Public Access:</strong> Use bucket-level settings to prevent accidental public exposure</li>
+            <li><strong>Use IAM Policies:</strong> Grant least privilege access to users and applications</li>
+            <li><strong>Enable MFA Delete:</strong> Require multi-factor authentication for object deletion</li>
+            <li><strong>Encrypt Data:</strong> Use server-side encryption (SSE-S3, SSE-KMS, or SSE-C)</li>
+            <li><strong>Monitor Access:</strong> Enable CloudTrail and access logging</li>
+            <li><strong>Regular Audits:</strong> Review bucket policies and permissions regularly</li>
+        </ul>
+        
+        <h2>Cost Optimization Tips</h2>
+        
+        <ul>
+            <li>Use appropriate storage classes (Standard, IA, Glacier, Deep Archive)</li>
+            <li>Implement lifecycle policies to automatically transition objects</li>
+            <li>Delete unnecessary objects and incomplete uploads</li>
+            <li>Monitor data transfer costs</li>
+            <li>Use S3 Intelligent Tiering for unknown access patterns</li>
+        </ul>
+        
+        <h2>Troubleshooting Common Issues</h2>
+        
+        <h3>Access Denied Errors</h3>
+        <ul>
+            <li>Check bucket policies and ACLs</li>
+            <li>Verify IAM permissions</li>
+            <li>Ensure bucket and object names are correct</li>
+        </ul>
+        
+        <h3>Slow Upload/Download</h3>
+        <ul>
+            <li>Use multipart upload for large files</li>
+            <li>Choose the nearest AWS region</li>
+            <li>Consider using CloudFront for global distribution</li>
+        </ul>
+        
+        <div class="success">
+            <h3>🎉 Lab Complete!</h3>
+            <p>You have successfully:</p>
+            <ul>
+                <li>Created and configured S3 buckets</li>
+                <li>Uploaded and organized objects</li>
+                <li>Configured permissions and policies</li>
+                <li>Enabled versioning and lifecycle management</li>
+                <li>Implemented basic security measures</li>
+            </ul>
+        </div>
+        
+        <h2>Cleanup (Important!)</h2>
+        
+        <div class="warning">
+            <strong>To avoid ongoing charges:</strong>
+            <ol>
+                <li>Delete all objects from your buckets</li>
+                <li>Delete all object versions if versioning was enabled</li>
+                <li>Delete the buckets themselves</li>
+                <li>Remove any lifecycle rules</li>
+            </ol>
+        </div>
+        
+        <h2>Next Steps</h2>
+        <ul>
+            <li>Learn about S3 Cross-Region Replication</li>
+            <li>Explore S3 Transfer Acceleration</li>
+            <li>Study advanced security features</li>
+            <li>Practice with S3 APIs and SDKs</li>
+            <li>Learn about S3 event notifications</li>
+        </ul>
+    </div>
+</body>
+</html>

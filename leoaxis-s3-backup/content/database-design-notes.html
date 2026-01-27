@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Design Principles - Leoaxis Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        
+        h2 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .highlight {
+            background: #e8f4fd;
+            padding: 1rem;
+            border-left: 4px solid #3498db;
+            margin: 1rem 0;
+        }
+        
+        .example {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            border: 1px solid #dee2e6;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #2c3e50;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .back-btn:hover {
+            background: #1a252f;
+        }
+        
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        
+        li {
+            margin: 0.5rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.5rem;
+            text-align: left;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="header">
+        <h1>🗄️ Database Design Principles</h1>
+        <p>Learn to design efficient and scalable databases</p>
+    </div>
+    
+    <div class="content">
+        <h2>What is Database Design?</h2>
+        <p>Database design is the process of creating a detailed data model of a database. It involves organizing data to minimize redundancy and dependency, ensuring data integrity, and optimizing performance.</p>
+        
+        <div class="highlight">
+            <strong>Goals:</strong> Data integrity, Minimal redundancy, Optimal performance, Scalability, Maintainability
+        </div>
+        
+        <h2>Database Design Process</h2>
+        <ol>
+            <li><strong>Requirements Analysis:</strong> Understand what data needs to be stored</li>
+            <li><strong>Conceptual Design:</strong> Create Entity-Relationship (ER) diagrams</li>
+            <li><strong>Logical Design:</strong> Convert ER diagrams to table structures</li>
+            <li><strong>Physical Design:</strong> Implement the database with specific DBMS</li>
+            <li><strong>Testing and Refinement:</strong> Optimize and validate the design</li>
+        </ol>
+        
+        <h2>Entity-Relationship (ER) Model</h2>
+        
+        <h3>Key Components</h3>
+        <ul>
+            <li><strong>Entities:</strong> Objects or concepts (e.g., Customer, Product, Order)</li>
+            <li><strong>Attributes:</strong> Properties of entities (e.g., Name, Price, Date)</li>
+            <li><strong>Relationships:</strong> Associations between entities</li>
+            <li><strong>Primary Keys:</strong> Unique identifiers for entities</li>
+            <li><strong>Foreign Keys:</strong> References to other entities</li>
+        </ul>
+        
+        <h3>Relationship Types</h3>
+        <ul>
+            <li><strong>One-to-One (1:1):</strong> Each record in one table relates to one record in another</li>
+            <li><strong>One-to-Many (1:M):</strong> One record relates to multiple records</li>
+            <li><strong>Many-to-Many (M:M):</strong> Multiple records relate to multiple records</li>
+        </ul>
+        
+        <div class="example">
+            <strong>Example:</strong><br>
+            • Customer (1) → Orders (Many): One customer can have multiple orders<br>
+            • Student (Many) ↔ Course (Many): Students can enroll in multiple courses, courses can have multiple students
+        </div>
+        
+        <h2>Normalization</h2>
+        <p>Normalization is the process of organizing data to reduce redundancy and improve data integrity.</p>
+        
+        <h3>First Normal Form (1NF)</h3>
+        <ul>
+            <li>Each column contains atomic (indivisible) values</li>
+            <li>Each column contains values of a single type</li>
+            <li>Each column has a unique name</li>
+            <li>Order of rows and columns doesn't matter</li>
+        </ul>
+        
+        <h3>Second Normal Form (2NF)</h3>
+        <ul>
+            <li>Must be in 1NF</li>
+            <li>All non-key attributes must be fully dependent on the primary key</li>
+            <li>Eliminates partial dependencies</li>
+        </ul>
+        
+        <h3>Third Normal Form (3NF)</h3>
+        <ul>
+            <li>Must be in 2NF</li>
+            <li>No transitive dependencies</li>
+            <li>Non-key attributes should not depend on other non-key attributes</li>
+        </ul>
+        
+        <div class="example">
+            <strong>Example - Before Normalization:</strong>
+            <table>
+                <tr>
+                    <th>OrderID</th>
+                    <th>CustomerName</th>
+                    <th>CustomerAddress</th>
+                    <th>ProductName</th>
+                    <th>ProductPrice</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>John Doe</td>
+                    <td>123 Main St</td>
+                    <td>Laptop</td>
+                    <td>$999</td>
+                </tr>
+            </table>
+            
+            <strong>After Normalization:</strong><br>
+            <em>Customers Table:</em> CustomerID, CustomerName, CustomerAddress<br>
+            <em>Products Table:</em> ProductID, ProductName, ProductPrice<br>
+            <em>Orders Table:</em> OrderID, CustomerID, ProductID, Quantity
+        </div>
+        
+        <h2>Data Types</h2>
+        
+        <h3>Common Data Types</h3>
+        <ul>
+            <li><strong>INTEGER:</strong> Whole numbers (e.g., 1, 100, -50)</li>
+            <li><strong>VARCHAR:</strong> Variable-length strings (e.g., names, descriptions)</li>
+            <li><strong>CHAR:</strong> Fixed-length strings (e.g., country codes)</li>
+            <li><strong>DATE:</strong> Date values (e.g., 2024-01-15)</li>
+            <li><strong>DATETIME:</strong> Date and time values</li>
+            <li><strong>DECIMAL:</strong> Precise decimal numbers (e.g., prices)</li>
+            <li><strong>BOOLEAN:</strong> True/False values</li>
+            <li><strong>TEXT:</strong> Large text fields</li>
+        </ul>
+        
+        <h2>Constraints</h2>
+        
+        <h3>Types of Constraints</h3>
+        <ul>
+            <li><strong>PRIMARY KEY:</strong> Uniquely identifies each record</li>
+            <li><strong>FOREIGN KEY:</strong> Links to another table's primary key</li>
+            <li><strong>UNIQUE:</strong> Ensures all values in a column are different</li>
+            <li><strong>NOT NULL:</strong> Ensures a column cannot have empty values</li>
+            <li><strong>CHECK:</strong> Ensures values meet specific conditions</li>
+            <li><strong>DEFAULT:</strong> Sets a default value for a column</li>
+        </ul>
+        
+        <div class="example">
+            <strong>SQL Example:</strong><br>
+            <code>
+            CREATE TABLE Customers (<br>
+            &nbsp;&nbsp;CustomerID INT PRIMARY KEY,<br>
+            &nbsp;&nbsp;CustomerName VARCHAR(100) NOT NULL,<br>
+            &nbsp;&nbsp;Email VARCHAR(100) UNIQUE,<br>
+            &nbsp;&nbsp;Age INT CHECK (Age >= 18),<br>
+            &nbsp;&nbsp;Status VARCHAR(20) DEFAULT 'Active'<br>
+            );
+            </code>
+        </div>
+        
+        <h2>Indexing</h2>
+        <p>Indexes improve query performance by creating shortcuts to data.</p>
+        
+        <h3>Types of Indexes</h3>
+        <ul>
+            <li><strong>Primary Index:</strong> Automatically created for primary keys</li>
+            <li><strong>Unique Index:</strong> Ensures uniqueness and improves performance</li>
+            <li><strong>Composite Index:</strong> Covers multiple columns</li>
+            <li><strong>Partial Index:</strong> Covers only rows meeting certain conditions</li>
+        </ul>
+        
+        <h3>When to Use Indexes</h3>
+        <ul>
+            <li>Columns frequently used in WHERE clauses</li>
+            <li>Columns used for JOINs</li>
+            <li>Columns used in ORDER BY</li>
+            <li>Foreign key columns</li>
+        </ul>
+        
+        <h2>Database Relationships Implementation</h2>
+        
+        <h3>One-to-Many Relationship</h3>
+        <div class="example">
+            <strong>Customers and Orders:</strong><br>
+            <em>Customers:</em> CustomerID (PK), CustomerName, Email<br>
+            <em>Orders:</em> OrderID (PK), CustomerID (FK), OrderDate, TotalAmount
+        </div>
+        
+        <h3>Many-to-Many Relationship</h3>
+        <div class="example">
+            <strong>Students and Courses (using junction table):</strong><br>
+            <em>Students:</em> StudentID (PK), StudentName, Email<br>
+            <em>Courses:</em> CourseID (PK), CourseName, Credits<br>
+            <em>Enrollments:</em> StudentID (FK), CourseID (FK), EnrollmentDate, Grade
+        </div>
+        
+        <h2>Performance Optimization</h2>
+        
+        <h3>Query Optimization Tips</h3>
+        <ul>
+            <li>Use appropriate indexes</li>
+            <li>Avoid SELECT * queries</li>
+            <li>Use LIMIT for large result sets</li>
+            <li>Optimize JOIN operations</li>
+            <li>Use EXISTS instead of IN for subqueries</li>
+            <li>Analyze query execution plans</li>
+        </ul>
+        
+        <h3>Database Design for Performance</h3>
+        <ul>
+            <li>Denormalization for read-heavy applications</li>
+            <li>Partitioning large tables</li>
+            <li>Archiving old data</li>
+            <li>Using appropriate data types</li>
+            <li>Avoiding unnecessary columns</li>
+        </ul>
+        
+        <h2>Best Practices</h2>
+        <ul>
+            <li>Use consistent naming conventions</li>
+            <li>Document your database design</li>
+            <li>Plan for scalability from the beginning</li>
+            <li>Implement proper backup strategies</li>
+            <li>Use version control for database schemas</li>
+            <li>Regular performance monitoring</li>
+            <li>Implement proper security measures</li>
+            <li>Test with realistic data volumes</li>
+        </ul>
+        
+        <h2>Common Mistakes to Avoid</h2>
+        <ul>
+            <li>Over-normalization leading to complex queries</li>
+            <li>Under-normalization causing data redundancy</li>
+            <li>Missing foreign key constraints</li>
+            <li>Poor naming conventions</li>
+            <li>Ignoring performance implications</li>
+            <li>Not planning for data growth</li>
+            <li>Inadequate backup and recovery planning</li>
+        </ul>
+        
+        <h2>Tools for Database Design</h2>
+        <ul>
+            <li><strong>ER Diagram Tools:</strong> Lucidchart, Draw.io, MySQL Workbench</li>
+            <li><strong>Database Management:</strong> phpMyAdmin, pgAdmin, SQL Server Management Studio</li>
+            <li><strong>Modeling Tools:</strong> ERwin, PowerDesigner, DbSchema</li>
+            <li><strong>Version Control:</strong> Liquibase, Flyway, Alembic</li>
+        </ul>
+        
+        <h2>Next Steps</h2>
+        <p>After mastering database design basics, consider learning:</p>
+        <ul>
+            <li>Advanced SQL queries and optimization</li>
+            <li>NoSQL database design</li>
+            <li>Data warehousing concepts</li>
+            <li>Database administration</li>
+            <li>Backup and recovery strategies</li>
+            <li>Database security best practices</li>
+        </ul>
+    </div>
+</body>
+</html>

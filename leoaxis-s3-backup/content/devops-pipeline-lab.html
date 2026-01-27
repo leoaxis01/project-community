@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CI/CD Pipeline Lab - LEOAXIS TECHNOLOGIES PVT LTD</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .content-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        .lab-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+        .pipeline-stage {
+            background: var(--bg-tertiary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 3px solid #10b981;
+        }
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        .exercise {
+            background: #fef3c7;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 12px;
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-container">
+        <div class="lab-header">
+            <h1>🚀 CI/CD Pipeline Lab</h1>
+            <p>Comprehensive Guide to Continuous Integration and Continuous Deployment</p>
+            <p><strong>LEOAXIS TECHNOLOGIES PVT LTD</strong></p>
+        </div>
+
+        <div class="section">
+            <h2>What is CI/CD?</h2>
+            <p><strong>Continuous Integration (CI)</strong> is the practice of frequently integrating code changes into a shared repository, with automated builds and tests.</p>
+            <p><strong>Continuous Deployment (CD)</strong> extends CI by automatically deploying all code changes to production after passing automated tests.</p>
+        </div>
+
+        <div class="section">
+            <h2>CI/CD Pipeline Stages</h2>
+            
+            <div class="pipeline-stage">
+                <h3>1. Source Control</h3>
+                <ul>
+                    <li>Code committed to version control (Git)</li>
+                    <li>Triggers pipeline execution</li>
+                    <li>Branch protection rules</li>
+                    <li>Pull request workflows</li>
+                </ul>
+            </div>
+
+            <div class="pipeline-stage">
+                <h3>2. Build</h3>
+                <ul>
+                    <li>Compile source code</li>
+                    <li>Resolve dependencies</li>
+                    <li>Create build artifacts</li>
+                    <li>Generate documentation</li>
+                </ul>
+            </div>
+
+            <div class="pipeline-stage">
+                <h3>3. Test</h3>
+                <ul>
+                    <li>Unit tests</li>
+                    <li>Integration tests</li>
+                    <li>Security scans</li>
+                    <li>Code quality checks</li>
+                </ul>
+            </div>
+
+            <div class="pipeline-stage">
+                <h3>4. Package</h3>
+                <ul>
+                    <li>Create deployment packages</li>
+                    <li>Docker image creation</li>
+                    <li>Artifact versioning</li>
+                    <li>Store in registry</li>
+                </ul>
+            </div>
+
+            <div class="pipeline-stage">
+                <h3>5. Deploy</h3>
+                <ul>
+                    <li>Deploy to staging environment</li>
+                    <li>Run acceptance tests</li>
+                    <li>Deploy to production</li>
+                    <li>Health checks and monitoring</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h2>Lab Exercise 1: GitHub Actions CI/CD</h2>
+            <p>Create a complete CI/CD pipeline using GitHub Actions for a Node.js application.</p>
+            
+            <h3>Step 1: Create GitHub Actions Workflow</h3>
+            <p>Create <code>.github/workflows/ci-cd.yml</code>:</p>
+            <div class="code-block">
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [14.x, 16.x, 18.x]
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Run tests
+      run: npm test
+    
+    - name: Run security audit
+      run: npm audit --audit-level high
+    
+    - name: Code coverage
+      run: npm run coverage
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+    
+    - name: Login to DockerHub
+      uses: docker/login-action@v2
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
+    
+    - name: Build and push Docker image
+      uses: docker/build-push-action@v3
+      with:
+        context: .
+        push: true
+        tags: myapp:${{ github.sha }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Deploy to production
+      run: |
+        echo "Deploying to production..."
+        # Add your deployment commands here
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h2>Lab Exercise 2: Jenkins Pipeline</h2>
+            <p>Create a Jenkins pipeline using Jenkinsfile for a Java Spring Boot application.</p>
+            
+            <div class="code-block">
+pipeline {
+    agent any
+    
+    tools {
+        maven 'Maven-3.8.1'
+        jdk 'JDK-11'
+    }
+    
+    environment {
+        DOCKER_REGISTRY = 'your-registry.com'
+        IMAGE_NAME = 'myapp'
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/your-repo.git'
+            }
+        }
+        
+        stage('Build') {
+            steps {
+                sh 'mvn clean compile'
+            }
+        }
+        
+        stage('Test') {
+            steps {
+                sh 'mvn test'
+            }
+            post {
+                always {
+                    junit 'target/surefire-reports/*.xml'
+                    publishHTML([
+                        allowMissing: false,
+                        alwaysLinkToLastBuild: true,
+                        keepAll: true,
+                        reportDir: 'target/site/jacoco',
+                        reportFiles: 'index.html',
+                        reportName: 'Code Coverage Report'
+                    ])
+                }
+            }
+        }
+        
+        stage('Security Scan') {
+            steps {
+                sh 'mvn org.owasp:dependency-check-maven:check'
+            }
+        }
+        
+        stage('Package') {
+            steps {
+                sh 'mvn package -DskipTests'
+            }
+        }
+        
+        stage('Docker Build') {
+            steps {
+                script {
+                    def image = docker.build("${IMAGE_NAME}:${BUILD_NUMBER}")
+                    docker.withRegistry("https://${DOCKER_REGISTRY}", 'docker-registry-credentials') {
+                        image.push()
+                        image.push('latest')
+                    }
+                }
+            }
+        }
+        
+        stage('Deploy to Staging') {
+            steps {
+                sh '''
+                    kubectl set image deployment/myapp-staging myapp=${DOCKER_REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}
+                    kubectl rollout status deployment/myapp-staging
+                '''
+            }
+        }
+        
+        stage('Integration Tests') {
+            steps {
+                sh 'mvn verify -Dtest.environment=staging'
+            }
+        }
+        
+        stage('Deploy to Production') {
+            when {
+                branch 'main'
+            }
+            steps {
+                input message: 'Deploy to production?', ok: 'Deploy'
+                sh '''
+                    kubectl set image deployment/myapp-prod myapp=${DOCKER_REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}
+                    kubectl rollout status deployment/myapp-prod
+                '''
+            }
+        }
+    }
+    
+    post {
+        always {
+            cleanWs()
+        }
+        success {
+            emailext (
+                subject: "SUCCESS: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'",
+                body: "Good news! The build succeeded.",
+                to: "${env.CHANGE_AUTHOR_EMAIL}"
+            )
+        }
+        failure {
+            emailext (
+                subject: "FAILED: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'",
+                body: "Bad news! The build failed.",
+                to: "${env.CHANGE_AUTHOR_EMAIL}"
+            )
+        }
+    }
+}
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h2>Lab Exercise 3: Azure DevOps Pipeline</h2>
+            <p>Create an Azure DevOps YAML pipeline for a .NET application.</p>
+            
+            <div class="code-block">
+trigger:
+- main
+- develop
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+  dotNetFramework: 'net6.0'
+  dotNetVersion: '6.0.x'
+
+stages:
+- stage: Build
+  displayName: 'Build and Test'
+  jobs:
+  - job: BuildTest
+    displayName: 'Build and Test Job'
+    steps:
+    - task: UseDotNet@2
+      displayName: 'Use .NET $(dotNetVersion)'
+      inputs:
+        version: '$(dotNetVersion)'
+    
+    - task: DotNetCoreCLI@2
+      displayName: 'Restore packages'
+      inputs:
+        command: 'restore'
+        projects: '**/*.csproj'
+    
+    - task: DotNetCoreCLI@2
+      displayName: 'Build application'
+      inputs:
+        command: 'build'
+        projects: '**/*.csproj'
+        arguments: '--configuration $(buildConfiguration) --no-restore'
+    
+    - task: DotNetCoreCLI@2
+      displayName: 'Run unit tests'
+      inputs:
+        command: 'test'
+        projects: '**/*Tests.csproj'
+        arguments: '--configuration $(buildConfiguration) --collect "Code coverage"'
+    
+    - task: DotNetCoreCLI@2
+      displayName: 'Publish application'
+      inputs:
+        command: 'publish'
+        publishWebProjects: true
+        arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)'
+    
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish artifacts'
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'drop'
+
+- stage: Deploy
+  displayName: 'Deploy to Azure'
+  dependsOn: Build
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+  jobs:
+  - deployment: DeployWeb
+    displayName: 'Deploy Web App'
+    environment: 'production'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - task: AzureWebApp@1
+            displayName: 'Deploy to Azure Web App'
+            inputs:
+              azureSubscription: 'Azure-Connection'
+              appType: 'webApp'
+              appName: 'my-web-app'
+              package: '$(Pipeline.Workspace)/drop/**/*.zip'
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>CI/CD Best Practices</h2>
+            
+            <h3>🔧 Build Practices</h3>
+            <ul>
+                <li><strong>Fast Builds:</strong> Keep build times under 10 minutes</li>
+                <li><strong>Fail Fast:</strong> Run quick tests first</li>
+                <li><strong>Parallel Execution:</strong> Run tests in parallel</li>
+                <li><strong>Build Once:</strong> Use same artifact across environments</li>
+            </ul>
+
+            <h3>🧪 Testing Practices</h3>
+            <ul>
+                <li><strong>Test Pyramid:</strong> More unit tests, fewer UI tests</li>
+                <li><strong>Test Automation:</strong> Automate all regression tests</li>
+                <li><strong>Test Data Management:</strong> Use test data factories</li>
+                <li><strong>Environment Parity:</strong> Test in production-like environments</li>
+            </ul>
+
+            <h3>🚀 Deployment Practices</h3>
+            <ul>
+                <li><strong>Blue-Green Deployment:</strong> Zero-downtime deployments</li>
+                <li><strong>Canary Releases:</strong> Gradual rollout to users</li>
+                <li><strong>Feature Flags:</strong> Control feature rollout</li>
+                <li><strong>Rollback Strategy:</strong> Quick rollback capability</li>
+            </ul>
+
+            <h3>📊 Monitoring Practices</h3>
+            <ul>
+                <li><strong>Pipeline Metrics:</strong> Track build success rates</li>
+                <li><strong>Deployment Metrics:</strong> Monitor deployment frequency</li>
+                <li><strong>Application Metrics:</strong> Monitor application health</li>
+                <li><strong>Alerting:</strong> Set up meaningful alerts</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Common CI/CD Tools Comparison</h2>
+            <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                <tr style="background: var(--bg-tertiary);">
+                    <th style="padding: 1rem; border: 1px solid var(--border-color);">Tool</th>
+                    <th style="padding: 1rem; border: 1px solid var(--border-color);">Type</th>
+                    <th style="padding: 1rem; border: 1px solid var(--border-color);">Best For</th>
+                    <th style="padding: 1rem; border: 1px solid var(--border-color);">Pros</th>
+                </tr>
+                <tr>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Jenkins</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Self-hosted</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Complex workflows</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Highly customizable, large plugin ecosystem</td>
+                </tr>
+                <tr>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">GitHub Actions</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Cloud</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">GitHub projects</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Integrated with GitHub, easy setup</td>
+                </tr>
+                <tr>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Azure Pipelines</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Cloud</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Microsoft stack</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Great Azure integration, free tier</td>
+                </tr>
+                <tr>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">GitLab CI/CD</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Cloud/Self-hosted</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">Complete DevOps</td>
+                    <td style="padding: 1rem; border: 1px solid var(--border-color);">All-in-one platform, good Docker support</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Troubleshooting Common Issues</h2>
+            
+            <h3>🐛 Build Failures</h3>
+            <ul>
+                <li><strong>Dependency Issues:</strong> Check package versions and conflicts</li>
+                <li><strong>Environment Differences:</strong> Ensure consistent environments</li>
+                <li><strong>Resource Constraints:</strong> Monitor CPU and memory usage</li>
+                <li><strong>Flaky Tests:</strong> Identify and fix unreliable tests</li>
+            </ul>
+
+            <h3>🚨 Deployment Issues</h3>
+            <ul>
+                <li><strong>Configuration Errors:</strong> Validate environment configs</li>
+                <li><strong>Database Migrations:</strong> Test migration scripts</li>
+                <li><strong>Network Issues:</strong> Check connectivity and firewall rules</li>
+                <li><strong>Rollback Procedures:</strong> Have rollback plan ready</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Security in CI/CD</h2>
+            <ul>
+                <li><strong>Secret Management:</strong> Use secure secret storage</li>
+                <li><strong>Access Control:</strong> Implement least privilege principle</li>
+                <li><strong>Vulnerability Scanning:</strong> Scan dependencies and containers</li>
+                <li><strong>Code Signing:</strong> Sign artifacts for integrity</li>
+                <li><strong>Audit Logging:</strong> Log all pipeline activities</li>
+                <li><strong>Compliance:</strong> Meet regulatory requirements</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

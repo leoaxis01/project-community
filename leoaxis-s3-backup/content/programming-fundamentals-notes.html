@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Fundamentals Guide - Leoaxis Learning</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .content-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        
+        .notes-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid var(--notes-color);
+        }
+        
+        .concept-box {
+            background: var(--info-light);
+            border: 2px solid var(--info);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .example-box {
+            background: var(--success-light);
+            border: 2px solid var(--success);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .language-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tab-btn {
+            padding: 0.5rem 1rem;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 0.75rem 1.5rem;
+            background: var(--notes-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 1000;
+        }
+        
+        .visual-diagram {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            margin: 1rem 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="content-container">
+        <div class="notes-header">
+            <h1>📝 Programming Fundamentals Guide</h1>
+            <p><strong>Duration:</strong> 45 minutes | <strong>Difficulty:</strong> Beginner | <strong>Topic:</strong> Programming</p>
+            <p>Essential programming concepts including variables, data types, control structures, functions, and OOP principles</p>
+        </div>
+
+        <div class="section">
+            <h2>1. What is Programming?</h2>
+            
+            <div class="concept-box">
+                <h3>🎯 Definition</h3>
+                <p><strong>Programming</strong> is the process of creating instructions for computers to execute. These instructions are written in programming languages that computers can understand and execute.</p>
+            </div>
+            
+            <h3>Key Concepts:</h3>
+            <ul>
+                <li><strong>Algorithm:</strong> Step-by-step solution to a problem</li>
+                <li><strong>Program:</strong> Set of instructions written in a programming language</li>
+                <li><strong>Code:</strong> The actual text of the program</li>
+                <li><strong>Syntax:</strong> Rules and structure of the programming language</li>
+                <li><strong>Debugging:</strong> Finding and fixing errors in code</li>
+            </ul>
+            
+            <div class="visual-diagram">
+                Problem → Algorithm → Code → Program → Solution
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>2. Variables and Data Types</h2>
+            
+            <div class="concept-box">
+                <h3>🗃️ Variables</h3>
+                <p>A <strong>variable</strong> is a named storage location that holds data. Think of it as a labeled box where you can store information.</p>
+            </div>
+            
+            <h3>Variable Declaration Examples:</h3>
+            
+            <div class="language-tabs">
+                <button class="tab-btn active" onclick="showTab('python-vars')">Python</button>
+                <button class="tab-btn" onclick="showTab('java-vars')">Java</button>
+                <button class="tab-btn" onclick="showTab('js-vars')">JavaScript</button>
+            </div>
+            
+            <div id="python-vars" class="tab-content active">
+                <div class="code-block">
+# Python - Dynamic typing
+name = "Alice"           # String
+age = 25                 # Integer
+height = 5.6             # Float
+is_student = True        # Boolean
+grades = [85, 90, 78]    # List
+
+# Variables can change type
+age = "twenty-five"      # Now age is a string
+                </div>
+            </div>
+            
+            <div id="java-vars" class="tab-content">
+                <div class="code-block">
+// Java - Static typing
+String name = "Alice";
+int age = 25;
+double height = 5.6;
+boolean isStudent = true;
+int[] grades = {85, 90, 78};
+
+// Type cannot change after declaration
+// age = "twenty-five";  // This would cause an error
+                </div>
+            </div>
+            
+            <div id="js-vars" class="tab-content">
+                <div class="code-block">
+// JavaScript - Dynamic typing
+let name = "Alice";           // String
+let age = 25;                 // Number
+let height = 5.6;             // Number
+let isStudent = true;         // Boolean
+let grades = [85, 90, 78];    // Array
+
+// Variables can change type
+age = "twenty-five";          // Now age is a string
+                </div>
+            </div>
+            
+            <h3>Common Data Types:</h3>
+            
+            <div class="example-box">
+                <h4>Primitive Data Types:</h4>
+                <ul>
+                    <li><strong>Integer:</strong> Whole numbers (1, 42, -10)</li>
+                    <li><strong>Float/Double:</strong> Decimal numbers (3.14, -2.5)</li>
+                    <li><strong>String:</strong> Text ("Hello", "Programming")</li>
+                    <li><strong>Boolean:</strong> True or False values</li>
+                    <li><strong>Character:</strong> Single character ('A', '5')</li>
+                </ul>
+                
+                <h4>Composite Data Types:</h4>
+                <ul>
+                    <li><strong>Array/List:</strong> Collection of elements</li>
+                    <li><strong>Object:</strong> Complex data structure</li>
+                    <li><strong>Dictionary/Map:</strong> Key-value pairs</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3. Operators</h2>
+            
+            <div class="concept-box">
+                <h3>⚡ Operators</h3>
+                <p><strong>Operators</strong> are symbols that perform operations on variables and values.</p>
+            </div>
+            
+            <h3>Types of Operators:</h3>
+            
+            <h4>1. Arithmetic Operators</h4>
+            <div class="code-block">
+# Python examples
+a = 10
+b = 3
+
+addition = a + b        # 13
+subtraction = a - b     # 7
+multiplication = a * b  # 30
+division = a / b        # 3.333...
+floor_division = a // b # 3
+modulus = a % b         # 1 (remainder)
+exponentiation = a ** b # 1000
+            </div>
+            
+            <h4>2. Comparison Operators</h4>
+            <div class="code-block">
+a = 10
+b = 5
+
+equal = (a == b)           # False
+not_equal = (a != b)       # True
+greater_than = (a > b)     # True
+less_than = (a < b)        # False
+greater_equal = (a >= b)   # True
+less_equal = (a <= b)      # False
+            </div>
+            
+            <h4>3. Logical Operators</h4>
+            <div class="code-block">
+x = True
+y = False
+
+and_result = x and y    # False
+or_result = x or y      # True
+not_result = not x      # False
+
+# Combining conditions
+age = 20
+has_license = True
+can_drive = (age >= 18) and has_license  # True
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4. Control Structures</h2>
+            
+            <div class="concept-box">
+                <h3>🔀 Control Flow</h3>
+                <p><strong>Control structures</strong> determine the order in which code is executed. They allow programs to make decisions and repeat actions.</p>
+            </div>
+            
+            <h3>1. Conditional Statements (if/else)</h3>
+            
+            <div class="language-tabs">
+                <button class="tab-btn active" onclick="showTab('python-if')">Python</button>
+                <button class="tab-btn" onclick="showTab('java-if')">Java</button>
+            </div>
+            
+            <div id="python-if" class="tab-content active">
+                <div class="code-block">
+# Simple if statement
+age = 18
+if age >= 18:
+    print("You can vote!")
+
+# if-else statement
+temperature = 25
+if temperature > 30:
+    print("It's hot!")
+else:
+    print("It's not too hot.")
+
+# if-elif-else statement
+score = 85
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 70:
+    grade = "C"
+else:
+    grade = "F"
+print(f"Your grade is: {grade}")
+                </div>
+            </div>
+            
+            <div id="java-if" class="tab-content">
+                <div class="code-block">
+// Simple if statement
+int age = 18;
+if (age >= 18) {
+    System.out.println("You can vote!");
+}
+
+// if-else statement
+int temperature = 25;
+if (temperature > 30) {
+    System.out.println("It's hot!");
+} else {
+    System.out.println("It's not too hot.");
+}
+
+// if-else if-else statement
+int score = 85;
+String grade;
+if (score >= 90) {
+    grade = "A";
+} else if (score >= 80) {
+    grade = "B";
+} else if (score >= 70) {
+    grade = "C";
+} else {
+    grade = "F";
+}
+System.out.println("Your grade is: " + grade);
+                </div>
+            </div>
+            
+            <h3>2. Loops</h3>
+            
+            <h4>For Loops (Definite Iteration)</h4>
+            <div class="code-block">
+# Python for loop
+# Print numbers 1 to 5
+for i in range(1, 6):
+    print(i)
+
+# Loop through a list
+fruits = ["apple", "banana", "orange"]
+for fruit in fruits:
+    print(f"I like {fruit}")
+
+# Loop with index
+for index, fruit in enumerate(fruits):
+    print(f"{index}: {fruit}")
+            </div>
+            
+            <h4>While Loops (Indefinite Iteration)</h4>
+            <div class="code-block">
+# Python while loop
+count = 1
+while count <= 5:
+    print(f"Count: {count}")
+    count += 1
+
+# Input validation example
+password = ""
+while password != "secret":
+    password = input("Enter password: ")
+print("Access granted!")
+            </div>
+            
+            <div class="visual-diagram">
+                Loop Flow:
+                Start → Condition Check → Execute Code → Update → Condition Check → ...
+                                ↓ (if false)
+                              End
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>5. Functions</h2>
+            
+            <div class="concept-box">
+                <h3>🔧 Functions</h3>
+                <p>A <strong>function</strong> is a reusable block of code that performs a specific task. Functions help organize code and avoid repetition.</p>
+            </div>
+            
+            <h3>Function Components:</h3>
+            <ul>
+                <li><strong>Function Name:</strong> Identifier for the function</li>
+                <li><strong>Parameters:</strong> Input values (optional)</li>
+                <li><strong>Function Body:</strong> Code that executes</li>
+                <li><strong>Return Value:</strong> Output value (optional)</li>
+            </ul>
+            
+            <div class="language-tabs">
+                <button class="tab-btn active" onclick="showTab('python-func')">Python</button>
+                <button class="tab-btn" onclick="showTab('java-func')">Java</button>
+            </div>
+            
+            <div id="python-func" class="tab-content active">
+                <div class="code-block">
+# Simple function
+def greet():
+    print("Hello, World!")
+
+# Function with parameters
+def greet_person(name):
+    print(f"Hello, {name}!")
+
+# Function with return value
+def add_numbers(a, b):
+    result = a + b
+    return result
+
+# Function with default parameters
+def greet_with_title(name, title="Mr."):
+    return f"Hello, {title} {name}!"
+
+# Using functions
+greet()                                    # Hello, World!
+greet_person("Alice")                      # Hello, Alice!
+sum_result = add_numbers(5, 3)            # sum_result = 8
+greeting = greet_with_title("Smith")       # Hello, Mr. Smith!
+                </div>
+            </div>
+            
+            <div id="java-func" class="tab-content">
+                <div class="code-block">
+// Simple method (function in Java)
+public static void greet() {
+    System.out.println("Hello, World!");
+}
+
+// Method with parameters
+public static void greetPerson(String name) {
+    System.out.println("Hello, " + name + "!");
+}
+
+// Method with return value
+public static int addNumbers(int a, int b) {
+    int result = a + b;
+    return result;
+}
+
+// Method overloading (multiple versions)
+public static String greetWithTitle(String name) {
+    return "Hello, Mr. " + name + "!";
+}
+
+public static String greetWithTitle(String name, String title) {
+    return "Hello, " + title + " " + name + "!";
+}
+
+// Using methods
+greet();                                    // Hello, World!
+greetPerson("Alice");                       // Hello, Alice!
+int sumResult = addNumbers(5, 3);          // sumResult = 8
+String greeting = greetWithTitle("Smith");  // Hello, Mr. Smith!
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <h4>Function Benefits:</h4>
+                <ul>
+                    <li><strong>Reusability:</strong> Write once, use many times</li>
+                    <li><strong>Organization:</strong> Break complex problems into smaller parts</li>
+                    <li><strong>Maintainability:</strong> Easier to update and debug</li>
+                    <li><strong>Testing:</strong> Test individual components</li>
+                    <li><strong>Readability:</strong> Make code more understandable</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>6. Data Structures</h2>
+            
+            <div class="concept-box">
+                <h3>📊 Data Structures</h3>
+                <p><strong>Data structures</strong> are ways to organize and store data efficiently for different types of operations.</p>
+            </div>
+            
+            <h3>1. Arrays/Lists</h3>
+            <div class="code-block">
+# Python Lists (dynamic arrays)
+numbers = [1, 2, 3, 4, 5]
+fruits = ["apple", "banana", "orange"]
+mixed = [1, "hello", 3.14, True]
+
+# List operations
+numbers.append(6)           # Add element: [1, 2, 3, 4, 5, 6]
+numbers.insert(0, 0)        # Insert at index: [0, 1, 2, 3, 4, 5, 6]
+numbers.remove(3)           # Remove element: [0, 1, 2, 4, 5, 6]
+length = len(numbers)       # Get length: 6
+first_item = numbers[0]     # Access by index: 0
+            </div>
+            
+            <h3>2. Dictionaries/Maps</h3>
+            <div class="code-block">
+# Python Dictionary (key-value pairs)
+student = {
+    "name": "Alice",
+    "age": 20,
+    "grade": "A",
+    "courses": ["Math", "Physics", "Chemistry"]
+}
+
+# Dictionary operations
+student["email"] = "alice@example.com"    # Add new key-value
+age = student["age"]                       # Access value: 20
+student["age"] = 21                        # Update value
+del student["grade"]                       # Remove key-value pair
+
+# Check if key exists
+if "name" in student:
+    print(f"Student name: {student['name']}")
+            </div>
+            
+            <h3>3. Sets</h3>
+            <div class="code-block">
+# Python Sets (unique elements)
+unique_numbers = {1, 2, 3, 4, 5}
+colors = {"red", "green", "blue"}
+
+# Set operations
+unique_numbers.add(6)           # Add element
+unique_numbers.remove(1)        # Remove element
+is_present = 3 in unique_numbers # Check membership
+
+# Set operations
+set1 = {1, 2, 3}
+set2 = {3, 4, 5}
+union = set1 | set2             # {1, 2, 3, 4, 5}
+intersection = set1 & set2      # {3}
+difference = set1 - set2        # {1, 2}
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>7. Object-Oriented Programming (OOP)</h2>
+            
+            <div class="concept-box">
+                <h3>🏗️ Object-Oriented Programming</h3>
+                <p><strong>OOP</strong> is a programming paradigm that organizes code into objects, which contain both data (attributes) and functions (methods) that operate on that data.</p>
+            </div>
+            
+            <h3>Key OOP Concepts:</h3>
+            
+            <h4>1. Classes and Objects</h4>
+            <div class="code-block">
+# Python Class Definition
+class Car:
+    # Class attribute (shared by all instances)
+    wheels = 4
+    
+    # Constructor method
+    def __init__(self, make, model, year):
+        # Instance attributes (unique to each object)
+        self.make = make
+        self.model = model
+        self.year = year
+        self.is_running = False
+    
+    # Instance methods
+    def start_engine(self):
+        self.is_running = True
+        print(f"The {self.year} {self.make} {self.model} is now running!")
+    
+    def stop_engine(self):
+        self.is_running = False
+        print(f"The {self.year} {self.make} {self.model} has stopped.")
+    
+    def get_info(self):
+        return f"{self.year} {self.make} {self.model}"
+
+# Creating objects (instances)
+my_car = Car("Toyota", "Camry", 2022)
+your_car = Car("Honda", "Civic", 2021)
+
+# Using object methods
+my_car.start_engine()    # The 2022 Toyota Camry is now running!
+print(my_car.get_info()) # 2022 Toyota Camry
+            </div>
+            
+            <h4>2. Encapsulation</h4>
+            <div class="code-block">
+class BankAccount:
+    def __init__(self, account_number, initial_balance=0):
+        self.account_number = account_number
+        self.__balance = initial_balance  # Private attribute (encapsulated)
+    
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            print(f"Deposited ${amount}. New balance: ${self.__balance}")
+        else:
+            print("Deposit amount must be positive")
+    
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+            print(f"Withdrew ${amount}. New balance: ${self.__balance}")
+        else:
+            print("Invalid withdrawal amount")
+    
+    def get_balance(self):
+        return self.__balance
+
+# Usage
+account = BankAccount("12345", 1000)
+account.deposit(500)     # Deposited $500. New balance: $1500
+account.withdraw(200)    # Withdrew $200. New balance: $1300
+# account.__balance      # This would cause an error (private attribute)
+balance = account.get_balance()  # Proper way to access balance
+            </div>
+            
+            <h4>3. Inheritance</h4>
+            <div class="code-block">
+# Base class (Parent)
+class Animal:
+    def __init__(self, name, species):
+        self.name = name
+        self.species = species
+    
+    def make_sound(self):
+        print(f"{self.name} makes a sound")
+    
+    def info(self):
+        return f"{self.name} is a {self.species}"
+
+# Derived class (Child)
+class Dog(Animal):
+    def __init__(self, name, breed):
+        super().__init__(name, "Dog")  # Call parent constructor
+        self.breed = breed
+    
+    def make_sound(self):  # Override parent method
+        print(f"{self.name} barks: Woof!")
+    
+    def fetch(self):  # New method specific to Dog
+        print(f"{self.name} fetches the ball!")
+
+class Cat(Animal):
+    def __init__(self, name, breed):
+        super().__init__(name, "Cat")
+        self.breed = breed
+    
+    def make_sound(self):  # Override parent method
+        print(f"{self.name} meows: Meow!")
+
+# Usage
+dog = Dog("Buddy", "Golden Retriever")
+cat = Cat("Whiskers", "Persian")
+
+dog.make_sound()  # Buddy barks: Woof!
+cat.make_sound()  # Whiskers meows: Meow!
+dog.fetch()       # Buddy fetches the ball!
+            </div>
+            
+            <h4>4. Polymorphism</h4>
+            <div class="code-block">
+# Polymorphism - same method name, different behavior
+def animal_concert(animals):
+    for animal in animals:
+        animal.make_sound()  # Each animal makes its own sound
+
+# Create different animals
+animals = [
+    Dog("Rex", "German Shepherd"),
+    Cat("Fluffy", "Maine Coon"),
+    Dog("Max", "Bulldog")
+]
+
+# Polymorphism in action
+animal_concert(animals)
+# Output:
+# Rex barks: Woof!
+# Fluffy meows: Meow!
+# Max barks: Woof!
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>8. Error Handling</h2>
+            
+            <div class="concept-box">
+                <h3>🚨 Exception Handling</h3>
+                <p><strong>Error handling</strong> allows programs to gracefully handle unexpected situations without crashing.</p>
+            </div>
+            
+            <div class="code-block">
+# Python Exception Handling
+def divide_numbers(a, b):
+    try:
+        result = a / b
+        return result
+    except ZeroDivisionError:
+        print("Error: Cannot divide by zero!")
+        return None
+    except TypeError:
+        print("Error: Please provide numbers only!")
+        return None
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+        return None
+    finally:
+        print("Division operation completed")
+
+# Usage examples
+print(divide_numbers(10, 2))    # 5.0
+print(divide_numbers(10, 0))    # Error: Cannot divide by zero!
+print(divide_numbers(10, "a"))  # Error: Please provide numbers only!
+
+# File handling with error management
+def read_file(filename):
+    try:
+        with open(filename, 'r') as file:
+            content = file.read()
+            return content
+    except FileNotFoundError:
+        print(f"Error: File '{filename}' not found!")
+        return None
+    except PermissionError:
+        print(f"Error: No permission to read '{filename}'!")
+        return None
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>9. Best Practices</h2>
+            
+            <div class="example-box">
+                <h3>🎯 Programming Best Practices</h3>
+                
+                <h4>1. Code Readability</h4>
+                <ul>
+                    <li>Use meaningful variable and function names</li>
+                    <li>Add comments to explain complex logic</li>
+                    <li>Follow consistent indentation and formatting</li>
+                    <li>Keep functions small and focused</li>
+                </ul>
+                
+                <h4>2. Code Organization</h4>
+                <ul>
+                    <li>Break large programs into smaller modules</li>
+                    <li>Group related functions together</li>
+                    <li>Use classes to organize related data and methods</li>
+                    <li>Follow naming conventions for your language</li>
+                </ul>
+                
+                <h4>3. Error Prevention</h4>
+                <ul>
+                    <li>Validate input data</li>
+                    <li>Handle exceptions appropriately</li>
+                    <li>Test your code thoroughly</li>
+                    <li>Use version control (Git)</li>
+                </ul>
+                
+                <h4>4. Performance</h4>
+                <ul>
+                    <li>Choose appropriate data structures</li>
+                    <li>Avoid unnecessary loops and operations</li>
+                    <li>Profile your code to find bottlenecks</li>
+                    <li>Consider algorithm complexity</li>
+                </ul>
+            </div>
+            
+            <div class="code-block">
+# Good vs Bad Examples
+
+# BAD: Poor naming and no comments
+def calc(x, y):
+    return x * y * 0.5
+
+# GOOD: Clear naming and documentation
+def calculate_triangle_area(base, height):
+    """
+    Calculate the area of a triangle.
+    
+    Args:
+        base (float): The base length of the triangle
+        height (float): The height of the triangle
+    
+    Returns:
+        float: The area of the triangle
+    """
+    return base * height * 0.5
+
+# BAD: No input validation
+def divide(a, b):
+    return a / b
+
+# GOOD: Input validation and error handling
+def safe_divide(dividend, divisor):
+    """Safely divide two numbers with error handling."""
+    if not isinstance(dividend, (int, float)) or not isinstance(divisor, (int, float)):
+        raise TypeError("Both arguments must be numbers")
+    
+    if divisor == 0:
+        raise ValueError("Cannot divide by zero")
+    
+    return dividend / divisor
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎉 Summary</h2>
+            
+            <h3>Key Programming Concepts Covered:</h3>
+            <ul>
+                <li>✅ <strong>Variables & Data Types:</strong> Storing and organizing data</li>
+                <li>✅ <strong>Operators:</strong> Performing operations on data</li>
+                <li>✅ <strong>Control Structures:</strong> Making decisions and repeating actions</li>
+                <li>✅ <strong>Functions:</strong> Organizing code into reusable blocks</li>
+                <li>✅ <strong>Data Structures:</strong> Efficiently storing collections of data</li>
+                <li>✅ <strong>OOP:</strong> Organizing code with classes and objects</li>
+                <li>✅ <strong>Error Handling:</strong> Managing unexpected situations</li>
+                <li>✅ <strong>Best Practices:</strong> Writing clean, maintainable code</li>
+            </ul>
+            
+            <h3>Next Steps in Your Programming Journey:</h3>
+            <ul>
+                <li>🔬 Practice with coding exercises and projects</li>
+                <li>📚 Learn a specific programming language in depth</li>
+                <li>🌐 Explore web development or mobile app development</li>
+                <li>🗄️ Study databases and data management</li>
+                <li>🔧 Learn about software development tools and practices</li>
+                <li>👥 Join programming communities and contribute to open source</li>
+            </ul>
+            
+            <div class="concept-box">
+                <h4>💡 Remember:</h4>
+                <p>Programming is a skill that improves with practice. Start with small projects, be patient with yourself, and don't be afraid to make mistakes – they're part of the learning process!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

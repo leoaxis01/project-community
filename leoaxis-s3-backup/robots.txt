@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://yourdomain.com/sitemap.xml
+
+# Disallow sensitive files
+Disallow: /assets/js/
+Disallow: /*.json$
+Disallow: /README.md
+Disallow: /.htaccess
+
+# Allow content
+Allow: /content/
+Allow: /assets/css/
+Allow: /assets/images/

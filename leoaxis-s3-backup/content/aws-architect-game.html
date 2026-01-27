@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Cloud Architect Simulator - Leoaxis Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #232f3e 0%, #ff9900 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .game-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: #232f3e;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.5rem;
+        }
+        
+        .game-board {
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            min-height: 600px;
+        }
+        
+        .services-panel {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-right: 2px solid #dee2e6;
+        }
+        
+        .architecture-canvas {
+            padding: 2rem;
+            background: #ffffff;
+            position: relative;
+            min-height: 600px;
+        }
+        
+        .info-panel {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-left: 2px solid #dee2e6;
+        }
+        
+        .panel-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #232f3e;
+            border-bottom: 2px solid #ff9900;
+            padding-bottom: 0.5rem;
+        }
+        
+        .service-category {
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-title {
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        
+        .service-item {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            cursor: grab;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .service-item:hover {
+            border-color: #ff9900;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .service-item:active {
+            cursor: grabbing;
+        }
+        
+        .service-icon {
+            font-size: 1.5rem;
+        }
+        
+        .service-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .drop-zone {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 1rem;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .drop-zone.drag-over {
+            border-color: #ff9900;
+            background: rgba(255, 153, 0, 0.1);
+        }
+        
+        .deployed-service {
+            background: white;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem;
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .deployed-service:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .deployed-service .remove-btn {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        
+        .scenario-card {
+            background: white;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .scenario-title {
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .requirements {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .requirements h4 {
+            margin-bottom: 0.5rem;
+            color: #1976d2;
+        }
+        
+        .requirements ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+        
+        .requirements li {
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+        
+        .score-board {
+            background: white;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .score-value {
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .feedback {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .feedback.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .feedback.warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        
+        .feedback.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .back-btn {
+            background: #232f3e;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        
+        .back-btn:hover {
+            background: #1a252f;
+        }
+        
+        @media (max-width: 768px) {
+            .game-board {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto;
+            }
+            
+            .services-panel,
+            .info-panel {
+                border: none;
+                border-bottom: 2px solid #dee2e6;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="game-container">
+        <div class="header">
+            <h1>🏗️ AWS Cloud Architect Simulator</h1>
+            <p>Design and build scalable cloud architectures</p>
+        </div>
+        
+        <div class="game-board">
+            <!-- Services Panel -->
+            <div class="services-panel">
+                <div class="panel-title">AWS Services</div>
+                
+                <div class="service-category">
+                    <div class="category-title">Compute</div>
+                    <div class="service-item" draggable="true" data-service="ec2">
+                        <span class="service-icon">🖥️</span>
+                        <span class="service-name">EC2</span>
+                    </div>
+                    <div class="service-item" draggable="true" data-service="lambda">
+                        <span class="service-icon">⚡</span>
+                        <span class="service-name">Lambda</span>
+                    </div>
+                    <div class="service-item" draggable="true" data-service="ecs">
+                        <span class="service-icon">📦</span>
+                        <span class="service-name">ECS</span>
+                    </div>
+                </div>
+                
+                <div class="service-category">
+                    <div class="category-title">Storage</div>
+                    <div class="service-item" draggable="true" data-service="s3">
+                        <span class="service-icon">🪣</span>
+                        <span class="service-name">S3</span>
+                    </div>
+                    <div class="service-item" draggable="true" data-service="ebs">
+                        <span class="service-icon">💾</span>
+                        <span class="service-name">EBS</span>
+                    </div>
+                    <div class="service-item" draggable="true" data-service="efs">
+                        <span class="service-icon">📁</span>
+                        <span class="service-name">EFS</span>
+                    </div>
+                </div>
+                
+                <div class="service-category">
+                    <div class="category-title">Database</div>
+                    <div class="service-item" draggable="true" data-service="rds">
+                        <span class="service-icon">🗄️</span>
+                        <span class="service-name">RDS</span>
+                    </div>
+                    <div class="service-item" draggable="true" data-service="dynamodb">
+                        <span class="service-icon">⚡</span>
+                        <span class="service-name">DynamoDB</span>
+                    </div>
+                    <div class="service-item" draggable="true" data-service="redshift">
+                        <span class="service-icon">📊</span>
+                        <span class="service-name">Redshift</span>
+                    </div>
+                </div>
+                
+                <div class="service-category">
+                    <div class="category-title">Networking</div>
+                    <div class="service-item" draggable="true" data-service="vpc">
+                        <span class="service-icon">🌐</span>
+                        <span class="service-name">VPC</span>
+                    </div>
+                    <div class="service-item" draggable="true" data-service="elb">
+                        <span class="service-icon">⚖️</span>
+                        <span class="service-name">ELB</span>
+                    </div>
+                    <div class="service-item" draggable="true" data-service="cloudfront">
+                        <span class="service-icon">🌍</span>
+                        <span class="service-name">CloudFront</span>
+                    </div>
+                </div>
+                
+                <div class="service-category">
+                    <div class="category-title">Security</div>
+                    <div class="service-item" draggable="true" data-service="iam">
+                        <span class="service-icon">🔐</span>
+                        <span class="service-name">IAM</span>
+                    </div>
+                    <div class="service-item" draggable="true" data-service="waf">
+                        <span class="service-icon">🛡️</span>
+                        <span class="service-name">WAF</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Architecture Canvas -->
+            <div class="architecture-canvas">
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="newScenario()">New Scenario</button>
+                    <button class="btn btn-success" onclick="validateArchitecture()">Validate Design</button>
+                    <button class="btn btn-warning" onclick="clearCanvas()">Clear Canvas</button>
+                </div>
+                
+                <div class="feedback" id="feedback"></div>
+                
+                <div class="drop-zone" id="dropZone">
+                    <div>Drag AWS services here to build your architecture</div>
+                </div>
+                
+                <div id="deployedServices"></div>
+            </div>
+            
+            <!-- Info Panel -->
+            <div class="info-panel">
+                <div class="panel-title">Current Scenario</div>
+                
+                <div class="scenario-card" id="scenarioCard">
+                    <div class="scenario-title" id="scenarioTitle">E-commerce Website</div>
+                    <div id="scenarioDescription">
+                        Build a scalable e-commerce platform that can handle high traffic during sales events.
+                    </div>
+                </div>
+                
+                <div class="requirements" id="requirements">
+                    <h4>Requirements:</h4>
+                    <ul id="requirementsList">
+                        <li>High availability (99.9% uptime)</li>
+                        <li>Auto-scaling capabilities</li>
+                        <li>Secure payment processing</li>
+                        <li>Global content delivery</li>
+                        <li>Database with backup</li>
+                    </ul>
+                </div>
+                
+                <div class="score-board">
+                    <div class="panel-title">Score</div>
+                    <div class="score-item">
+                        <span>Current Score:</span>
+                        <span class="score-value" id="currentScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span>Best Score:</span>
+                        <span class="score-value" id="bestScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span>Scenarios Completed:</span>
+                        <span class="score-value" id="scenariosCompleted">0</span>
+                    </div>
+                </div>
+                
+                <div class="panel-title">Tips</div>
+                <div style="font-size: 0.9rem; color: #666;">
+                    <p><strong>💡 Pro Tips:</strong></p>
+                    <ul style="padding-left: 1.5rem; margin: 0.5rem 0;">
+                        <li>Start with VPC for network isolation</li>
+                        <li>Use ELB for high availability</li>
+                        <li>Consider CloudFront for global reach</li>
+                        <li>Don't forget IAM for security</li>
+                        <li>Use RDS or DynamoDB for data</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScenario = 0;
+        let deployedServices = [];
+        let score = 0;
+        let bestScore = localStorage.getItem('aws-architect-best-score') || 0;
+        let scenariosCompleted = localStorage.getItem('aws-architect-scenarios') || 0;
+        
+        const scenarios = [
+            {
+                title: "E-commerce Website",
+                description: "Build a scalable e-commerce platform that can handle high traffic during sales events.",
+                requirements: [
+                    "High availability (99.9% uptime)",
+                    "Auto-scaling capabilities", 
+                    "Secure payment processing",
+                    "Global content delivery",
+                    "Database with backup"
+                ],
+                requiredServices: ["vpc", "ec2", "elb", "rds", "s3", "cloudfront", "iam"],
+                optionalServices: ["lambda", "waf"],
+                points: 100
+            },
+            {
+                title: "Serverless Web Application",
+                description: "Create a serverless architecture for a dynamic web application with user authentication.",
+                requirements: [
+                    "Serverless compute",
+                    "NoSQL database",
+                    "User authentication",
+                    "Static content hosting",
+                    "API management"
+                ],
+                requiredServices: ["lambda", "dynamodb", "s3", "iam"],
+                optionalServices: ["cloudfront", "waf"],
+                points: 80
+            },
+            {
+                title: "Data Analytics Platform",
+                description: "Design a big data processing platform for real-time analytics and reporting.",
+                requirements: [
+                    "Data warehouse",
+                    "Real-time processing",
+                    "Data storage",
+                    "Compute resources",
+                    "Network security"
+                ],
+                requiredServices: ["redshift", "lambda", "s3", "vpc", "iam"],
+                optionalServices: ["ec2", "efs"],
+                points: 120
+            },
+            {
+                title: "Microservices Architecture",
+                description: "Build a containerized microservices platform with service discovery and load balancing.",
+                requirements: [
+                    "Container orchestration",
+                    "Load balancing",
+                    "Service mesh",
+                    "Database per service",
+                    "Monitoring and logging"
+                ],
+                requiredServices: ["ecs", "elb", "rds", "dynamodb", "vpc", "iam"],
+                optionalServices: ["lambda", "s3"],
+                points: 140
+            }
+        ];
+        
+        const serviceInfo = {
+            ec2: { name: "EC2", icon: "🖥️", description: "Virtual servers in the cloud" },
+            lambda: { name: "Lambda", icon: "⚡", description: "Serverless compute service" },
+            ecs: { name: "ECS", icon: "📦", description: "Container orchestration service" },
+            s3: { name: "S3", icon: "🪣", description: "Object storage service" },
+            ebs: { name: "EBS", icon: "💾", description: "Block storage for EC2" },
+            efs: { name: "EFS", icon: "📁", description: "Managed file system" },
+            rds: { name: "RDS", icon: "🗄️", description: "Managed relational database" },
+            dynamodb: { name: "DynamoDB", icon: "⚡", description: "NoSQL database service" },
+            redshift: { name: "Redshift", icon: "📊", description: "Data warehouse service" },
+            vpc: { name: "VPC", icon: "🌐", description: "Virtual private cloud" },
+            elb: { name: "ELB", icon: "⚖️", description: "Load balancing service" },
+            cloudfront: { name: "CloudFront", icon: "🌍", description: "Content delivery network" },
+            iam: { name: "IAM", icon: "🔐", description: "Identity and access management" },
+            waf: { name: "WAF", icon: "🛡️", description: "Web application firewall" }
+        };
+        
+        // Initialize game
+        function initGame() {
+            updateScoreBoard();
+            loadScenario();
+            setupDragAndDrop();
+        }
+        
+        function updateScoreBoard() {
+            document.getElementById('currentScore').textContent = score;
+            document.getElementById('bestScore').textContent = bestScore;
+            document.getElementById('scenariosCompleted').textContent = scenariosCompleted;
+        }
+        
+        function loadScenario() {
+            const scenario = scenarios[currentScenario];
+            
+            document.getElementById('scenarioTitle').textContent = scenario.title;
+            document.getElementById('scenarioDescription').textContent = scenario.description;
+            
+            const requirementsList = document.getElementById('requirementsList');
+            requirementsList.innerHTML = '';
+            scenario.requirements.forEach(req => {
+                const li = document.createElement('li');
+                li.textContent = req;
+                requirementsList.appendChild(li);
+            });
+        }
+        
+        function setupDragAndDrop() {
+            const serviceItems = document.querySelectorAll('.service-item');
+            const dropZone = document.getElementById('dropZone');
+            
+            serviceItems.forEach(item => {
+                item.addEventListener('dragstart', handleDragStart);
+            });
+            
+            dropZone.addEventListener('dragover', handleDragOver);
+            dropZone.addEventListener('drop', handleDrop);
+            dropZone.addEventListener('dragenter', handleDragEnter);
+            dropZone.addEventListener('dragleave', handleDragLeave);
+        }
+        
+        function handleDragStart(e) {
+            e.dataTransfer.setData('text/plain', e.target.dataset.service);
+        }
+        
+        function handleDragOver(e) {
+            e.preventDefault();
+        }
+        
+        function handleDragEnter(e) {
+            e.preventDefault();
+            e.target.classList.add('drag-over');
+        }
+        
+        function handleDragLeave(e) {
+            e.target.classList.remove('drag-over');
+        }
+        
+        function handleDrop(e) {
+            e.preventDefault();
+            e.target.classList.remove('drag-over');
+            
+            const serviceId = e.dataTransfer.getData('text/plain');
+            deployService(serviceId);
+        }
+        
+        function deployService(serviceId) {
+            if (deployedServices.includes(serviceId)) {
+                showFeedback('Service already deployed!', 'warning');
+                return;
+            }
+            
+            deployedServices.push(serviceId);
+            
+            const service = serviceInfo[serviceId];
+            const deployedContainer = document.getElementById('deployedServices');
+            
+            const serviceElement = document.createElement('div');
+            serviceElement.className = 'deployed-service';
+            serviceElement.dataset.service = serviceId;
+            serviceElement.innerHTML = `
+                <button class="remove-btn" onclick="removeService('${serviceId}')">&times;</button>
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">${service.icon}</div>
+                    <div style="font-weight: bold;">${service.name}</div>
+                    <div style="font-size: 0.8rem; color: #666;">${service.description}</div>
+                </div>
+            `;
+            
+            deployedContainer.appendChild(serviceElement);
+            
+            // Hide drop zone message if services are deployed
+            const dropZone = document.getElementById('dropZone');
+            if (deployedServices.length > 0) {
+                dropZone.innerHTML = '<div style="color: #28a745;">✓ Services deployed - Add more or validate your design</div>';
+            }
+            
+            showFeedback(`${service.name} deployed successfully!`, 'success');
+        }
+        
+        function removeService(serviceId) {
+            const index = deployedServices.indexOf(serviceId);
+            if (index > -1) {
+                deployedServices.splice(index, 1);
+            }
+            
+            const serviceElement = document.querySelector(`[data-service="${serviceId}"]`);
+            if (serviceElement) {
+                serviceElement.remove();
+            }
+            
+            // Show drop zone message if no services
+            const dropZone = document.getElementById('dropZone');
+            if (deployedServices.length === 0) {
+                dropZone.innerHTML = '<div>Drag AWS services here to build your architecture</div>';
+            }
+            
+            showFeedback(`Service removed from architecture`, 'warning');
+        }
+        
+        function validateArchitecture() {
+            const scenario = scenarios[currentScenario];
+            const missing = scenario.requiredServices.filter(service => !deployedServices.includes(service));
+            const extra = deployedServices.filter(service => 
+                !scenario.requiredServices.includes(service) && 
+                !scenario.optionalServices.includes(service)
+            );
+            
+            let points = 0;
+            let feedback = '';
+            
+            if (missing.length === 0) {
+                points = scenario.points;
+                
+                // Bonus points for optional services
+                const optionalUsed = deployedServices.filter(service => 
+                    scenario.optionalServices.includes(service)
+                );
+                points += optionalUsed.length * 10;
+                
+                // Penalty for unnecessary services
+                points -= extra.length * 5;
+                
+                feedback = `🎉 Excellent! Architecture validated successfully! You earned ${points} points.`;
+                
+                if (optionalUsed.length > 0) {
+                    feedback += ` Bonus points for using optional services: ${optionalUsed.map(s => serviceInfo[s].name).join(', ')}.`;
+                }
+                
+                score += points;
+                scenariosCompleted++;
+                
+                if (score > bestScore) {
+                    bestScore = score;
+                    localStorage.setItem('aws-architect-best-score', bestScore);
+                    feedback += ' 🏆 New best score!';
+                }
+                
+                localStorage.setItem('aws-architect-scenarios', scenariosCompleted);
+                
+                showFeedback(feedback, 'success');
+                
+                setTimeout(() => {
+                    if (currentScenario < scenarios.length - 1) {
+                        if (confirm('Great job! Ready for the next scenario?')) {
+                            nextScenario();
+                        }
+                    } else {
+                        alert('🎊 Congratulations! You\'ve completed all scenarios! Your final score: ' + score);
+                    }
+                }, 2000);
+                
+            } else {
+                feedback = `❌ Architecture incomplete. Missing required services: ${missing.map(s => serviceInfo[s].name).join(', ')}.`;
+                
+                if (extra.length > 0) {
+                    feedback += ` Unnecessary services: ${extra.map(s => serviceInfo[s].name).join(', ')}.`;
+                }
+                
+                showFeedback(feedback, 'error');
+            }
+            
+            updateScoreBoard();
+        }
+        
+        function showFeedback(message, type) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.className = `feedback ${type}`;
+            feedback.style.display = 'block';
+            
+            setTimeout(() => {
+                feedback.style.display = 'none';
+            }, 5000);
+        }
+        
+        function clearCanvas() {
+            deployedServices = [];
+            document.getElementById('deployedServices').innerHTML = '';
+            document.getElementById('dropZone').innerHTML = '<div>Drag AWS services here to build your architecture</div>';
+            showFeedback('Canvas cleared', 'warning');
+        }
+        
+        function newScenario() {
+            currentScenario = Math.floor(Math.random() * scenarios.length);
+            clearCanvas();
+            loadScenario();
+            showFeedback('New scenario loaded!', 'success');
+        }
+        
+        function nextScenario() {
+            currentScenario = (currentScenario + 1) % scenarios.length;
+            clearCanvas();
+            loadScenario();
+            showFeedback('Next scenario loaded!', 'success');
+        }
+        
+        // Initialize game when page loads
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS EC2 Fundamentals - Leoaxis Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        
+        .header {
+            background: #232f3e;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2, h3 {
+            color: #232f3e;
+        }
+        
+        h2 {
+            border-bottom: 2px solid #ff9900;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 1rem;
+            border-left: 4px solid #ff9900;
+            margin: 1rem 0;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #232f3e;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .back-btn:hover {
+            background: #1a252f;
+        }
+        
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        
+        li {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="header">
+        <h1>☁️ AWS EC2 Fundamentals</h1>
+        <p>Learn the basics of Amazon Elastic Compute Cloud</p>
+    </div>
+    
+    <div class="content">
+        <h2>What is Amazon EC2?</h2>
+        <p>Amazon Elastic Compute Cloud (EC2) is a web service that provides secure, resizable compute capacity in the cloud. It is designed to make web-scale cloud computing easier for developers.</p>
+        
+        <div class="highlight">
+            <strong>Key Benefits:</strong> Scalable, Cost-effective, Secure, Reliable, High Performance
+        </div>
+        
+        <h2>EC2 Instance Types</h2>
+        <ul>
+            <li><strong>General Purpose:</strong> t2.micro, t3.small, m5.large</li>
+            <li><strong>Compute Optimized:</strong> c5.large, c5.xlarge</li>
+            <li><strong>Memory Optimized:</strong> r5.large, x1e.xlarge</li>
+            <li><strong>Storage Optimized:</strong> i3.large, d2.xlarge</li>
+            <li><strong>Accelerated Computing:</strong> p3.2xlarge, g4dn.xlarge</li>
+        </ul>
+        
+        <h2>Key Components</h2>
+        
+        <h3>1. Amazon Machine Images (AMI)</h3>
+        <p>Pre-configured templates for your instances that package the bits you need for your server (including the operating system and additional software).</p>
+        
+        <h3>2. Security Groups</h3>
+        <p>Virtual firewalls that control inbound and outbound traffic to your instances. Act as the first line of defense for your EC2 instances.</p>
+        
+        <h3>3. Key Pairs</h3>
+        <p>Secure login information for your instances. AWS stores the public key, and you store the private key in a secure place.</p>
+        
+        <h3>4. Elastic Block Store (EBS)</h3>
+        <p>Persistent block storage volumes for use with Amazon EC2 instances. EBS volumes are highly available and reliable.</p>
+        
+        <h2>Getting Started</h2>
+        <ol>
+            <li>Sign in to AWS Management Console</li>
+            <li>Navigate to EC2 Dashboard</li>
+            <li>Click "Launch Instance"</li>
+            <li>Choose an Amazon Machine Image (AMI)</li>
+            <li>Choose an Instance Type</li>
+            <li>Configure Instance Details</li>
+            <li>Add Storage</li>
+            <li>Add Tags</li>
+            <li>Configure Security Group</li>
+            <li>Review and Launch</li>
+        </ol>
+        
+        <h2>Best Practices</h2>
+        <ul>
+            <li>Use IAM roles for applications running on EC2</li>
+            <li>Regularly update and patch your instances</li>
+            <li>Use security groups as firewalls</li>
+            <li>Monitor your instances with CloudWatch</li>
+            <li>Use Elastic Load Balancing for high availability</li>
+            <li>Implement backup strategies with EBS snapshots</li>
+        </ul>
+        
+        <h2>Pricing</h2>
+        <p>EC2 offers several pricing options:</p>
+        <ul>
+            <li><strong>On-Demand:</strong> Pay for compute capacity by the hour or second</li>
+            <li><strong>Reserved Instances:</strong> Significant discount for 1-3 year commitments</li>
+            <li><strong>Spot Instances:</strong> Bid for unused EC2 capacity</li>
+            <li><strong>Dedicated Hosts:</strong> Physical servers dedicated for your use</li>
+        </ul>
+        
+        <div class="highlight">
+            <strong>Free Tier:</strong> AWS offers 750 hours per month of t2.micro instances for the first 12 months.
+        </div>
+        
+        <h2>Common Use Cases</h2>
+        <ul>
+            <li>Web applications and websites</li>
+            <li>Development and testing environments</li>
+            <li>Big data processing</li>
+            <li>Backup and disaster recovery</li>
+            <li>High-performance computing (HPC)</li>
+            <li>Content delivery and media processing</li>
+        </ul>
+        
+        <h2>Next Steps</h2>
+        <p>After mastering EC2 basics, consider learning about:</p>
+        <ul>
+            <li>Auto Scaling Groups</li>
+            <li>Elastic Load Balancers</li>
+            <li>VPC (Virtual Private Cloud)</li>
+            <li>CloudWatch monitoring</li>
+            <li>AWS Systems Manager</li>
+        </ul>
+    </div>
+</body>
+</html>

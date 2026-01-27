@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Essentials - Leoaxis Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f7df1e 0%, #f0db4f 100%);
+            color: #323330;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2, h3 {
+            color: #323330;
+        }
+        
+        h2 {
+            border-bottom: 2px solid #f7df1e;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 1rem;
+            border-left: 4px solid #f7df1e;
+            margin: 1rem 0;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #323330;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .back-btn:hover {
+            background: #2a2a2a;
+        }
+        
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        
+        li {
+            margin: 0.5rem 0;
+        }
+        
+        .output {
+            background: #e8f5e8;
+            padding: 0.5rem;
+            border-left: 4px solid #28a745;
+            margin: 0.5rem 0;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="header">
+        <h1>📜 JavaScript Essentials</h1>
+        <p>Master the language of the web</p>
+    </div>
+    
+    <div class="content">
+        <h2>What is JavaScript?</h2>
+        <p>JavaScript is a high-level, interpreted programming language that enables interactive web pages. It's an essential part of web applications alongside HTML and CSS.</p>
+        
+        <div class="highlight">
+            <strong>Key Features:</strong> Dynamic typing, First-class functions, Prototype-based OOP, Event-driven, Cross-platform
+        </div>
+        
+        <h2>Variables and Data Types</h2>
+        
+        <h3>Variable Declarations</h3>
+        <div class="code-block">
+// var - function scoped (avoid in modern JS)
+var oldWay = "Don't use this";
+
+// let - block scoped, can be reassigned
+let count = 0;
+count = 1; // OK
+
+// const - block scoped, cannot be reassigned
+const name = "John";
+// name = "Jane"; // Error!
+
+// const with objects (object can be modified)
+const person = { name: "John", age: 30 };
+person.age = 31; // OK - modifying property
+        </div>
+        
+        <h3>Data Types</h3>
+        <div class="code-block">
+// Primitive Types
+let number = 42;                    // Number
+let text = "Hello World";           // String
+let isActive = true;                // Boolean
+let nothing = null;                 // Null
+let notDefined;                     // Undefined
+let uniqueId = Symbol('id');        // Symbol
+let bigNumber = 123n;               // BigInt
+
+// Non-primitive Type
+let person = { name: "John" };      // Object
+let numbers = [1, 2, 3];           // Array (special object)
+let greet = function() {};          // Function (special object)
+
+// Type checking
+console.log(typeof number);         // "number"
+console.log(typeof text);           // "string"
+console.log(typeof person);         // "object"
+console.log(Array.isArray(numbers)); // true
+        </div>
+        
+        <h2>Functions</h2>
+        
+        <h3>Function Declarations and Expressions</h3>
+        <div class="code-block">
+// Function Declaration (hoisted)
+function greet(name) {
+    return `Hello, ${name}!`;
+}
+
+// Function Expression
+const greetExpression = function(name) {
+    return `Hello, ${name}!`;
+};
+
+// Arrow Functions (ES6+)
+const greetArrow = (name) => {
+    return `Hello, ${name}!`;
+};
+
+// Concise arrow function
+const greetConcise = name => `Hello, ${name}!`;
+
+// Multiple parameters
+const add = (a, b) => a + b;
+
+// No parameters
+const getCurrentTime = () => new Date();
+        </div>
+        
+        <h3>Function Parameters</h3>
+        <div class="code-block">
+// Default parameters
+function greet(name = "World") {
+    return `Hello, ${name}!`;
+}
+
+// Rest parameters
+function sum(...numbers) {
+    return numbers.reduce((total, num) => total + num, 0);
+}
+
+// Destructuring parameters
+function createUser({name, email, age = 18}) {
+    return { name, email, age };
+}
+
+// Usage examples
+console.log(greet());                    // "Hello, World!"
+console.log(sum(1, 2, 3, 4));          // 10
+console.log(createUser({name: "John", email: "john@example.com"}));
+        </div>
+        
+        <h2>Objects and Arrays</h2>
+        
+        <h3>Object Manipulation</h3>
+        <div class="code-block">
+// Object creation
+const person = {
+    name: "John",
+    age: 30,
+    city: "New York",
+    greet() {
+        return `Hi, I'm ${this.name}`;
+    }
+};
+
+// Property access
+console.log(person.name);        // "John"
+console.log(person["age"]);      // 30
+
+// Adding/modifying properties
+person.email = "john@example.com";
+person.age = 31;
+
+// Object destructuring
+const {name, age} = person;
+console.log(name, age);          // "John" 31
+
+// Object methods
+const keys = Object.keys(person);
+const values = Object.values(person);
+const entries = Object.entries(person);
+
+// Spread operator
+const updatedPerson = {...person, country: "USA"};
+        </div>
+        
+        <h3>Array Methods</h3>
+        <div class="code-block">
+const numbers = [1, 2, 3, 4, 5];
+const fruits = ["apple", "banana", "orange"];
+
+// Adding/removing elements
+fruits.push("grape");           // Add to end
+fruits.unshift("mango");        // Add to beginning
+const lastFruit = fruits.pop(); // Remove from end
+const firstFruit = fruits.shift(); // Remove from beginning
+
+// Array iteration methods
+numbers.forEach(num => console.log(num));
+
+// Transform arrays
+const doubled = numbers.map(num => num * 2);
+const evens = numbers.filter(num => num % 2 === 0);
+const sum = numbers.reduce((total, num) => total + num, 0);
+
+// Find elements
+const found = numbers.find(num => num > 3);
+const index = numbers.findIndex(num => num > 3);
+const exists = numbers.includes(3);
+
+// Array destructuring
+const [first, second, ...rest] = numbers;
+console.log(first, second, rest); // 1 2 [3, 4, 5]
+        </div>
+        
+        <h2>Control Structures</h2>
+        
+        <h3>Conditional Statements</h3>
+        <div class="code-block">
+// if-else statements
+const age = 20;
+
+if (age >= 18) {
+    console.log("Adult");
+} else if (age >= 13) {
+    console.log("Teenager");
+} else {
+    console.log("Child");
+}
+
+// Ternary operator
+const status = age >= 18 ? "Adult" : "Minor";
+
+// Switch statement
+const day = "Monday";
+switch (day) {
+    case "Monday":
+        console.log("Start of work week");
+        break;
+    case "Friday":
+        console.log("TGIF!");
+        break;
+    default:
+        console.log("Regular day");
+}
+
+// Logical operators
+const isLoggedIn = true;
+const hasPermission = false;
+
+if (isLoggedIn && hasPermission) {
+    console.log("Access granted");
+}
+
+// Nullish coalescing
+const username = null;
+const displayName = username ?? "Guest";
+        </div>
+        
+        <h3>Loops</h3>
+        <div class="code-block">
+// for loop
+for (let i = 0; i < 5; i++) {
+    console.log(i);
+}
+
+// for...of loop (values)
+const fruits = ["apple", "banana", "orange"];
+for (const fruit of fruits) {
+    console.log(fruit);
+}
+
+// for...in loop (keys/indices)
+for (const index in fruits) {
+    console.log(index, fruits[index]);
+}
+
+// while loop
+let count = 0;
+while (count < 3) {
+    console.log(count);
+    count++;
+}
+
+// Array methods as loops
+fruits.forEach((fruit, index) => {
+    console.log(`${index}: ${fruit}`);
+});
+        </div>
+        
+        <h2>DOM Manipulation</h2>
+        
+        <h3>Selecting Elements</h3>
+        <div class="code-block">
+// Select by ID
+const header = document.getElementById('header');
+
+// Select by class
+const buttons = document.getElementsByClassName('btn');
+const firstButton = document.querySelector('.btn');
+const allButtons = document.querySelectorAll('.btn');
+
+// Select by tag
+const paragraphs = document.getElementsByTagName('p');
+
+// Select by attribute
+const requiredInputs = document.querySelectorAll('input[required]');
+
+// Modern selectors (recommended)
+const nav = document.querySelector('nav');
+const menuItems = document.querySelectorAll('.menu-item');
+        </div>
+        
+        <h3>Modifying Elements</h3>
+        <div class="code-block">
+// Change content
+const title = document.querySelector('h1');
+title.textContent = 'New Title';
+title.innerHTML = '<em>Emphasized Title</em>';
+
+// Change attributes
+const image = document.querySelector('img');
+image.src = 'new-image.jpg';
+image.alt = 'New image description';
+image.setAttribute('data-id', '123');
+
+// Change styles
+title.style.color = 'blue';
+title.style.fontSize = '2rem';
+title.style.backgroundColor = '#f0f0f0';
+
+// Add/remove classes
+title.classList.add('highlight');
+title.classList.remove('old-style');
+title.classList.toggle('active');
+title.classList.contains('highlight'); // true/false
+
+// Create and append elements
+const newParagraph = document.createElement('p');
+newParagraph.textContent = 'This is a new paragraph';
+document.body.appendChild(newParagraph);
+        </div>
+        
+        <h2>Event Handling</h2>
+        
+        <h3>Adding Event Listeners</h3>
+        <div class="code-block">
+// Click events
+const button = document.querySelector('#myButton');
+
+button.addEventListener('click', function(event) {
+    console.log('Button clicked!');
+    console.log('Event:', event);
+});
+
+// Arrow function event handler
+button.addEventListener('click', (event) => {
+    event.preventDefault(); // Prevent default behavior
+    console.log('Clicked with arrow function');
+});
+
+// Multiple event types
+const input = document.querySelector('#myInput');
+
+input.addEventListener('focus', () => console.log('Input focused'));
+input.addEventListener('blur', () => console.log('Input lost focus'));
+input.addEventListener('input', (e) => console.log('Value:', e.target.value));
+
+// Form submission
+const form = document.querySelector('#myForm');
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    console.log('Form data:', Object.fromEntries(formData));
+});
+        </div>
+        
+        <h3>Event Delegation</h3>
+        <div class="code-block">
+// Event delegation for dynamic content
+const container = document.querySelector('#container');
+
+container.addEventListener('click', (event) => {
+    if (event.target.classList.contains('delete-btn')) {
+        event.target.parentElement.remove();
+    }
+    
+    if (event.target.classList.contains('edit-btn')) {
+        const item = event.target.parentElement;
+        // Edit logic here
+    }
+});
+
+// This works for elements added dynamically later
+const newButton = document.createElement('button');
+newButton.className = 'delete-btn';
+newButton.textContent = 'Delete';
+container.appendChild(newButton); // Event listener will work!
+        </div>
+        
+        <h2>Asynchronous JavaScript</h2>
+        
+        <h3>Promises</h3>
+        <div class="code-block">
+// Creating a Promise
+const fetchData = () => {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const success = Math.random() > 0.5;
+            if (success) {
+                resolve({ data: 'Success!' });
+            } else {
+                reject(new Error('Failed to fetch data'));
+            }
+        }, 1000);
+    });
+};
+
+// Using Promises
+fetchData()
+    .then(result => {
+        console.log('Success:', result);
+        return result.data;
+    })
+    .then(data => {
+        console.log('Processed:', data);
+    })
+    .catch(error => {
+        console.error('Error:', error.message);
+    })
+    .finally(() => {
+        console.log('Operation completed');
+    });
+        </div>
+        
+        <h3>Async/Await</h3>
+        <div class="code-block">
+// Async function
+async function getData() {
+    try {
+        const result = await fetchData();
+        console.log('Data received:', result);
+        return result;
+    } catch (error) {
+        console.error('Error:', error.message);
+        throw error;
+    }
+}
+
+// Using async/await
+async function processData() {
+    try {
+        const data = await getData();
+        const processed = await processResult(data);
+        return processed;
+    } catch (error) {
+        console.error('Processing failed:', error);
+    }
+}
+
+// Parallel execution
+async function fetchMultipleData() {
+    try {
+        const [user, posts, comments] = await Promise.all([
+            fetchUser(),
+            fetchPosts(),
+            fetchComments()
+        ]);
+        
+        return { user, posts, comments };
+    } catch (error) {
+        console.error('One or more requests failed:', error);
+    }
+}
+        </div>
+        
+        <h2>Fetch API</h2>
+        
+        <h3>Making HTTP Requests</h3>
+        <div class="code-block">
+// GET request
+async function getUsers() {
+    try {
+        const response = await fetch('/api/users');
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const users = await response.json();
+        return users;
+    } catch (error) {
+        console.error('Fetch error:', error);
+    }
+}
+
+// POST request
+async function createUser(userData) {
+    try {
+        const response = await fetch('/api/users', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(userData)
+        });
+        
+        const newUser = await response.json();
+        return newUser;
+    } catch (error) {
+        console.error('Create user error:', error);
+    }
+}
+
+// PUT request
+async function updateUser(id, userData) {
+    const response = await fetch(`/api/users/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(userData)
+    });
+    
+    return response.json();
+}
+
+// DELETE request
+async function deleteUser(id) {
+    const response = await fetch(`/api/users/${id}`, {
+        method: 'DELETE'
+    });
+    
+    return response.ok;
+}
+        </div>
+        
+        <h2>Error Handling</h2>
+        
+        <h3>Try-Catch Blocks</h3>
+        <div class="code-block">
+// Basic error handling
+try {
+    const result = riskyOperation();
+    console.log('Success:', result);
+} catch (error) {
+    console.error('Error occurred:', error.message);
+} finally {
+    console.log('Cleanup operations');
+}
+
+// Specific error types
+try {
+    JSON.parse(invalidJson);
+} catch (error) {
+    if (error instanceof SyntaxError) {
+        console.error('Invalid JSON syntax');
+    } else if (error instanceof ReferenceError) {
+        console.error('Reference error');
+    } else {
+        console.error('Unknown error:', error);
+    }
+}
+
+// Custom errors
+class ValidationError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = 'ValidationError';
+    }
+}
+
+function validateEmail(email) {
+    if (!email.includes('@')) {
+        throw new ValidationError('Invalid email format');
+    }
+}
+        </div>
+        
+        <h2>Modern JavaScript Features (ES6+)</h2>
+        
+        <h3>Template Literals</h3>
+        <div class="code-block">
+const name = 'John';
+const age = 30;
+
+// Template literals with interpolation
+const message = `Hello, my name is ${name} and I'm ${age} years old.`;
+
+// Multiline strings
+const html = `
+    <div class="user">
+        <h2>${name}</h2>
+        <p>Age: ${age}</p>
+    </div>
+`;
+
+// Tagged template literals
+function highlight(strings, ...values) {
+    return strings.reduce((result, string, i) => {
+        const value = values[i] ? `<mark>${values[i]}</mark>` : '';
+        return result + string + value;
+    }, '');
+}
+
+const highlighted = highlight`Name: ${name}, Age: ${age}`;
+        </div>
+        
+        <h3>Destructuring Assignment</h3>
+        <div class="code-block">
+// Array destructuring
+const colors = ['red', 'green', 'blue'];
+const [primary, secondary, tertiary] = colors;
+
+// Object destructuring
+const user = { name: 'John', age: 30, city: 'New York' };
+const { name, age, city } = user;
+
+// Renaming variables
+const { name: userName, age: userAge } = user;
+
+// Default values
+const { country = 'USA' } = user;
+
+// Nested destructuring
+const response = {
+    data: {
+        user: { name: 'John', email: 'john@example.com' }
+    }
+};
+const { data: { user: { name: fullName, email } } } = response;
+
+// Function parameter destructuring
+function greetUser({ name, age }) {
+    return `Hello ${name}, you are ${age} years old`;
+}
+        </div>
+        
+        <h2>Best Practices</h2>
+        
+        <ul>
+            <li>Use <code>const</code> by default, <code>let</code> when reassignment is needed</li>
+            <li>Prefer arrow functions for short, simple functions</li>
+            <li>Use template literals instead of string concatenation</li>
+            <li>Implement proper error handling with try-catch</li>
+            <li>Use async/await instead of Promise chains when possible</li>
+            <li>Avoid global variables and use modules</li>
+            <li>Use meaningful variable and function names</li>
+            <li>Keep functions small and focused on single responsibility</li>
+            <li>Use strict mode (<code>'use strict';</code>)</li>
+            <li>Validate user input and handle edge cases</li>
+        </ul>
+        
+        <h2>Next Steps</h2>
+        <p>After mastering JavaScript essentials, explore:</p>
+        <ul>
+            <li>JavaScript modules (import/export)</li>
+            <li>Object-oriented programming with classes</li>
+            <li>Functional programming concepts</li>
+            <li>JavaScript frameworks (React, Vue, Angular)</li>
+            <li>Node.js for server-side development</li>
+            <li>TypeScript for type safety</li>
+            <li>Testing with Jest or other frameworks</li>
+            <li>Build tools and bundlers (Webpack, Vite)</li>
+        </ul>
+    </div>
+</body>
+</html>

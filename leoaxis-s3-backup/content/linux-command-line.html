@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Command Line Mastery - Leoaxis Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+        }
+        
+        .content-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 2rem 0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #e74c3c);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        
+        h2 {
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .terminal {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .terminal::before {
+            content: "$ ";
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .command-block {
+            background: #34495e;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .output {
+            background: #2c3e50;
+            color: #2ecc71;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 1rem;
+            border-left: 4px solid #f39c12;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning {
+            background: #f8d7da;
+            padding: 1rem;
+            border-left: 4px solid #e74c3c;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .tip {
+            background: #d4edda;
+            padding: 1rem;
+            border-left: 4px solid #28a745;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .command-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+        }
+        
+        .command-table th,
+        .command-table td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .command-table th {
+            background: #2c3e50;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .command-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .command-table code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #2c3e50;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .back-btn:hover {
+            background: #1a252f;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .section h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content-container {
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+            
+            .terminal, .command-block, .output {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="content-container">
+        <div class="header">
+            <h1>🐧 Linux Command Line Mastery</h1>
+            <p>Essential commands and shell scripting for system administration</p>
+        </div>
+        
+        <h2>Getting Started with Linux</h2>
+        <p>Linux is a powerful, open-source operating system that powers servers, supercomputers, and embedded systems worldwide. Mastering the command line is essential for system administration, development, and automation.</p>
+        
+        <div class="highlight">
+            <strong>Why Learn Linux Command Line?</strong>
+            <ul>
+                <li>Powerful automation capabilities</li>
+                <li>Remote server management</li>
+                <li>Efficient file and system operations</li>
+                <li>Essential for DevOps and cloud computing</li>
+            </ul>
+        </div>
+        
+        <h2>Basic Navigation Commands</h2>
+        
+        <div class="section">
+            <h3>Directory Navigation</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>pwd</code></td>
+                    <td>Print working directory</td>
+                    <td><code>pwd</code></td>
+                </tr>
+                <tr>
+                    <td><code>ls</code></td>
+                    <td>List directory contents</td>
+                    <td><code>ls -la</code></td>
+                </tr>
+                <tr>
+                    <td><code>cd</code></td>
+                    <td>Change directory</td>
+                    <td><code>cd /home/user</code></td>
+                </tr>
+                <tr>
+                    <td><code>mkdir</code></td>
+                    <td>Create directory</td>
+                    <td><code>mkdir new_folder</code></td>
+                </tr>
+                <tr>
+                    <td><code>rmdir</code></td>
+                    <td>Remove empty directory</td>
+                    <td><code>rmdir old_folder</code></td>
+                </tr>
+            </table>
+        </div>
+        
+        <h3>Practical Navigation Examples</h3>
+        <div class="command-block">
+# Check current location
+pwd
+        </div>
+        <div class="output">
+/home/username
+        </div>
+        
+        <div class="command-block">
+# List files with details
+ls -la
+        </div>
+        <div class="output">
+total 24
+drwxr-xr-x 3 user user 4096 Jan 15 10:30 .
+drwxr-xr-x 5 user user 4096 Jan 15 10:25 ..
+-rw-r--r-- 1 user user  220 Jan 15 10:25 .bash_logout
+-rw-r--r-- 1 user user 3771 Jan 15 10:25 .bashrc
+drwxr-xr-x 2 user user 4096 Jan 15 10:30 Documents
+        </div>
+        
+        <div class="command-block">
+# Navigate to Documents and create a new folder
+cd Documents
+mkdir projects
+ls -l
+        </div>
+        
+        <h2>File Operations</h2>
+        
+        <div class="section">
+            <h3>File Management Commands</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>touch</code></td>
+                    <td>Create empty file or update timestamp</td>
+                    <td><code>touch newfile.txt</code></td>
+                </tr>
+                <tr>
+                    <td><code>cp</code></td>
+                    <td>Copy files or directories</td>
+                    <td><code>cp file1.txt file2.txt</code></td>
+                </tr>
+                <tr>
+                    <td><code>mv</code></td>
+                    <td>Move or rename files</td>
+                    <td><code>mv oldname.txt newname.txt</code></td>
+                </tr>
+                <tr>
+                    <td><code>rm</code></td>
+                    <td>Remove files</td>
+                    <td><code>rm unwanted.txt</code></td>
+                </tr>
+                <tr>
+                    <td><code>find</code></td>
+                    <td>Search for files and directories</td>
+                    <td><code>find . -name "*.txt"</code></td>
+                </tr>
+            </table>
+        </div>
+        
+        <h3>File Operations Examples</h3>
+        <div class="command-block">
+# Create a new file
+touch example.txt
+
+# Copy file
+cp example.txt backup.txt
+
+# Move and rename
+mv backup.txt documents/example_backup.txt
+
+# Find all Python files
+find . -name "*.py" -type f
+        </div>
+        
+        <div class="warning">
+            <strong>⚠️ Warning:</strong> The <code>rm</code> command permanently deletes files. Use <code>rm -i</code> for interactive mode to confirm deletions.
+        </div>
+        
+        <h2>File Content Operations</h2>
+        
+        <div class="section">
+            <h3>Viewing and Editing Files</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>cat</code></td>
+                    <td>Display file contents</td>
+                    <td><code>cat file.txt</code></td>
+                </tr>
+                <tr>
+                    <td><code>less</code></td>
+                    <td>View file page by page</td>
+                    <td><code>less largefile.log</code></td>
+                </tr>
+                <tr>
+                    <td><code>head</code></td>
+                    <td>Show first lines of file</td>
+                    <td><code>head -10 file.txt</code></td>
+                </tr>
+                <tr>
+                    <td><code>tail</code></td>
+                    <td>Show last lines of file</td>
+                    <td><code>tail -f /var/log/syslog</code></td>
+                </tr>
+                <tr>
+                    <td><code>grep</code></td>
+                    <td>Search text patterns</td>
+                    <td><code>grep "error" logfile.txt</code></td>
+                </tr>
+            </table>
+        </div>
+        
+        <h3>Text Processing Examples</h3>
+        <div class="command-block">
+# View file contents
+cat /etc/passwd
+
+# Search for specific user
+grep "username" /etc/passwd
+
+# Monitor log file in real-time
+tail -f /var/log/syslog
+
+# Count lines, words, characters
+wc -l file.txt
+        </div>
+        
+        <h2>File Permissions</h2>
+        
+        <div class="section">
+            <h3>Understanding Permissions</h3>
+            <p>Linux uses a permission system with three types of permissions for three types of users:</p>
+            <ul>
+                <li><strong>r (read)</strong> - Permission to read file contents</li>
+                <li><strong>w (write)</strong> - Permission to modify file</li>
+                <li><strong>x (execute)</strong> - Permission to run file as program</li>
+            </ul>
+            
+            <p><strong>User Types:</strong></p>
+            <ul>
+                <li><strong>Owner (u)</strong> - File owner</li>
+                <li><strong>Group (g)</strong> - Users in the same group</li>
+                <li><strong>Others (o)</strong> - All other users</li>
+            </ul>
+        </div>
+        
+        <div class="command-block">
+# View file permissions
+ls -l script.sh
+        </div>
+        <div class="output">
+-rwxr-xr-- 1 user group 1024 Jan 15 10:30 script.sh
+        </div>
+        
+        <div class="command-block">
+# Change permissions using chmod
+chmod 755 script.sh          # rwxr-xr-x
+chmod u+x script.sh          # Add execute for owner
+chmod g-w script.sh          # Remove write for group
+chmod o=r script.sh          # Set read-only for others
+
+# Change ownership
+chown user:group file.txt
+        </div>
+        
+        <h2>Process Management</h2>
+        
+        <div class="section">
+            <h3>Process Commands</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>ps</code></td>
+                    <td>Show running processes</td>
+                    <td><code>ps aux</code></td>
+                </tr>
+                <tr>
+                    <td><code>top</code></td>
+                    <td>Display processes in real-time</td>
+                    <td><code>top</code></td>
+                </tr>
+                <tr>
+                    <td><code>htop</code></td>
+                    <td>Enhanced process viewer</td>
+                    <td><code>htop</code></td>
+                </tr>
+                <tr>
+                    <td><code>kill</code></td>
+                    <td>Terminate process by PID</td>
+                    <td><code>kill 1234</code></td>
+                </tr>
+                <tr>
+                    <td><code>killall</code></td>
+                    <td>Terminate process by name</td>
+                    <td><code>killall firefox</code></td>
+                </tr>
+            </table>
+        </div>
+        
+        <h3>Process Management Examples</h3>
+        <div class="command-block">
+# Show all processes
+ps aux | grep python
+
+# Find process using specific port
+netstat -tulpn | grep :80
+
+# Kill process by PID
+kill -9 1234
+
+# Run process in background
+nohup python script.py &
+
+# Bring background job to foreground
+fg %1
+        </div>
+        
+        <h2>System Information</h2>
+        
+        <div class="section">
+            <h3>System Monitoring Commands</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>df</code></td>
+                    <td>Show disk space usage</td>
+                    <td><code>df -h</code></td>
+                </tr>
+                <tr>
+                    <td><code>du</code></td>
+                    <td>Show directory space usage</td>
+                    <td><code>du -sh /home/user</code></td>
+                </tr>
+                <tr>
+                    <td><code>free</code></td>
+                    <td>Show memory usage</td>
+                    <td><code>free -h</code></td>
+                </tr>
+                <tr>
+                    <td><code>uptime</code></td>
+                    <td>Show system uptime and load</td>
+                    <td><code>uptime</code></td>
+                </tr>
+                <tr>
+                    <td><code>uname</code></td>
+                    <td>Show system information</td>
+                    <td><code>uname -a</code></td>
+                </tr>
+            </table>
+        </div>
+        
+        <h3>System Information Examples</h3>
+        <div class="command-block">
+# Check disk space
+df -h
+        </div>
+        <div class="output">
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        20G  8.5G   11G  45% /
+/dev/sda2       100G   45G   50G  48% /home
+        </div>
+        
+        <div class="command-block">
+# Check memory usage
+free -h
+        </div>
+        <div class="output">
+              total        used        free      shared  buff/cache   available
+Mem:           8.0G        2.1G        3.2G        256M        2.7G        5.4G
+Swap:          2.0G          0B        2.0G
+        </div>
+        
+        <h2>Network Commands</h2>
+        
+        <div class="section">
+            <h3>Network Utilities</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>ping</code></td>
+                    <td>Test network connectivity</td>
+                    <td><code>ping google.com</code></td>
+                </tr>
+                <tr>
+                    <td><code>wget</code></td>
+                    <td>Download files from web</td>
+                    <td><code>wget http://example.com/file.zip</code></td>
+                </tr>
+                <tr>
+                    <td><code>curl</code></td>
+                    <td>Transfer data to/from servers</td>
+                    <td><code>curl -O http://example.com/api</code></td>
+                </tr>
+                <tr>
+                    <td><code>ssh</code></td>
+                    <td>Secure shell remote access</td>
+                    <td><code>ssh user@server.com</code></td>
+                </tr>
+                <tr>
+                    <td><code>scp</code></td>
+                    <td>Secure copy over network</td>
+                    <td><code>scp file.txt user@server:/path/</code></td>
+                </tr>
+            </table>
+        </div>
+        
+        <h2>Text Processing and Pipes</h2>
+        
+        <div class="section">
+            <h3>Powerful Text Processing</h3>
+            <div class="command-block">
+# Pipe commands together
+cat /var/log/apache2/access.log | grep "404" | wc -l
+
+# Sort and remove duplicates
+cat file.txt | sort | uniq
+
+# Search and replace with sed
+sed 's/old_text/new_text/g' file.txt
+
+# Extract columns with awk
+awk '{print $1, $3}' data.txt
+
+# Count word frequency
+cat file.txt | tr ' ' '\n' | sort | uniq -c | sort -nr
+            </div>
+        </div>
+        
+        <h2>Shell Scripting Basics</h2>
+        
+        <div class="section">
+            <h3>Creating Your First Script</h3>
+            <div class="command-block">
+#!/bin/bash
+# My first shell script
+
+echo "Hello, World!"
+echo "Current date: $(date)"
+echo "Current user: $(whoami)"
+echo "Current directory: $(pwd)"
+
+# Variables
+NAME="Linux User"
+echo "Welcome, $NAME!"
+
+# Conditional statements
+if [ -f "/etc/passwd" ]; then
+    echo "Password file exists"
+else
+    echo "Password file not found"
+fi
+
+# Loops
+for i in {1..5}; do
+    echo "Count: $i"
+done
+
+# Functions
+greet_user() {
+    echo "Hello, $1!"
+}
+
+greet_user "Alice"
+            </div>
+        </div>
+        
+        <h3>Advanced Scripting Examples</h3>
+        <div class="command-block">
+#!/bin/bash
+# System monitoring script
+
+# Check disk space
+DISK_USAGE=$(df / | awk 'NR==2 {print $5}' | sed 's/%//')
+
+if [ $DISK_USAGE -gt 80 ]; then
+    echo "Warning: Disk usage is ${DISK_USAGE}%"
+    # Send alert email
+    echo "Disk space critical" | mail -s "Server Alert" admin@company.com
+fi
+
+# Backup script
+BACKUP_DIR="/backup/$(date +%Y%m%d)"
+mkdir -p $BACKUP_DIR
+
+tar -czf $BACKUP_DIR/home_backup.tar.gz /home/
+echo "Backup completed: $BACKUP_DIR/home_backup.tar.gz"
+
+# Log rotation
+find /var/log -name "*.log" -mtime +30 -delete
+echo "Old logs cleaned up"
+        </div>
+        
+        <h2>Package Management</h2>
+        
+        <div class="section">
+            <h3>Ubuntu/Debian (apt)</h3>
+            <div class="command-block">
+# Update package list
+sudo apt update
+
+# Upgrade packages
+sudo apt upgrade
+
+# Install package
+sudo apt install nginx
+
+# Remove package
+sudo apt remove nginx
+
+# Search for packages
+apt search python3
+
+# Show package information
+apt show nginx
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>CentOS/RHEL (yum/dnf)</h3>
+            <div class="command-block">
+# Update packages
+sudo yum update
+
+# Install package
+sudo yum install httpd
+
+# Remove package
+sudo yum remove httpd
+
+# Search packages
+yum search python3
+
+# List installed packages
+yum list installed
+            </div>
+        </div>
+        
+        <h2>File Compression and Archives</h2>
+        
+        <div class="section">
+            <h3>Archive Operations</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>tar -czf</code></td>
+                    <td>Create compressed archive</td>
+                    <td><code>tar -czf backup.tar.gz /home/user</code></td>
+                </tr>
+                <tr>
+                    <td><code>tar -xzf</code></td>
+                    <td>Extract compressed archive</td>
+                    <td><code>tar -xzf backup.tar.gz</code></td>
+                </tr>
+                <tr>
+                    <td><code>zip</code></td>
+                    <td>Create ZIP archive</td>
+                    <td><code>zip -r archive.zip folder/</code></td>
+                </tr>
+                <tr>
+                    <td><code>unzip</code></td>
+                    <td>Extract ZIP archive</td>
+                    <td><code>unzip archive.zip</code></td>
+                </tr>
+            </table>
+        </div>
+        
+        <h2>Environment Variables</h2>
+        
+        <div class="section">
+            <h3>Working with Environment Variables</h3>
+            <div class="command-block">
+# View all environment variables
+env
+
+# View specific variable
+echo $PATH
+echo $HOME
+
+# Set temporary variable
+export MY_VAR="Hello World"
+echo $MY_VAR
+
+# Add to PATH
+export PATH=$PATH:/new/directory
+
+# Make permanent (add to ~/.bashrc)
+echo 'export MY_VAR="Hello World"' >> ~/.bashrc
+source ~/.bashrc
+            </div>
+        </div>
+        
+        <h2>Useful Keyboard Shortcuts</h2>
+        
+        <div class="section">
+            <h3>Terminal Shortcuts</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Shortcut</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>Ctrl + C</code></td>
+                    <td>Interrupt/kill current process</td>
+                </tr>
+                <tr>
+                    <td><code>Ctrl + Z</code></td>
+                    <td>Suspend current process</td>
+                </tr>
+                <tr>
+                    <td><code>Ctrl + A</code></td>
+                    <td>Move cursor to beginning of line</td>
+                </tr>
+                <tr>
+                    <td><code>Ctrl + E</code></td>
+                    <td>Move cursor to end of line</td>
+                </tr>
+                <tr>
+                    <td><code>Ctrl + R</code></td>
+                    <td>Search command history</td>
+                </tr>
+                <tr>
+                    <td><code>Tab</code></td>
+                    <td>Auto-complete commands/filenames</td>
+                </tr>
+                <tr>
+                    <td><code>↑/↓</code></td>
+                    <td>Navigate command history</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="tip">
+            <h3>💡 Pro Tips</h3>
+            <ul>
+                <li><strong>Use Tab completion</strong> - Save time by letting the shell complete commands and filenames</li>
+                <li><strong>Command history</strong> - Use <code>history</code> command to see previous commands</li>
+                <li><strong>Aliases</strong> - Create shortcuts: <code>alias ll='ls -la'</code></li>
+                <li><strong>Man pages</strong> - Use <code>man command</code> to read documentation</li>
+                <li><strong>Which command</strong> - Use <code>which command</code> to find command location</li>
+            </ul>
+        </div>
+        
+        <h2>Common System Administration Tasks</h2>
+        
+        <div class="section">
+            <h3>User Management</h3>
+            <div class="command-block">
+# Add new user
+sudo useradd -m -s /bin/bash newuser
+
+# Set password
+sudo passwd newuser
+
+# Add user to group
+sudo usermod -aG sudo newuser
+
+# Delete user
+sudo userdel -r olduser
+
+# Switch user
+su - username
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>Service Management (systemd)</h3>
+            <div class="command-block">
+# Start service
+sudo systemctl start nginx
+
+# Stop service
+sudo systemctl stop nginx
+
+# Enable service at boot
+sudo systemctl enable nginx
+
+# Check service status
+sudo systemctl status nginx
+
+# View service logs
+sudo journalctl -u nginx
+            </div>
+        </div>
+        
+        <h2>Security Best Practices</h2>
+        
+        <div class="warning">
+            <h3>🔒 Security Guidelines</h3>
+            <ul>
+                <li><strong>Use sudo</strong> instead of root login</li>
+                <li><strong>Regular updates</strong> - Keep system packages updated</li>
+                <li><strong>Strong passwords</strong> - Use complex passwords and SSH keys</li>
+                <li><strong>Firewall</strong> - Configure ufw or iptables</li>
+                <li><strong>Log monitoring</strong> - Regularly check system logs</li>
+                <li><strong>Backup</strong> - Regular system and data backups</li>
+            </ul>
+        </div>
+        
+        <h2>Next Steps</h2>
+        <p>After mastering these Linux basics, explore these advanced topics:</p>
+        <ul>
+            <li><strong>Advanced Shell Scripting</strong> - Complex automation scripts</li>
+            <li><strong>System Administration</strong> - Server management and monitoring</li>
+            <li><strong>Container Technologies</strong> - Docker and Kubernetes</li>
+            <li><strong>Configuration Management</strong> - Ansible, Puppet, Chef</li>
+            <li><strong>Cloud Platforms</strong> - AWS, Azure, Google Cloud</li>
+            <li><strong>DevOps Tools</strong> - CI/CD pipelines and automation</li>
+        </ul>
+        
+        <div class="tip">
+            <h3>🎓 Practice Resources</h3>
+            <ul>
+                <li><strong>Virtual Machines</strong> - Practice in safe environment</li>
+                <li><strong>Online Labs</strong> - Interactive Linux environments</li>
+                <li><strong>Certification Paths</strong> - LPIC, CompTIA Linux+, RHCSA</li>
+                <li><strong>Open Source Projects</strong> - Contribute to real projects</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

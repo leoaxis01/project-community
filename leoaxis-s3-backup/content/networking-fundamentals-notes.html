@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Fundamentals Guide - Leoaxis Learning</title>
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .content-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+        }
+        
+        .notes-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-left: 4px solid var(--notes-color);
+        }
+        
+        .concept-box {
+            background: var(--info-light);
+            border: 2px solid var(--info);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .example-box {
+            background: var(--success-light);
+            border: 2px solid var(--success);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .warning-box {
+            background: var(--warning-light);
+            border: 2px solid var(--warning);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 0.75rem 1.5rem;
+            background: var(--notes-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 1000;
+        }
+        
+        .osi-layer {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            text-align: center;
+        }
+        
+        .layer-7 { border-left: 4px solid #ff6b6b; }
+        .layer-6 { border-left: 4px solid #ffa726; }
+        .layer-5 { border-left: 4px solid #ffee58; }
+        .layer-4 { border-left: 4px solid #66bb6a; }
+        .layer-3 { border-left: 4px solid #42a5f5; }
+        .layer-2 { border-left: 4px solid #ab47bc; }
+        .layer-1 { border-left: 4px solid #8d6e63; }
+        
+        .protocol-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        .protocol-table th,
+        .protocol-table td {
+            border: 1px solid var(--border-color);
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .protocol-table th {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="content-container">
+        <div class="notes-header">
+            <h1>📝 Network Fundamentals Guide</h1>
+            <p><strong>Duration:</strong> 50 minutes | <strong>Difficulty:</strong> Intermediate | <strong>Topic:</strong> Networking</p>
+            <p>Complete guide to networking concepts including OSI model, TCP/IP, routing, switching, and security</p>
+        </div>
+
+        <div class="section">
+            <h2>1. Introduction to Computer Networks</h2>
+            
+            <div class="concept-box">
+                <h3>🌐 What is a Computer Network?</h3>
+                <p>A <strong>computer network</strong> is a collection of interconnected devices that can communicate and share resources with each other.</p>
+            </div>
+            
+            <h3>Types of Networks:</h3>
+            <ul>
+                <li><strong>LAN (Local Area Network):</strong> Small geographic area (office, home)</li>
+                <li><strong>WAN (Wide Area Network):</strong> Large geographic area (cities, countries)</li>
+                <li><strong>MAN (Metropolitan Area Network):</strong> City-wide network</li>
+                <li><strong>PAN (Personal Area Network):</strong> Individual workspace (Bluetooth devices)</li>
+                <li><strong>Internet:</strong> Global network of networks</li>
+            </ul>
+            
+            <h3>Network Topologies:</h3>
+            <div class="example-box">
+                <ul>
+                    <li><strong>Star:</strong> All devices connect to central hub</li>
+                    <li><strong>Bus:</strong> All devices share a single communication line</li>
+                    <li><strong>Ring:</strong> Devices connected in circular fashion</li>
+                    <li><strong>Mesh:</strong> Every device connects to every other device</li>
+                    <li><strong>Hybrid:</strong> Combination of multiple topologies</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>2. The OSI Model</h2>
+            
+            <div class="concept-box">
+                <h3>📚 OSI (Open Systems Interconnection) Model</h3>
+                <p>The <strong>OSI Model</strong> is a conceptual framework that standardizes network communication into 7 distinct layers.</p>
+            </div>
+            
+            <h3>The 7 Layers (Top to Bottom):</h3>
+            
+            <div class="osi-layer layer-7">
+                <h4>Layer 7: Application Layer</h4>
+                <p><strong>Purpose:</strong> Network services to applications</p>
+                <p><strong>Examples:</strong> HTTP, HTTPS, FTP, SMTP, DNS</p>
+                <p><strong>Devices:</strong> Web browsers, email clients</p>
+            </div>
+            
+            <div class="osi-layer layer-6">
+                <h4>Layer 6: Presentation Layer</h4>
+                <p><strong>Purpose:</strong> Data translation, encryption, compression</p>
+                <p><strong>Examples:</strong> SSL/TLS, JPEG, GIF, ASCII</p>
+                <p><strong>Function:</strong> Format conversion, encryption/decryption</p>
+            </div>
+            
+            <div class="osi-layer layer-5">
+                <h4>Layer 5: Session Layer</h4>
+                <p><strong>Purpose:</strong> Establishes, manages, terminates sessions</p>
+                <p><strong>Examples:</strong> NetBIOS, RPC, SQL sessions</p>
+                <p><strong>Function:</strong> Session management, synchronization</p>
+            </div>
+            
+            <div class="osi-layer layer-4">
+                <h4>Layer 4: Transport Layer</h4>
+                <p><strong>Purpose:</strong> Reliable data transfer, error recovery</p>
+                <p><strong>Examples:</strong> TCP, UDP</p>
+                <p><strong>Function:</strong> Segmentation, flow control, error detection</p>
+            </div>
+            
+            <div class="osi-layer layer-3">
+                <h4>Layer 3: Network Layer</h4>
+                <p><strong>Purpose:</strong> Routing and logical addressing</p>
+                <p><strong>Examples:</strong> IP, ICMP, OSPF, BGP</p>
+                <p><strong>Devices:</strong> Routers, Layer 3 switches</p>
+            </div>
+            
+            <div class="osi-layer layer-2">
+                <h4>Layer 2: Data Link Layer</h4>
+                <p><strong>Purpose:</strong> Node-to-node delivery, error detection</p>
+                <p><strong>Examples:</strong> Ethernet, Wi-Fi, PPP</p>
+                <p><strong>Devices:</strong> Switches, bridges, NICs</p>
+            </div>
+            
+            <div class="osi-layer layer-1">
+                <h4>Layer 1: Physical Layer</h4>
+                <p><strong>Purpose:</strong> Physical transmission of raw bits</p>
+                <p><strong>Examples:</strong> Cables, fiber optics, radio waves</p>
+                <p><strong>Devices:</strong> Hubs, repeaters, cables</p>
+            </div>
+            
+            <div class="example-box">
+                <h4>💡 Memory Aid: "Please Do Not Throw Sausage Pizza Away"</h4>
+                <p>Physical → Data Link → Network → Transport → Session → Presentation → Application</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3. TCP/IP Protocol Suite</h2>
+            
+            <div class="concept-box">
+                <h3>🌐 TCP/IP Model</h3>
+                <p>The <strong>TCP/IP model</strong> is a practical 4-layer model that forms the foundation of the Internet.</p>
+            </div>
+            
+            <h3>TCP/IP Layers:</h3>
+            
+            <table class="protocol-table">
+                <thead>
+                    <tr>
+                        <th>TCP/IP Layer</th>
+                        <th>OSI Equivalent</th>
+                        <th>Protocols</th>
+                        <th>Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Application</strong></td>
+                        <td>Application, Presentation, Session</td>
+                        <td>HTTP, FTP, SMTP, DNS</td>
+                        <td>User applications and services</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transport</strong></td>
+                        <td>Transport</td>
+                        <td>TCP, UDP</td>
+                        <td>End-to-end communication</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Internet</strong></td>
+                        <td>Network</td>
+                        <td>IP, ICMP, ARP</td>
+                        <td>Routing and addressing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Network Access</strong></td>
+                        <td>Data Link, Physical</td>
+                        <td>Ethernet, Wi-Fi</td>
+                        <td>Physical network access</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Key Protocols:</h3>
+            
+            <h4>TCP (Transmission Control Protocol)</h4>
+            <div class="example-box">
+                <p><strong>Characteristics:</strong></p>
+                <ul>
+                    <li>Connection-oriented</li>
+                    <li>Reliable delivery</li>
+                    <li>Error detection and correction</li>
+                    <li>Flow control</li>
+                    <li>Ordered delivery</li>
+                </ul>
+                <p><strong>Use cases:</strong> Web browsing, email, file transfer</p>
+            </div>
+            
+            <h4>UDP (User Datagram Protocol)</h4>
+            <div class="example-box">
+                <p><strong>Characteristics:</strong></p>
+                <ul>
+                    <li>Connectionless</li>
+                    <li>Fast transmission</li>
+                    <li>No error correction</li>
+                    <li>No flow control</li>
+                    <li>Minimal overhead</li>
+                </ul>
+                <p><strong>Use cases:</strong> Video streaming, online gaming, DNS queries</p>
+            </div>
+            
+            <h4>IP (Internet Protocol)</h4>
+            <div class="code-block">
+# IPv4 Address Structure
+192.168.1.100
+│   │   │  │
+│   │   │  └── Host portion
+│   │   └───── Network portion
+│   └───────── Network portion  
+└───────────── Network portion
+
+# IPv4 Classes
+Class A: 1.0.0.0    to 126.255.255.255  (/8)
+Class B: 128.0.0.0  to 191.255.255.255  (/16)
+Class C: 192.0.0.0  to 223.255.255.255  (/24)
+
+# Private IP Ranges
+Class A: 10.0.0.0/8        (10.0.0.0 - 10.255.255.255)
+Class B: 172.16.0.0/12     (172.16.0.0 - 172.31.255.255)
+Class C: 192.168.0.0/16    (192.168.0.0 - 192.168.255.255)
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4. Subnetting and VLSM</h2>
+            
+            <div class="concept-box">
+                <h3>🔢 Subnetting</h3>
+                <p><strong>Subnetting</strong> is the process of dividing a network into smaller sub-networks to improve performance and security.</p>
+            </div>
+            
+            <h3>Subnet Mask Basics:</h3>
+            <div class="code-block">
+# Common Subnet Masks
+/24 = 255.255.255.0    (256 addresses, 254 hosts)
+/25 = 255.255.255.128  (128 addresses, 126 hosts)
+/26 = 255.255.255.192  (64 addresses, 62 hosts)
+/27 = 255.255.255.224  (32 addresses, 30 hosts)
+/28 = 255.255.255.240  (16 addresses, 14 hosts)
+/29 = 255.255.255.248  (8 addresses, 6 hosts)
+/30 = 255.255.255.252  (4 addresses, 2 hosts)
+
+# Subnetting Example: 192.168.1.0/24 into 4 subnets
+Subnet 1: 192.168.1.0/26   (192.168.1.1   - 192.168.1.62)
+Subnet 2: 192.168.1.64/26  (192.168.1.65  - 192.168.1.126)
+Subnet 3: 192.168.1.128/26 (192.168.1.129 - 192.168.1.190)
+Subnet 4: 192.168.1.192/26 (192.168.1.193 - 192.168.1.254)
+            </div>
+            
+            <h3>VLSM (Variable Length Subnet Masking):</h3>
+            <div class="example-box">
+                <p><strong>VLSM</strong> allows different subnet sizes within the same network, optimizing IP address usage.</p>
+                
+                <h4>Example: Company Network Design</h4>
+                <ul>
+                    <li><strong>Sales Department (50 hosts):</strong> /26 (62 hosts available)</li>
+                    <li><strong>Engineering (25 hosts):</strong> /27 (30 hosts available)</li>
+                    <li><strong>HR (10 hosts):</strong> /28 (14 hosts available)</li>
+                    <li><strong>Point-to-Point Links:</strong> /30 (2 hosts available)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>5. Routing Concepts</h2>
+            
+            <div class="concept-box">
+                <h3>🛣️ Routing</h3>
+                <p><strong>Routing</strong> is the process of selecting paths in a network to send data from source to destination.</p>
+            </div>
+            
+            <h3>Types of Routing:</h3>
+            
+            <h4>1. Static Routing</h4>
+            <div class="example-box">
+                <p><strong>Characteristics:</strong></p>
+                <ul>
+                    <li>Manually configured routes</li>
+                    <li>No automatic updates</li>
+                    <li>Low overhead</li>
+                    <li>Predictable paths</li>
+                </ul>
+                
+                <div class="code-block">
+# Static Route Example (Cisco)
+Router(config)# ip route 192.168.2.0 255.255.255.0 10.0.0.2
+# Destination network: 192.168.2.0/24
+# Next hop: 10.0.0.2
+                </div>
+            </div>
+            
+            <h4>2. Dynamic Routing</h4>
+            <div class="example-box">
+                <p><strong>Characteristics:</strong></p>
+                <ul>
+                    <li>Automatic route discovery</li>
+                    <li>Adapts to network changes</li>
+                    <li>Higher overhead</li>
+                    <li>Fault tolerance</li>
+                </ul>
+            </div>
+            
+            <h3>Routing Protocols:</h3>
+            
+            <table class="protocol-table">
+                <thead>
+                    <tr>
+                        <th>Protocol</th>
+                        <th>Type</th>
+                        <th>Metric</th>
+                        <th>Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>RIP</strong></td>
+                        <td>Distance Vector</td>
+                        <td>Hop Count</td>
+                        <td>Small networks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OSPF</strong></td>
+                        <td>Link State</td>
+                        <td>Cost (Bandwidth)</td>
+                        <td>Enterprise networks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EIGRP</strong></td>
+                        <td>Hybrid</td>
+                        <td>Composite</td>
+                        <td>Cisco networks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BGP</strong></td>
+                        <td>Path Vector</td>
+                        <td>Path Attributes</td>
+                        <td>Internet routing</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>6. Switching Concepts</h2>
+            
+            <div class="concept-box">
+                <h3>🔄 Network Switching</h3>
+                <p><strong>Switching</strong> operates at Layer 2 and forwards frames based on MAC addresses within a local network.</p>
+            </div>
+            
+            <h3>Switch Operations:</h3>
+            
+            <h4>1. MAC Address Learning</h4>
+            <div class="code-block">
+# MAC Address Table Example
+Port    MAC Address        VLAN
+Fa0/1   00:1B:44:11:3A:B7   1
+Fa0/2   00:50:56:C0:00:01   1
+Fa0/3   00:0C:29:68:4C:A4   10
+Fa0/4   00:1F:3C:91:2E:08   10
+            </div>
+            
+            <h4>2. Frame Forwarding Methods</h4>
+            <ul>
+                <li><strong>Store-and-Forward:</strong> Receives entire frame, checks for errors, then forwards</li>
+                <li><strong>Cut-Through:</strong> Forwards frame as soon as destination address is read</li>
+                <li><strong>Fragment-Free:</strong> Reads first 64 bytes before forwarding</li>
+            </ul>
+            
+            <h3>VLANs (Virtual LANs):</h3>
+            <div class="example-box">
+                <p><strong>Benefits of VLANs:</strong></p>
+                <ul>
+                    <li>Logical segmentation</li>
+                    <li>Improved security</li>
+                    <li>Reduced broadcast domains</li>
+                    <li>Flexible network design</li>
+                </ul>
+                
+                <div class="code-block">
+# VLAN Configuration (Cisco)
+Switch(config)# vlan 10
+Switch(config-vlan)# name Sales
+Switch(config-vlan)# exit
+
+Switch(config)# interface fastethernet 0/1
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 10
+                </div>
+            </div>
+            
+            <h3>Spanning Tree Protocol (STP):</h3>
+            <div class="warning-box">
+                <p><strong>Purpose:</strong> Prevents loops in switched networks by blocking redundant paths.</p>
+                <p><strong>Process:</strong></p>
+                <ol>
+                    <li>Elect Root Bridge (lowest Bridge ID)</li>
+                    <li>Determine Root Ports (best path to root)</li>
+                    <li>Select Designated Ports (best path on each segment)</li>
+                    <li>Block remaining ports to prevent loops</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>7. Network Security Fundamentals</h2>
+            
+            <div class="concept-box">
+                <h3>🔒 Network Security</h3>
+                <p><strong>Network security</strong> involves protecting network infrastructure and data from unauthorized access, attacks, and damage.</p>
+            </div>
+            
+            <h3>Common Security Threats:</h3>
+            <ul>
+                <li><strong>Malware:</strong> Viruses, worms, trojans, ransomware</li>
+                <li><strong>DDoS Attacks:</strong> Overwhelming network resources</li>
+                <li><strong>Man-in-the-Middle:</strong> Intercepting communications</li>
+                <li><strong>Social Engineering:</strong> Manipulating users for information</li>
+                <li><strong>Insider Threats:</strong> Malicious or negligent employees</li>
+            </ul>
+            
+            <h3>Security Measures:</h3>
+            
+            <h4>1. Firewalls</h4>
+            <div class="example-box">
+                <p><strong>Types:</strong></p>
+                <ul>
+                    <li><strong>Packet Filtering:</strong> Examines packet headers</li>
+                    <li><strong>Stateful Inspection:</strong> Tracks connection states</li>
+                    <li><strong>Application Layer:</strong> Deep packet inspection</li>
+                    <li><strong>Next-Gen Firewalls:</strong> Advanced threat detection</li>
+                </ul>
+            </div>
+            
+            <h4>2. Access Control Lists (ACLs)</h4>
+            <div class="code-block">
+# Cisco ACL Example
+Router(config)# access-list 100 deny tcp any host 192.168.1.10 eq 23
+Router(config)# access-list 100 permit ip any any
+Router(config)# interface fastethernet 0/0
+Router(config-if)# ip access-group 100 in
+            </div>
+            
+            <h4>3. VPNs (Virtual Private Networks)</h4>
+            <div class="example-box">
+                <p><strong>VPN Types:</strong></p>
+                <ul>
+                    <li><strong>Site-to-Site:</strong> Connects entire networks</li>
+                    <li><strong>Remote Access:</strong> Individual user connections</li>
+                    <li><strong>SSL/TLS VPN:</strong> Web-based access</li>
+                    <li><strong>IPSec VPN:</strong> Network layer encryption</li>
+                </ul>
+            </div>
+            
+            <h4>4. Network Authentication</h4>
+            <ul>
+                <li><strong>802.1X:</strong> Port-based network access control</li>
+                <li><strong>RADIUS:</strong> Remote authentication service</li>
+                <li><strong>TACACS+:</strong> Terminal access controller</li>
+                <li><strong>Kerberos:</strong> Ticket-based authentication</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>8. Network Troubleshooting</h2>
+            
+            <div class="concept-box">
+                <h3>🔧 Troubleshooting Methodology</h3>
+                <p>Systematic approach to identifying and resolving network issues.</p>
+            </div>
+            
+            <h3>Troubleshooting Steps:</h3>
+            <ol>
+                <li><strong>Identify the Problem:</strong> Gather information, symptoms</li>
+                <li><strong>Establish Theory:</strong> Probable cause analysis</li>
+                <li><strong>Test Theory:</strong> Verify the hypothesis</li>
+                <li><strong>Establish Action Plan:</strong> Determine resolution steps</li>
+                <li><strong>Implement Solution:</strong> Apply the fix</li>
+                <li><strong>Verify Functionality:</strong> Test the solution</li>
+                <li><strong>Document:</strong> Record the issue and resolution</li>
+            </ol>
+            
+            <h3>Common Network Tools:</h3>
+            
+            <div class="code-block">
+# Ping - Test connectivity
+ping 8.8.8.8
+ping -t 192.168.1.1    # Continuous ping (Windows)
+ping -c 4 192.168.1.1  # 4 packets (Linux/Mac)
+
+# Traceroute - Trace packet path
+tracert google.com     # Windows
+traceroute google.com  # Linux/Mac
+
+# Nslookup - DNS queries
+nslookup google.com
+nslookup 8.8.8.8
+
+# Netstat - Network connections
+netstat -an           # All connections
+netstat -rn           # Routing table
+
+# ARP - Address Resolution Protocol
+arp -a                # View ARP table
+arp -d 192.168.1.1    # Delete ARP entry
+
+# Ipconfig/ifconfig - Interface configuration
+ipconfig /all         # Windows - all interfaces
+ifconfig              # Linux/Mac - all interfaces
+ipconfig /release     # Release DHCP lease
+ipconfig /renew       # Renew DHCP lease
+            </div>
+            
+            <h3>Network Monitoring Tools:</h3>
+            <ul>
+                <li><strong>Wireshark:</strong> Packet capture and analysis</li>
+                <li><strong>PRTG:</strong> Network monitoring and alerting</li>
+                <li><strong>SolarWinds:</strong> Comprehensive network management</li>
+                <li><strong>Nagios:</strong> Open-source monitoring</li>
+                <li><strong>SNMP:</strong> Simple Network Management Protocol</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🎉 Summary</h2>
+            
+            <h3>Key Networking Concepts Covered:</h3>
+            <ul>
+                <li>✅ <strong>Network Basics:</strong> Types, topologies, and fundamentals</li>
+                <li>✅ <strong>OSI Model:</strong> 7-layer network communication framework</li>
+                <li>✅ <strong>TCP/IP:</strong> Internet protocol suite and addressing</li>
+                <li>✅ <strong>Subnetting:</strong> Network segmentation and VLSM</li>
+                <li>✅ <strong>Routing:</strong> Path selection and routing protocols</li>
+                <li>✅ <strong>Switching:</strong> Layer 2 operations and VLANs</li>
+                <li>✅ <strong>Security:</strong> Network protection and access control</li>
+                <li>✅ <strong>Troubleshooting:</strong> Problem-solving methodology and tools</li>
+            </ul>
+            
+            <h3>Next Steps in Networking:</h3>
+            <ul>
+                <li>🔬 Practice with network simulation tools (Packet Tracer, GNS3)</li>
+                <li>🏗️ Set up home lab with routers and switches</li>
+                <li>📜 Study for networking certifications (CCNA, Network+)</li>
+                <li>🌐 Explore advanced topics (SDN, network automation)</li>
+                <li>☁️ Learn cloud networking (AWS, Azure networking)</li>
+                <li>🔒 Dive deeper into network security</li>
+            </ul>
+            
+            <div class="warning-box">
+                <h4>💡 Pro Tips:</h4>
+                <ul>
+                    <li>Always document network configurations</li>
+                    <li>Practice subnetting calculations regularly</li>
+                    <li>Understand both theory and practical implementation</li>
+                    <li>Stay updated with emerging networking technologies</li>
+                    <li>Build hands-on experience with real equipment</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

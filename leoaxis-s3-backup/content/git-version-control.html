@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Version Control Mastery - Leoaxis Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f14e32 0%, #fc6d26 100%);
+            min-height: 100vh;
+        }
+        
+        .content-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 2rem 0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f14e32, #fc6d26);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        h1, h2, h3 {
+            color: #f14e32;
+        }
+        
+        h2 {
+            border-bottom: 3px solid #fc6d26;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .git-command {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+            border-left: 4px solid #fc6d26;
+        }
+        
+        .git-output {
+            background: #1a202c;
+            color: #68d391;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            border-left: 4px solid #68d391;
+        }
+        
+        .workflow-diagram {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .git-area {
+            display: inline-block;
+            background: #fc6d26;
+            color: white;
+            padding: 1rem 1.5rem;
+            margin: 0.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .git-area.working {
+            background: #e53e3e;
+        }
+        
+        .git-area.staging {
+            background: #dd6b20;
+        }
+        
+        .git-area.repository {
+            background: #38a169;
+        }
+        
+        .git-area.remote {
+            background: #3182ce;
+        }
+        
+        .flow-arrow {
+            font-size: 2rem;
+            color: #fc6d26;
+            margin: 0 1rem;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 1rem;
+            border-left: 4px solid #ffc107;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .tip {
+            background: #d4edda;
+            padding: 1rem;
+            border-left: 4px solid #28a745;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning {
+            background: #f8d7da;
+            padding: 1rem;
+            border-left: 4px solid #dc3545;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .command-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+        }
+        
+        .command-table th,
+        .command-table td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .command-table th {
+            background: #f14e32;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .command-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .command-table code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #f14e32;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .back-btn:hover {
+            background: #d63031;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .section h3 {
+            color: #f14e32;
+            margin-bottom: 1rem;
+        }
+        
+        .branch-diagram {
+            font-family: 'Courier New', monospace;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .content-container {
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+            
+            .git-command, .git-output {
+                font-size: 0.9rem;
+            }
+            
+            .workflow-diagram {
+                padding: 1rem;
+            }
+            
+            .git-area {
+                display: block;
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="content-container">
+        <div class="header">
+            <h1>📝 Git Version Control Mastery</h1>
+            <p>Learn Git basics, branching, merging, and collaborative development workflows</p>
+        </div>
+        
+        <h2>What is Git?</h2>
+        <p>Git is a distributed version control system that tracks changes in source code during software development. It's designed for coordinating work among programmers, but can be used to track changes in any set of files.</p>
+        
+        <div class="highlight">
+            <strong>Why Use Git?</strong>
+            <ul>
+                <li>Track changes and history of your code</li>
+                <li>Collaborate with multiple developers</li>
+                <li>Create branches for features and experiments</li>
+                <li>Backup and synchronize code across devices</li>
+                <li>Revert to previous versions when needed</li>
+            </ul>
+        </div>
+        
+        <h2>Git Workflow Overview</h2>
+        
+        <div class="workflow-diagram">
+            <h3>Git Areas and Workflow</h3>
+            <div style="margin: 2rem 0;">
+                <div class="git-area working">Working Directory</div>
+                <div class="flow-arrow">→</div>
+                <div class="git-area staging">Staging Area</div>
+                <div class="flow-arrow">→</div>
+                <div class="git-area repository">Local Repository</div>
+                <div class="flow-arrow">→</div>
+                <div class="git-area remote">Remote Repository</div>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <p><strong>Working Directory:</strong> Your local files</p>
+                <p><strong>Staging Area:</strong> Files ready to be committed</p>
+                <p><strong>Local Repository:</strong> Your local Git history</p>
+                <p><strong>Remote Repository:</strong> Shared repository (GitHub, GitLab)</p>
+            </div>
+        </div>
+        
+        <h2>Getting Started with Git</h2>
+        
+        <div class="section">
+            <h3>Initial Setup</h3>
+            <div class="git-command">
+# Configure Git with your information
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+
+# Check configuration
+git config --list
+
+# Set default editor
+git config --global core.editor "code --wait"
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>Creating a Repository</h3>
+            <div class="git-command">
+# Initialize a new Git repository
+git init
+
+# Clone an existing repository
+git clone https://github.com/username/repository.git
+
+# Check repository status
+git status
+            </div>
+        </div>
+        
+        <h2>Basic Git Commands</h2>
+        
+        <div class="section">
+            <h3>Essential Commands</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>git add</code></td>
+                    <td>Add files to staging area</td>
+                    <td><code>git add file.txt</code></td>
+                </tr>
+                <tr>
+                    <td><code>git commit</code></td>
+                    <td>Save changes to repository</td>
+                    <td><code>git commit -m "Add feature"</code></td>
+                </tr>
+                <tr>
+                    <td><code>git status</code></td>
+                    <td>Check repository status</td>
+                    <td><code>git status</code></td>
+                </tr>
+                <tr>
+                    <td><code>git log</code></td>
+                    <td>View commit history</td>
+                    <td><code>git log --oneline</code></td>
+                </tr>
+                <tr>
+                    <td><code>git diff</code></td>
+                    <td>Show changes between versions</td>
+                    <td><code>git diff HEAD~1</code></td>
+                </tr>
+            </table>
+        </div>
+        
+        <h3>Practical Example: First Commit</h3>
+        <div class="git-command">
+# Create a new file
+echo "# My Project" > README.md
+
+# Check status
+git status
+        </div>
+        <div class="git-output">
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        README.md
+
+nothing added to commit but untracked files present
+        </div>
+        
+        <div class="git-command">
+# Add file to staging area
+git add README.md
+
+# Commit the changes
+git commit -m "Initial commit: Add README"
+        </div>
+        <div class="git-output">
+[main (root-commit) a1b2c3d] Initial commit: Add README
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+        </div>
+        
+        <h2>Working with Branches</h2>
+        
+        <div class="section">
+            <h3>Branch Management</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>git branch</code></td>
+                    <td>List branches</td>
+                    <td><code>git branch -a</code></td>
+                </tr>
+                <tr>
+                    <td><code>git checkout</code></td>
+                    <td>Switch branches</td>
+                    <td><code>git checkout feature-branch</code></td>
+                </tr>
+                <tr>
+                    <td><code>git checkout -b</code></td>
+                    <td>Create and switch to new branch</td>
+                    <td><code>git checkout -b new-feature</code></td>
+                </tr>
+                <tr>
+                    <td><code>git merge</code></td>
+                    <td>Merge branches</td>
+                    <td><code>git merge feature-branch</code></td>
+                </tr>
+                <tr>
+                    <td><code>git branch -d</code></td>
+                    <td>Delete branch</td>
+                    <td><code>git branch -d old-feature</code></td>
+                </tr>
+            </table>
+        </div>
+        
+        <h3>Branching Workflow Example</h3>
+        <div class="git-command">
+# Create and switch to new branch
+git checkout -b feature/user-authentication
+
+# Make changes and commit
+echo "Login functionality" > login.js
+git add login.js
+git commit -m "Add user authentication"
+
+# Switch back to main branch
+git checkout main
+
+# Merge the feature branch
+git merge feature/user-authentication
+
+# Delete the feature branch
+git branch -d feature/user-authentication
+        </div>
+        
+        <div class="branch-diagram">
+Branch Visualization:
+
+main:     A---B---C---F
+               \     /
+feature:        D---E
+
+A, B, C: commits on main
+D, E: commits on feature branch
+F: merge commit
+        </div>
+        
+        <h2>Remote Repositories</h2>
+        
+        <div class="section">
+            <h3>Working with Remotes</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>git remote</code></td>
+                    <td>List remote repositories</td>
+                    <td><code>git remote -v</code></td>
+                </tr>
+                <tr>
+                    <td><code>git remote add</code></td>
+                    <td>Add remote repository</td>
+                    <td><code>git remote add origin https://github.com/user/repo.git</code></td>
+                </tr>
+                <tr>
+                    <td><code>git push</code></td>
+                    <td>Upload changes to remote</td>
+                    <td><code>git push origin main</code></td>
+                </tr>
+                <tr>
+                    <td><code>git pull</code></td>
+                    <td>Download and merge changes</td>
+                    <td><code>git pull origin main</code></td>
+                </tr>
+                <tr>
+                    <td><code>git fetch</code></td>
+                    <td>Download changes without merging</td>
+                    <td><code>git fetch origin</code></td>
+                </tr>
+            </table>
+        </div>
+        
+        <h3>Remote Workflow Example</h3>
+        <div class="git-command">
+# Add remote repository
+git remote add origin https://github.com/username/my-project.git
+
+# Push to remote repository
+git push -u origin main
+
+# Pull latest changes
+git pull origin main
+
+# Push new branch
+git checkout -b feature/new-feature
+git push -u origin feature/new-feature
+        </div>
+        
+        <h2>Collaborative Workflows</h2>
+        
+        <div class="section">
+            <h3>Feature Branch Workflow</h3>
+            <div class="git-command">
+# 1. Start with updated main branch
+git checkout main
+git pull origin main
+
+# 2. Create feature branch
+git checkout -b feature/awesome-feature
+
+# 3. Work on feature
+# ... make changes ...
+git add .
+git commit -m "Implement awesome feature"
+
+# 4. Push feature branch
+git push -u origin feature/awesome-feature
+
+# 5. Create Pull Request on GitHub/GitLab
+# 6. After review and approval, merge via web interface
+# 7. Clean up local branches
+git checkout main
+git pull origin main
+git branch -d feature/awesome-feature
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>Gitflow Workflow</h3>
+            <div class="branch-diagram">
+Gitflow Branch Structure:
+
+main:      A-------F-------K    (production releases)
+            \     /         \
+develop:     B---C---D---E---G---H---I---J  (integration)
+              \     /     \         /
+feature:       \   /       \       /
+                \ /         \     /
+               feature1    feature2
+            </div>
+            
+            <div class="git-command">
+# Initialize gitflow
+git flow init
+
+# Start new feature
+git flow feature start new-feature
+
+# Finish feature (merges to develop)
+git flow feature finish new-feature
+
+# Start release
+git flow release start 1.0.0
+
+# Finish release (merges to main and develop)
+git flow release finish 1.0.0
+            </div>
+        </div>
+        
+        <h2>Undoing Changes</h2>
+        
+        <div class="section">
+            <h3>Common Undo Operations</h3>
+            <table class="command-table">
+                <tr>
+                    <th>Scenario</th>
+                    <th>Command</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Unstage file</td>
+                    <td><code>git reset HEAD file.txt</code></td>
+                    <td>Remove file from staging area</td>
+                </tr>
+                <tr>
+                    <td>Discard local changes</td>
+                    <td><code>git checkout -- file.txt</code></td>
+                    <td>Revert file to last commit</td>
+                </tr>
+                <tr>
+                    <td>Amend last commit</td>
+                    <td><code>git commit --amend</code></td>
+                    <td>Modify the last commit</td>
+                </tr>
+                <tr>
+                    <td>Revert commit</td>
+                    <td><code>git revert HEAD</code></td>
+                    <td>Create new commit that undoes changes</td>
+                </tr>
+                <tr>
+                    <td>Reset to previous commit</td>
+                    <td><code>git reset --hard HEAD~1</code></td>
+                    <td>Remove last commit (dangerous!)</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="warning">
+            <h3>⚠️ Dangerous Commands</h3>
+            <p>Be careful with these commands as they can permanently delete work:</p>
+            <ul>
+                <li><code>git reset --hard</code> - Permanently deletes uncommitted changes</li>
+                <li><code>git push --force</code> - Can overwrite remote history</li>
+                <li><code>git rebase</code> - Rewrites commit history</li>
+            </ul>
+        </div>
+        
+        <h2>Advanced Git Features</h2>
+        
+        <div class="section">
+            <h3>Stashing Changes</h3>
+            <div class="git-command">
+# Save current work temporarily
+git stash
+
+# List stashes
+git stash list
+
+# Apply most recent stash
+git stash pop
+
+# Apply specific stash
+git stash apply stash@{1}
+
+# Create named stash
+git stash save "Work in progress on feature X"
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>Tagging Releases</h3>
+            <div class="git-command">
+# Create lightweight tag
+git tag v1.0.0
+
+# Create annotated tag
+git tag -a v1.0.0 -m "Release version 1.0.0"
+
+# List tags
+git tag
+
+# Push tags to remote
+git push origin --tags
+
+# Checkout specific tag
+git checkout v1.0.0
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>Cherry Picking</h3>
+            <div class="git-command">
+# Apply specific commit to current branch
+git cherry-pick abc123
+
+# Cherry pick multiple commits
+git cherry-pick abc123 def456
+
+# Cherry pick without committing
+git cherry-pick --no-commit abc123
+            </div>
+        </div>
+        
+        <h2>Git Best Practices</h2>
+        
+        <div class="tip">
+            <h3>💡 Commit Message Best Practices</h3>
+            <ul>
+                <li><strong>Use imperative mood:</strong> "Add feature" not "Added feature"</li>
+                <li><strong>Keep first line under 50 characters</strong></li>
+                <li><strong>Use blank line before detailed description</strong></li>
+                <li><strong>Explain what and why, not how</strong></li>
+            </ul>
+            
+            <div class="git-command">
+# Good commit message format
+git commit -m "Add user authentication
+
+- Implement login/logout functionality
+- Add password hashing with bcrypt
+- Create user session management
+- Add input validation for forms
+
+Fixes #123"
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>Repository Organization</h3>
+            <ul>
+                <li><strong>Use .gitignore:</strong> Exclude unnecessary files</li>
+                <li><strong>Small, focused commits:</strong> One logical change per commit</li>
+                <li><strong>Meaningful branch names:</strong> feature/user-auth, bugfix/login-error</li>
+                <li><strong>Regular commits:</strong> Commit early and often</li>
+                <li><strong>Clean history:</strong> Use rebase for clean linear history</li>
+            </ul>
+        </div>
+        
+        <h2>Common .gitignore Patterns</h2>
+        
+        <div class="section">
+            <h3>Example .gitignore File</h3>
+            <div class="git-command">
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+dist/
+build/
+*.min.js
+*.min.css
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database
+*.sqlite
+*.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+            </div>
+        </div>
+        
+        <h2>Git Aliases for Productivity</h2>
+        
+        <div class="section">
+            <h3>Useful Git Aliases</h3>
+            <div class="git-command">
+# Set up useful aliases
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.ci commit
+git config --global alias.st status
+git config --global alias.unstage 'reset HEAD --'
+git config --global alias.last 'log -1 HEAD'
+git config --global alias.visual '!gitk'
+git config --global alias.lg "log --oneline --decorate --all --graph"
+
+# Usage examples
+git co main          # git checkout main
+git br -a           # git branch -a
+git ci -m "message" # git commit -m "message"
+git lg              # pretty log graph
+            </div>
+        </div>
+        
+        <h2>Troubleshooting Common Issues</h2>
+        
+        <div class="section">
+            <h3>Merge Conflicts</h3>
+            <div class="git-command">
+# When merge conflict occurs
+git status  # Shows conflicted files
+
+# Edit conflicted files to resolve conflicts
+# Look for conflict markers:
+# <<<<<<< HEAD
+# Your changes
+# =======
+# Their changes
+# >>>>>>> branch-name
+
+# After resolving conflicts
+git add resolved-file.txt
+git commit -m "Resolve merge conflict"
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>Accidentally Committed to Wrong Branch</h3>
+            <div class="git-command">
+# Move last commit to new branch
+git branch new-branch-name
+git reset HEAD~1 --hard
+git checkout new-branch-name
+
+# Or use cherry-pick
+git checkout correct-branch
+git cherry-pick wrong-branch
+git checkout wrong-branch
+git reset HEAD~1 --hard
+            </div>
+        </div>
+        
+        <h2>Git Hosting Platforms</h2>
+        
+        <div class="section">
+            <h3>Popular Git Hosting Services</h3>
+            <ul>
+                <li><strong>GitHub:</strong> Most popular, great for open source</li>
+                <li><strong>GitLab:</strong> Built-in CI/CD, self-hosted options</li>
+                <li><strong>Bitbucket:</strong> Atlassian integration, free private repos</li>
+                <li><strong>Azure DevOps:</strong> Microsoft ecosystem integration</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h3>SSH Key Setup for GitHub</h3>
+            <div class="git-command">
+# Generate SSH key
+ssh-keygen -t ed25519 -C "your_email@example.com"
+
+# Add to SSH agent
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+
+# Copy public key to clipboard
+cat ~/.ssh/id_ed25519.pub
+
+# Add to GitHub: Settings > SSH and GPG keys > New SSH key
+
+# Test connection
+ssh -T git@github.com
+            </div>
+        </div>
+        
+        <h2>Git Hooks</h2>
+        
+        <div class="section">
+            <h3>Automating Workflows with Hooks</h3>
+            <div class="git-command">
+# Pre-commit hook example (save as .git/hooks/pre-commit)
+#!/bin/bash
+
+# Run tests before commit
+npm test
+if [ $? -ne 0 ]; then
+    echo "Tests failed. Commit aborted."
+    exit 1
+fi
+
+# Check code style
+npm run lint
+if [ $? -ne 0 ]; then
+    echo "Linting failed. Commit aborted."
+    exit 1
+fi
+
+echo "All checks passed. Proceeding with commit."
+            </div>
+        </div>
+        
+        <h2>Next Steps</h2>
+        <p>After mastering Git basics, explore these advanced topics:</p>
+        <ul>
+            <li><strong>Git Internals:</strong> Understanding how Git works under the hood</li>
+            <li><strong>Advanced Branching:</strong> Git Flow, GitHub Flow, GitLab Flow</li>
+            <li><strong>Git Hooks:</strong> Automating workflows and quality checks</li>
+            <li><strong>Git LFS:</strong> Managing large files in Git repositories</li>
+            <li><strong>Submodules:</strong> Managing dependencies and nested repositories</li>
+            <li><strong>CI/CD Integration:</strong> Automated testing and deployment</li>
+        </ul>
+        
+        <div class="tip">
+            <h3>🎓 Practice Resources</h3>
+            <ul>
+                <li><strong>Interactive Tutorials:</strong> learngitbranching.js.org</li>
+                <li><strong>Git Documentation:</strong> git-scm.com/doc</li>
+                <li><strong>GitHub Learning Lab:</strong> lab.github.com</li>
+                <li><strong>Atlassian Git Tutorials:</strong> atlassian.com/git/tutorials</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

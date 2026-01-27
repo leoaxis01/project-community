@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Troubleshooting Game - Leoaxis Learning</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .game-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .network-diagram {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .network-device {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 1rem;
+            margin: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .network-device.router {
+            background: #007bff;
+        }
+        
+        .network-device.switch {
+            background: #6f42c1;
+        }
+        
+        .network-device.server {
+            background: #fd7e14;
+        }
+        
+        .network-device.client {
+            background: #20c997;
+        }
+        
+        .network-device.problem {
+            background: #dc3545;
+            animation: blink 1s infinite;
+        }
+        
+        .network-device.selected {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0,123,255,0.5);
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.5; }
+        }
+        
+        .connection-line {
+            position: absolute;
+            height: 2px;
+            background: #28a745;
+            z-index: 1;
+        }
+        
+        .connection-line.broken {
+            background: #dc3545;
+            animation: blink 1s infinite;
+        }
+        
+        .scenario-panel {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .tools-panel {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .tool-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            margin: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .tool-btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .tool-btn.active {
+            background: #28a745;
+        }
+        
+        .output-panel {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            min-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .solution-panel {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            display: none;
+        }
+        
+        .solution-panel.show {
+            display: block;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: #1e3c72;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1e3c72, #2a5298);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        @media (max-width: 768px) {
+            .game-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .network-diagram {
+                padding: 1rem;
+            }
+            
+            .network-device {
+                display: block;
+                margin: 0.5rem 0;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="game-container">
+        <div class="header">
+            <h1>🌐 Network Troubleshooting Simulator</h1>
+            <p>Diagnose and fix network issues like a pro!</p>
+        </div>
+        
+        <div class="game-stats">
+            <div class="stat-item">
+                <div class="stat-number" id="currentScenario">1</div>
+                <div>Scenario</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="score">0</div>
+                <div>Score</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="timeElapsed">0</div>
+                <div>Time (s)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="issuesFixed">0</div>
+                <div>Fixed</div>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+        
+        <div class="scenario-panel" id="scenarioPanel">
+            <h3 id="scenarioTitle">Loading scenario...</h3>
+            <p id="scenarioDescription">Please wait while we load your first network troubleshooting scenario.</p>
+            <div id="symptoms"></div>
+        </div>
+        
+        <div class="network-diagram" id="networkDiagram">
+            <h3>Network Topology</h3>
+            <div id="networkDevices"></div>
+        </div>
+        
+        <div class="tools-panel">
+            <h3>🔧 Troubleshooting Tools</h3>
+            <button class="tool-btn" onclick="useTool('ping')">📡 Ping</button>
+            <button class="tool-btn" onclick="useTool('traceroute')">🛤️ Traceroute</button>
+            <button class="tool-btn" onclick="useTool('nslookup')">🔍 NSLookup</button>
+            <button class="tool-btn" onclick="useTool('netstat')">📊 Netstat</button>
+            <button class="tool-btn" onclick="useTool('arp')">🏷️ ARP</button>
+            <button class="tool-btn" onclick="useTool('ipconfig')">⚙️ IPConfig</button>
+        </div>
+        
+        <div class="output-panel" id="outputPanel">
+            <div>Network Troubleshooting Console</div>
+            <div>Type commands or use the tools above to diagnose network issues...</div>
+            <div id="commandOutput"></div>
+        </div>
+        
+        <div class="buttons">
+            <button class="btn btn-primary" onclick="checkSolution()">🔍 Check Solution</button>
+            <button class="btn btn-warning" onclick="getHint()">💡 Get Hint</button>
+            <button class="btn btn-success" onclick="nextScenario()">⏭️ Next Scenario</button>
+            <button class="btn btn-danger" onclick="resetScenario()">🔄 Reset</button>
+        </div>
+        
+        <div class="solution-panel" id="solutionPanel">
+            <h3>✅ Solution Explanation</h3>
+            <div id="solutionText"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentScenarioIndex = 0;
+        let score = 0;
+        let startTime = Date.now();
+        let issuesFixed = 0;
+        let selectedDevice = null;
+        let usedTools = [];
+        
+        const scenarios = [
+            {
+                title: "Web Server Connectivity Issue",
+                description: "Users are reporting they cannot access the company website. The web server appears to be running, but clients cannot connect.",
+                symptoms: [
+                    "Website timeout errors",
+                    "Server appears online in monitoring",
+                    "Local network connectivity works"
+                ],
+                devices: [
+                    { id: 'client1', name: 'Client PC', type: 'client', status: 'normal', ip: '192.168.1.100' },
+                    { id: 'switch1', name: 'Switch', type: 'switch', status: 'normal', ip: '192.168.1.1' },
+                    { id: 'router1', name: 'Router', type: 'router', status: 'problem', ip: '192.168.1.1' },
+                    { id: 'server1', name: 'Web Server', type: 'server', status: 'normal', ip: '10.0.1.100' }
+                ],
+                problem: "Router firewall blocking HTTP traffic",
+                solution: "Configure router firewall to allow HTTP (port 80) and HTTPS (port 443) traffic",
+                hints: [
+                    "Check if the router is blocking specific ports",
+                    "Use ping to test basic connectivity",
+                    "Check firewall rules on the router"
+                ],
+                tools: {
+                    ping: {
+                        'client1->server1': 'Request timeout - packets not reaching destination',
+                        'client1->router1': 'Reply from 192.168.1.1: bytes=32 time=1ms TTL=64',
+                        'router1->server1': 'Reply from 10.0.1.100: bytes=32 time=2ms TTL=64'
+                    },
+                    traceroute: {
+                        'client1->server1': 'Trace stops at router (192.168.1.1) - no further hops'
+                    },
+                    netstat: {
+                        'server1': 'TCP 10.0.1.100:80 LISTENING\nTCP 10.0.1.100:443 LISTENING'
+                    }
+                }
+            },
+            {
+                title: "DNS Resolution Failure",
+                description: "Users can access websites by IP address but not by domain names. Internal applications are also affected.",
+                symptoms: [
+                    "Cannot resolve domain names",
+                    "IP addresses work fine",
+                    "DNS server appears to be running"
+                ],
+                devices: [
+                    { id: 'client1', name: 'Client PC', type: 'client', status: 'normal', ip: '192.168.1.100' },
+                    { id: 'dns1', name: 'DNS Server', type: 'server', status: 'problem', ip: '192.168.1.10' },
+                    { id: 'switch1', name: 'Switch', type: 'switch', status: 'normal', ip: '192.168.1.1' },
+                    { id: 'router1', name: 'Router', type: 'router', status: 'normal', ip: '192.168.1.1' }
+                ],
+                problem: "DNS server configuration error - forwarders not set",
+                solution: "Configure DNS forwarders to point to external DNS servers (8.8.8.8, 1.1.1.1)",
+                hints: [
+                    "Test DNS resolution with nslookup",
+                    "Check DNS server configuration",
+                    "Verify DNS forwarders are configured"
+                ],
+                tools: {
+                    nslookup: {
+                        'client1': 'Server: 192.168.1.10\nNon-authoritative answer:\n*** Request timeout',
+                        'dns1': 'DNS service running but no forwarders configured'
+                    },
+                    ping: {
+                        'client1->dns1': 'Reply from 192.168.1.10: bytes=32 time=1ms TTL=64',
+                        'client1->8.8.8.8': 'Reply from 8.8.8.8: bytes=32 time=15ms TTL=64'
+                    }
+                }
+            },
+            {
+                title: "Network Performance Issue",
+                description: "Network performance has degraded significantly. File transfers are slow and video calls are dropping.",
+                symptoms: [
+                    "Slow file transfers",
+                    "Video call quality issues",
+                    "High latency reported by users"
+                ],
+                devices: [
+                    { id: 'client1', name: 'Client PC', type: 'client', status: 'normal', ip: '192.168.1.100' },
+                    { id: 'switch1', name: 'Old Switch', type: 'switch', status: 'problem', ip: '192.168.1.2' },
+                    { id: 'server1', name: 'File Server', type: 'server', status: 'normal', ip: '192.168.1.50' },
+                    { id: 'router1', name: 'Router', type: 'router', status: 'normal', ip: '192.168.1.1' }
+                ],
+                problem: "Switch operating at half-duplex causing collisions",
+                solution: "Configure switch ports for full-duplex operation or replace old switch",
+                hints: [
+                    "Check switch port configuration",
+                    "Look for collision counters",
+                    "Verify duplex settings"
+                ],
+                tools: {
+                    ping: {
+                        'client1->server1': 'Reply from 192.168.1.50: bytes=32 time=150ms TTL=64 (high latency)'
+                    },
+                    netstat: {
+                        'switch1': 'Port statistics show high collision count\nDuplex: Half\nSpeed: 100Mbps'
+                    }
+                }
+            }
+        ];
+        
+        function loadScenario() {
+            const scenario = scenarios[currentScenarioIndex];
+            
+            document.getElementById('scenarioTitle').textContent = scenario.title;
+            document.getElementById('scenarioDescription').textContent = scenario.description;
+            
+            const symptomsDiv = document.getElementById('symptoms');
+            symptomsDiv.innerHTML = '<h4>🚨 Reported Symptoms:</h4><ul>' + 
+                scenario.symptoms.map(symptom => `<li>${symptom}</li>`).join('') + '</ul>';
+            
+            renderNetworkDiagram(scenario.devices);
+            clearOutput();
+            document.getElementById('solutionPanel').classList.remove('show');
+            usedTools = [];
+            
+            updateStats();
+        }
+        
+        function renderNetworkDiagram(devices) {
+            const container = document.getElementById('networkDevices');
+            container.innerHTML = '';
+            
+            devices.forEach(device => {
+                const deviceDiv = document.createElement('div');
+                deviceDiv.className = `network-device ${device.type} ${device.status}`;
+                deviceDiv.id = device.id;
+                deviceDiv.innerHTML = `
+                    <div><strong>${device.name}</strong></div>
+                    <div>${device.ip}</div>
+                `;
+                deviceDiv.onclick = () => selectDevice(device.id);
+                container.appendChild(deviceDiv);
+            });
+        }
+        
+        function selectDevice(deviceId) {
+            document.querySelectorAll('.network-device').forEach(device => {
+                device.classList.remove('selected');
+            });
+            
+            document.getElementById(deviceId).classList.add('selected');
+            selectedDevice = deviceId;
+            
+            addOutput(`Selected device: ${deviceId}`);
+        }
+        
+        function useTool(tool) {
+            if (!selectedDevice) {
+                addOutput('Please select a device first');
+                return;
+            }
+            
+            const scenario = scenarios[currentScenarioIndex];
+            const toolData = scenario.tools[tool];
+            
+            if (!usedTools.includes(tool)) {
+                usedTools.push(tool);
+            }
+            
+            addOutput(`\n> Running ${tool} from ${selectedDevice}...`);
+            
+            if (toolData) {
+                const deviceKey = selectedDevice;
+                const result = toolData[deviceKey] || toolData[`${selectedDevice}->server1`] || 'No specific output for this device';
+                addOutput(result);
+            } else {
+                addOutput(`${tool} completed - no issues detected`);
+            }
+            
+            // Highlight tool button
+            document.querySelectorAll('.tool-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function addOutput(text) {
+            const output = document.getElementById('commandOutput');
+            const div = document.createElement('div');
+            div.textContent = text;
+            output.appendChild(div);
+            
+            const panel = document.getElementById('outputPanel');
+            panel.scrollTop = panel.scrollHeight;
+        }
+        
+        function clearOutput() {
+            document.getElementById('commandOutput').innerHTML = '';
+        }
+        
+        function checkSolution() {
+            const scenario = scenarios[currentScenarioIndex];
+            const requiredTools = ['ping', 'netstat'];
+            const toolsUsed = usedTools.filter(tool => requiredTools.includes(tool));
+            
+            if (toolsUsed.length >= 1) {
+                score += 100;
+                issuesFixed++;
+                
+                document.getElementById('solutionPanel').classList.add('show');
+                document.getElementById('solutionText').innerHTML = `
+                    <p><strong>Problem:</strong> ${scenario.problem}</p>
+                    <p><strong>Solution:</strong> ${scenario.solution}</p>
+                    <p><strong>Tools used:</strong> ${usedTools.join(', ')}</p>
+                `;
+                
+                addOutput('\n✅ Issue diagnosed correctly! +100 points');
+                updateStats();
+            } else {
+                addOutput('\n❌ Use more diagnostic tools to identify the issue');
+            }
+        }
+        
+        function getHint() {
+            const scenario = scenarios[currentScenarioIndex];
+            const hint = scenario.hints[Math.floor(Math.random() * scenario.hints.length)];
+            addOutput(`\n💡 Hint: ${hint}`);
+        }
+        
+        function nextScenario() {
+            if (currentScenarioIndex < scenarios.length - 1) {
+                currentScenarioIndex++;
+                loadScenario();
+            } else {
+                addOutput('\n🎉 Congratulations! You completed all scenarios!');
+                alert(`Game Complete!\nFinal Score: ${score}\nIssues Fixed: ${issuesFixed}\nTime: ${Math.floor((Date.now() - startTime) / 1000)}s`);
+            }
+        }
+        
+        function resetScenario() {
+            loadScenario();
+            addOutput('Scenario reset');
+        }
+        
+        function updateStats() {
+            document.getElementById('currentScenario').textContent = currentScenarioIndex + 1;
+            document.getElementById('score').textContent = score;
+            document.getElementById('timeElapsed').textContent = Math.floor((Date.now() - startTime) / 1000);
+            document.getElementById('issuesFixed').textContent = issuesFixed;
+            
+            const progress = ((currentScenarioIndex + 1) / scenarios.length) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+        }
+        
+        // Update timer every second
+        setInterval(updateStats, 1000);
+        
+        // Initialize game
+        document.addEventListener('DOMContentLoaded', function() {
+            loadScenario();
+        });
+    </script>
+</body>
+</html>

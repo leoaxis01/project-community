@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Leoaxis Student Platform
 
 > 🚀 **[Quick Start Guide](QUICK_START.md)** - Get running in 5 minutes!
@@ -197,3 +198,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - UI components from [shadcn/ui](https://ui.shadcn.com/)
 - Backend powered by [Supabase](https://supabase.com/)
 - Icons from [Lucide](https://lucide.dev/)
+=======
+# learning-community
+>>>>>>> 18b64b7e4c54badbb043714e656a3eedbf03e553
